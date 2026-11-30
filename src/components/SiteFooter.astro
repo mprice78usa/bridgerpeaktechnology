@@ -1,0 +1,36 @@
+---
+import logo from '../assets/brand/horizontal-dark.svg';
+import { footerNav, legalNav, site } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="on-dark bg-ink text-stone">
+  <div class="wrap grid gap-12 py-16 lg:grid-cols-[1fr_auto] lg:gap-20">
+    <div>
+      <img src={logo.src} width="260" height="33" alt="BridgerPeak Technology" class="h-auto w-[240px]" />
+      <p class="mt-6 max-w-sm leading-relaxed">
+        Managed jobsite internet and commercial networks, based in {site.locality}, {site.region}.
+      </p>
+    </div>
+    <div class="grid gap-10 sm:grid-cols-[1fr_auto] sm:gap-16">
+      <nav aria-label="Footer">
+        <ul class="space-y-2.5">
+          {footerNav.map((item) => <li><a href={item.href} class="text-ivory hover:text-gold">{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <div>
+        <a href="/request-quote" class="btn btn-on-dark">Request a jobsite quote</a>
+        <p class="mt-6 max-w-[16rem] text-sm leading-relaxed">Serving {site.serviceArea.slice(0, -1).join(', ')} and {site.serviceArea.at(-1)}.</p>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="wrap flex flex-col gap-3 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {year} {site.name}</p>
+      <ul class="flex gap-6">
+        {legalNav.map((item) => <li><a href={item.href} class="hover:text-gold">{item.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</footer>

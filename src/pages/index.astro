@@ -1,0 +1,283 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SitePlanDrawing from '../components/SitePlanDrawing.astro';
+import { site, quoteHref } from '../data/site';
+import { packages, packageRows, steps, networkStages, beyond, industries } from '../data/home';
+
+const areaList = `${site.serviceArea.slice(0, -1).join(', ')} and ${site.serviceArea.at(-1)}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.name,
+  url: Astro.site?.toString(),
+  logo: new URL('/icon-512.png', Astro.site).toString(),
+  image: new URL('/og-default.png', Astro.site).toString(),
+  description: site.description,
+  address: { '@type': 'PostalAddress', addressLocality: site.locality, addressRegion: site.region, addressCountry: 'US' },
+  areaServed: site.serviceArea.map((name) => ({ '@type': 'Place', name: `${name}${name.includes('Montana') ? '' : ', MT'}` })),
+  makesOffer: packages.map((p) => ({
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: p.name, description: p.summary },
+  })),
+};
+---
+
+<BaseLayout>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <!-- Hero -->
+  <section class="overflow-hidden">
+    <div class="wrap grid items-center gap-12 pt-12 pb-16 md:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:pt-20 lg:pb-24">
+      <div>
+        <h1 class="text-step-4 font-extrabold">Internet before infrastructure.</h1>
+        <p class="mt-5 font-display text-step-2 font-semibold leading-snug text-charcoal">{site.tagline}</p>
+        <p class="measure mt-5 text-slate">
+          Managed satellite internet and site-wide Wi-Fi for job trailers, laydown yards and remote sites. We design
+          it, install it, keep watch over it, and take it out at closeout. No wired broadband required.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href={quoteHref} class="btn btn-primary">Request a jobsite quote</a>
+          <a href="/jobsite-connectivity" class="btn btn-secondary">Explore connectivity solutions</a>
+        </div>
+        <p class="mt-8 text-step--1 text-slate">Serving {areaList}.</p>
+      </div>
+      <SitePlanDrawing />
+    </div>
+  </section>
+
+  <!-- Problem / solution -->
+  <section class="border-y border-forest/10 bg-white">
+    <div class="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div>
+        <h2 class="text-step-3 font-bold">Your trailer is on site months before the phone company.</h2>
+        <p class="measure mt-5 text-slate">
+          Permanent broadband usually arrives near the end of a project. Your superintendent, plan room and site
+          cameras need to be online on day one.
+        </p>
+      </div>
+      <dl class="grid gap-8 sm:grid-cols-3 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-forest/10">
+        <div class="lg:grid lg:grid-cols-[13rem_1fr] lg:gap-8 lg:py-6 lg:first:pt-0">
+          <dt class="font-display text-step-1 font-bold text-forest">Satellite internet</dt>
+          <dd class="mt-2 text-slate lg:mt-0">The site gets its own connection on the day equipment arrives, wherever the site is.</dd>
+        </div>
+        <div class="lg:grid lg:grid-cols-[13rem_1fr] lg:gap-8 lg:py-6">
+          <dt class="font-display text-step-1 font-bold text-forest">Managed site Wi-Fi</dt>
+          <dd class="mt-2 text-slate lg:mt-0">One network across trailers and yard, with separate networks for staff, guests and cameras.</dd>
+        </div>
+        <div class="lg:grid lg:grid-cols-[13rem_1fr] lg:gap-8 lg:py-6 lg:last:pb-0">
+          <dt class="font-display text-step-1 font-bold text-forest">Optional cellular failover</dt>
+          <dd class="mt-2 text-slate lg:mt-0">A second connection takes over automatically if the primary one drops.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- SiteConnect lineup -->
+  <section aria-labelledby="packages-heading">
+    <div class="wrap py-16 md:py-24">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div>
+          <h2 id="packages-heading" class="text-step-3 font-bold">SiteConnect packages</h2>
+          <p class="measure mt-4 text-slate">
+            Every deployment is quoted for your site and schedule. Pick a starting point, and we'll size it during
+            the site assessment.
+          </p>
+        </div>
+        <a href={quoteHref} class="btn btn-primary shrink-0 self-start md:self-auto">Request a jobsite quote</a>
+      </div>
+
+      <!-- Desktop: equipment-schedule table -->
+      <div class="mt-10 hidden overflow-hidden rounded-[3px] border border-forest/15 bg-white md:block">
+        <table class="w-full table-fixed border-collapse text-left">
+          <caption class="sr-only">What each SiteConnect package includes</caption>
+          <colgroup><col class="w-[19%]" /><col /><col /><col /></colgroup>
+          <thead>
+            <tr class="border-b-2 border-forest">
+              <td class="p-5"></td>
+              {
+                packages.map((p) => (
+                  <th scope="col" class="p-5 align-top">
+                    <span class="block font-display text-step-1 font-bold text-forest">{p.name.replace('SiteConnect ', '')}</span>
+                    <span class="mt-1 block text-step--1 font-normal text-slate">{p.summary}</span>
+                  </th>
+                ))
+              }
+            </tr>
+          </thead>
+          <tbody>
+            {
+              packageRows.map((row) => (
+                <tr class="border-b border-forest/10 last:border-b-0">
+                  <th scope="row" class="p-5 align-top font-display text-[0.95rem] font-semibold text-bronze-text">{row.label}</th>
+                  {packages.map((p) => <td class="p-5 align-top text-[0.95rem] leading-relaxed">{p.spec[row.key]}</td>)}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mobile: one block per package -->
+      <div class="mt-10 space-y-5 md:hidden">
+        {
+          packages.map((p) => (
+            <section class="rounded-[3px] border border-forest/15 bg-white p-5" aria-label={p.name}>
+              <h3 class="text-step-1 font-bold">{p.name}</h3>
+              <p class="mt-1 text-step--1 text-slate">{p.summary}</p>
+              <dl class="mt-4 divide-y divide-forest/10 border-t-2 border-forest">
+                {packageRows.map((row) => (
+                  <div class="py-3">
+                    <dt class="font-display text-sm font-semibold text-bronze-text">{row.label}</dt>
+                    <dd class="mt-0.5">{p.spec[row.key]}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ))
+        }
+      </div>
+      <p class="mt-6 text-step--1 text-slate">
+        Site surveys, installation, removal, extra access points and outdoor mounting are quoted per project.
+      </p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section aria-labelledby="process-heading" class="border-y border-forest/10 bg-white">
+    <div class="wrap py-16 md:py-24">
+      <h2 id="process-heading" class="text-step-3 font-bold">From site walk to closeout</h2>
+      <ol class="mt-12 grid gap-0 lg:grid-cols-5 lg:gap-6">
+        {
+          steps.map((s, i) => (
+            <li class="relative grid grid-cols-[2.75rem_1fr] gap-x-4 pb-8 last:pb-0 lg:block lg:pb-0">
+              <span
+                aria-hidden="true"
+                class="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border-2 border-forest bg-white font-display font-bold text-forest"
+              >
+                {i + 1}
+              </span>
+              {i < steps.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  class="absolute top-11 bottom-0 left-[1.3rem] w-px bg-bronze/60 lg:top-[1.35rem] lg:right-[-1.5rem] lg:bottom-auto lg:left-11 lg:h-px lg:w-auto"
+                />
+              )}
+              <div class="lg:mt-5">
+                <h3 class="pt-2 text-step-1 font-bold lg:pt-0">{s.title}</h3>
+                <p class="mt-2 text-[0.95rem] text-slate">{s.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Technology: one-line diagram -->
+  <section aria-labelledby="tech-heading" class="on-dark bg-forest text-ivory">
+    <div class="wrap py-16 md:py-24">
+      <div class="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
+        <h2 id="tech-heading" class="text-step-3 font-bold text-ivory">How the network fits together</h2>
+        <p class="measure text-stone">
+          Every deployment uses the same proven building blocks, sized to the site. The same local team designs, installs
+          and supports it.
+        </p>
+      </div>
+
+      <ol class="mt-12 grid gap-0 lg:grid-cols-5 lg:gap-0" aria-label="Network path from internet to site users">
+        {
+          networkStages.map((stage, i) => (
+            <li class="relative flex flex-col lg:flex-row lg:items-stretch">
+              <div class="flex-1 lg:pr-6">
+                <p class="font-display text-sm font-semibold text-gold-text">{stage.stage}</p>
+                <ul class="mt-3 space-y-2">
+                  {stage.nodes.map((n) => (
+                    <li class="rounded-[3px] border border-ivory/25 bg-forest-deep/60 px-4 py-3">
+                      <span class="block font-semibold text-ivory">{n.name}</span>
+                      {n.note && <span class="block text-sm text-stone">{n.note}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {i < networkStages.length - 1 && (
+                <span aria-hidden="true" class="mx-auto my-3 block h-8 w-px bg-gold lg:absolute lg:top-[3.4rem] lg:right-0 lg:mx-0 lg:my-0 lg:h-px lg:w-6" />
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Beyond the jobsite -->
+  <section aria-labelledby="beyond-heading">
+    <div class="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div>
+        <h2 id="beyond-heading" class="text-step-3 font-bold">Beyond the jobsite</h2>
+        <p class="measure mt-5 text-slate">
+          Many sites that start on a temporary network finish with a permanent one. We design and maintain networks
+          for buildings that need to work for years.
+        </p>
+      </div>
+      <ul class="divide-y divide-forest/15 border-y border-forest/15">
+        {
+          beyond.map((b) => (
+            <li class="py-6">
+              <h3 class="text-step-1 font-bold">
+                <a href={b.href} class="hover:underline decoration-bronze decoration-2 underline-offset-4">{b.title}</a>
+              </h3>
+              <p class="mt-2 text-slate">{b.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Industries and service area -->
+  <section aria-labelledby="industries-heading" class="border-y border-forest/10 bg-white">
+    <div class="wrap py-16 md:py-24">
+      <h2 id="industries-heading" class="text-step-3 font-bold">Who we work with</h2>
+      <div class="mt-10 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <div class="border-l-4 border-bronze pl-6">
+          <h3 class="text-step-2 font-bold">Construction</h3>
+          <p class="mt-3">
+            General contractors, developers, superintendents and project managers running commercial and remote
+            sites. Jobsite connectivity is what we're built around.
+          </p>
+          <a href="/industries" class="link mt-5 inline-block">See all industries</a>
+        </div>
+        <ul class="grid gap-x-10 gap-y-7 sm:grid-cols-2">
+          {
+            industries.map((ind) => (
+              <li>
+                <h3 class="text-step-1 font-bold">{ind.name}</h3>
+                <p class="mt-1.5 text-[0.95rem] text-slate">{ind.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="mt-14 border-t border-forest/10 pt-8">
+        <h3 class="text-step-1 font-bold">Service area</h3>
+        <p class="mt-2 text-slate">
+          Based in Bozeman, working across Big Sky, Belgrade, Livingston and the rest of Southwest Montana.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section aria-labelledby="cta-heading" class="on-dark bg-forest">
+    <div class="wrap flex flex-col gap-8 py-16 md:flex-row md:items-center md:justify-between md:py-20">
+      <div>
+        <h2 id="cta-heading" class="text-step-3 font-bold text-ivory">Tell us where and when you're building.</h2>
+        <p class="measure mt-4 text-stone">
+          Send the site location, start date and how long you'll be there. We'll follow up to scope the deployment.
+        </p>
+      </div>
+      <a href={quoteHref} class="btn btn-on-dark shrink-0">Request a jobsite quote</a>
+    </div>
+  </section>
+</BaseLayout>

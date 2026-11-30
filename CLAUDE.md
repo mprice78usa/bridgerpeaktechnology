@@ -14,9 +14,10 @@ network maintenance.
 > names, private contact details, or internal strategy. Owner-supplied internal docs live in
 > `private/` (git-ignored) — read them for context, never copy their contents into tracked files.
 
-## Stack (proposed — confirm with owner before scaffolding)
+## Stack (confirmed)
 
-- **Astro** (static-first, islands only where interaction is needed) + **TypeScript** strict.
+- **Astro 7** (static-first, islands only where interaction is needed) + **TypeScript** strict.
+  Deployed on **Vercel**; security headers live in `vercel.json`.
 - **Tailwind CSS** with brand tokens defined once as CSS custom properties.
 - Content in **Astro content collections** (services, industries, project stories, package
   cards) with a git-based CMS so the owner can edit without code.
@@ -27,7 +28,9 @@ network maintenance.
 
 ## Brand
 
-Source: `docs/brand/brand-guide.pdf`. Logo SVGs go in `src/assets/brand/` when supplied.
+Source: `docs/brand/brand-guide.pdf`. Owner-supplied logo SVGs live in `brand/source/`;
+`npm run brand:build` generates trimmed light/dark variants in `src/assets/brand/`, favicons,
+the web manifest and `public/og-default.png`. Never hand-edit the generated files.
 
 | Token | Hex | Use |
 |---|---|---|
@@ -38,11 +41,13 @@ Source: `docs/brand/brand-guide.pdf`. Logo SVGs go in `src/assets/brand/` when s
 | `ivory` | `#F6EFE4` | Page background / light sections |
 | `white` | `#FFFFFF` | Cards, alt background |
 | `ink` | `#171B21` | Darkest background (pairs with ivory/gold logo) |
-| `gold` | `#B49156` | Accent on dark backgrounds |
+| `gold` | `#B49156` | Accent on dark backgrounds (rules, icons, logo) |
+| `gold-text` | `#BC9C68` | Gold as small text on forest (4.85:1) |
 
 Contrast facts (verified): bronze on ivory 3.83 and on white 4.38 — **fails AA for body
 text**; white on bronze fails too, so **primary CTA = forest bg + ivory/white text** (12.6:1).
-Gold on ink 5.86 passes. Bronze on forest 2.88 — never use for text.
+Gold on ink 5.86 passes; gold on forest 4.27 fails for small text, so use `gold-text`.
+Bronze on forest 2.88 — never use for text.
 
 Logo rules: horizontal lockup in header, icon-only for favicon and small sizes, ivory/gold or
 mono-white version only on dark backgrounds. Keep clear space; never stretch, shadow, recolor,

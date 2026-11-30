@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { quoteHref } from '../data/site';
+
+interface Props {
+  title: string;
+  intro: string;
+}
+const { title, intro } = Astro.props;
+---
+
+<BaseLayout title={title} description={intro} noindex>
+  <section class="wrap py-20 md:py-28">
+    <h1 class="text-step-4 font-extrabold">{title}</h1>
+    <p class="measure mt-6 text-step-1 text-slate">{intro}</p>
+    <p class="measure mt-4 text-slate">This page is being written. In the meantime, send us your site details and we'll follow up.</p>
+    <a href={quoteHref} class="btn btn-primary mt-8">Request a jobsite quote</a>
+  </section>
+</BaseLayout>
