@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://bridgerpeaktechnology.com/sitemap-index.xml
