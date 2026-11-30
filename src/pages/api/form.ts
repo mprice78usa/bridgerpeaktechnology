@@ -5,6 +5,7 @@ import {
   FORM_FROM_EMAIL,
   SEND_ACKNOWLEDGMENT,
   TURNSTILE_SECRET_KEY,
+  TURNSTILE_HOSTNAMES,
 } from 'astro:env/server';
 import { parseSubmission, looksAutomated, type FormKind } from '../../lib/forms';
 import { buildNotification, buildAcknowledgment, sendWithResend } from '../../lib/email';
@@ -15,6 +16,33 @@ const PAGES: Record<FormKind, { form: string; thanks: string }> = {
   quote: { form: '/request-quote', thanks: '/request-quote/thanks' },
   contact: { form: '/contact', thanks: '/contact/thanks' },
 };
+
+const allowedHostnames = new Set(
+  TURNSTILE_HOSTNAMES.split(',')
+    .map((h) => h.trim())
+    .filter(Boolean),
+);
+
+/** Canonical Turnstile siteverify. Fails closed on any error. Tokens are single-use. */
+async function passesTurnstile(token: FormDataEntryValue | null, action: FormKind, ip: string): Promise<boolean> {
+  if (typeof token !== 'string' || token.length === 0 || token.length > 2048 || allowedHostnames.size === 0) return false;
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ secret: TURNSTILE_SECRET_KEY!, response: token, remoteip: ip }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) throw new Error(`siteverify ${res.status}`);
+    const result = (await res.json()) as { success?: boolean; action?: string; hostname?: string; 'error-codes'?: string[] };
+    const ok = result.success === true && result.action === action && allowedHostnames.has(result.hostname ?? '');
+    if (!ok) console.warn('[form] Turnstile rejected', { codes: result['error-codes'], action: result.action, hostname: result.hostname });
+    return ok;
+  } catch (err) {
+    console.error('[form] Turnstile verification failed:', err);
+    return false;
+  }
+}
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
   const wantsJson = request.headers.get('accept')?.includes('application/json') ?? false;
@@ -41,22 +69,16 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   // Quietly accept likely bots so they don't learn what tripped the check.
   if (looksAutomated(form)) return reply(200, { ok: true, redirect: pages.thanks }, pages.thanks);
 
-  if (TURNSTILE_SECRET_KEY) {
-    const token = form.get('cf-turnstile-response');
-    const verify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-      method: 'POST',
-      body: new URLSearchParams({ secret: TURNSTILE_SECRET_KEY, response: String(token ?? ''), remoteip: clientAddress }),
-      signal: AbortSignal.timeout(8_000),
-    })
-      .then((r) => r.json() as Promise<{ success: boolean }>)
-      .catch(() => ({ success: false }));
-    if (!verify.success) {
-      return reply(400, { ok: false, message: 'The spam check did not complete. Reload the page and try again.' }, `${pages.form}?status=error`);
-    }
-  }
-
   const { submission, errors } = await parseSubmission(form);
   if (!submission) return reply(422, { ok: false, errors }, `${pages.form}?status=invalid`);
+
+  if (TURNSTILE_SECRET_KEY && !(await passesTurnstile(form.get('cf-turnstile-response'), kind, clientAddress))) {
+    return reply(
+      403,
+      { ok: false, errors: { 'cf-turnstile-response': 'The security check did not complete. Try it again, then resend.' } },
+      `${pages.form}?status=error`,
+    );
+  }
 
   const notification = buildNotification(submission);
 
