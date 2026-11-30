@@ -1,0 +1,19 @@
+# Owner-supplied internal documents and unapproved photos — never commit (repo is public)
+private/
+
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local Claude settings
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+*.log
