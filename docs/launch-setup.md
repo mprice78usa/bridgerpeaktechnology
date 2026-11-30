@@ -9,7 +9,7 @@ in this repository: they live as encrypted Worker secrets.
 |---|---|
 | `info@bridgerpeaktechnology.com` | Done: Cloudflare Email Routing forwards it to the owner's inbox |
 | Resend sending domain `mail.bridgerpeaktechnology.com` | Done: DNS records added in Cloudflare and verified |
-| Worker `bridgerpeak-website` | Deployed to its `workers.dev` preview URL |
+| Worker `bridgerpeak-website` | Deploys through Workers Builds (GitHub) to its `workers.dev` URL |
 | Production domain | **Not attached.** Waits for the owner's launch approval |
 
 ## Worker settings
@@ -25,14 +25,11 @@ Cloudflare → Workers & Pages → `bridgerpeak-website` → Settings → Variab
 
 ## Deploying
 
-```bash
-npm run build
-npx wrangler deploy --config dist/server/wrangler.json
-```
+Cloudflare Workers Builds deploys automatically on every push to the production branch:
+build command `npm run build`, deploy command `npx wrangler deploy` (it finds the built
+config in `dist/server/` on its own). Node 22 is pinned in `.node-version`.
 
-For automatic deploys on every push, connect the GitHub repository under the Worker's
-**Settings → Build** (Workers Builds) with build command `npm run build` and deploy command
-`npx wrangler deploy --config dist/server/wrangler.json`.
+Manual deploy from a machine logged in with `wrangler login`: `npm run deploy`.
 
 ## Going live (after approval)
 
