@@ -12,3 +12,4 @@ npm run brand:build  # regenerate logo variants, favicons and social image from 
 
 Project standards, brand tokens and content rules: see [`CLAUDE.md`](CLAUDE.md).
 Brand reference: [`docs/brand/brand-guide.pdf`](docs/brand/brand-guide.pdf).
+Going live (email, Vercel, Cloudflare DNS): [`docs/launch-setup.md`](docs/launch-setup.md).
