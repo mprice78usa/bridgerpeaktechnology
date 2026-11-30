@@ -5,10 +5,16 @@ dashboards. No secrets belong in this repository: API keys go in Vercel's enviro
 
 ## 1. Email alias (Cloudflare Email Routing)
 
-1. Cloudflare → bridgerpeaktechnology.com → **Email → Email Routing** → enable it.
-   Cloudflare adds the MX and TXT records it needs.
-2. Create the alias (for example `quotes@bridgerpeaktechnology.com`) and point it at your inbox.
-3. Put the alias in `src/data/site.ts` (`email`). The contact page and forms show it once it's set.
+Done: Email Routing is enabled on the zone (Cloudflare's MX, SPF and DKIM records are in
+place) and `info@bridgerpeaktechnology.com` is shown on the site.
+
+Still to do:
+
+1. Click the verification link Cloudflare emailed to the destination inbox.
+2. Create the rule `info@bridgerpeaktechnology.com` → destination inbox
+   (Cloudflare → Email → Email Routing → Routing rules). Cloudflare refuses the rule until the
+   destination is verified.
+3. Send a test message to info@ and confirm it arrives.
 
 ## 2. Sending email (Resend)
 
@@ -29,7 +35,7 @@ Email Routing on the root domain.
    | Name | Value |
    |---|---|
    | `RESEND_API_KEY` | the key from step 2 |
-   | `FORM_TO_EMAIL` | your alias from step 1 |
+   | `FORM_TO_EMAIL` | `info@bridgerpeaktechnology.com` once step 1 is finished; until then, the destination inbox directly |
    | `FORM_FROM_EMAIL` | `BridgerPeak Technology <website@send.bridgerpeaktechnology.com>` |
    | `SEND_ACKNOWLEDGMENT` | `true` |
 
