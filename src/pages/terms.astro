@@ -1,5 +1,6 @@
 ---
 import LegalPage from '../components/LegalPage.astro';
+import { site } from '../data/site';
 ---
 
 <LegalPage
@@ -8,7 +9,8 @@ import LegalPage from '../components/LegalPage.astro';
   updated="November 30, 2026"
 >
   <p>
-    These terms apply to your use of this website, operated by BridgerPeak Technology ("we", "us"). By using the site
+    These terms apply to your use of this website, operated by {site.legalEntity}, doing business as BridgerPeak
+    Technology ("we", "us"). By using the site
     you agree to them. If you don't agree, please don't use the site.
   </p>
 

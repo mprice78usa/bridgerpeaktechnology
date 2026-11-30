@@ -17,7 +17,9 @@ network maintenance.
 ## Stack (confirmed)
 
 - **Astro 7** (static-first, islands only where interaction is needed) + **TypeScript** strict.
-  Deployed on **Vercel**; security headers live in `vercel.json`.
+  Deployed on **Cloudflare Workers** with static assets (`@astrojs/cloudflare`, config in
+  `wrangler.jsonc`); security headers live in `public/_headers`. The domain, DNS and email
+  routing are also on Cloudflare. (Vercel was dropped: its Hobby plan is non-commercial.)
 - **Tailwind CSS** with brand tokens defined once as CSS custom properties.
 - Content in **Astro content collections** (services, industries, project stories, package
   cards) with a git-based CMS so the owner can edit without code.
@@ -27,7 +29,7 @@ network maintenance.
   source of truth; `src/scripts/forms.ts` mirrors it in the browser). Delivery is email via
   Resend for now (CRM later). Spam: honeypot + minimum fill time, plus Cloudflare Turnstile when
   its keys are set. Uploads: PDF/PNG/JPG checked by file signature, 3 files / 4 MB total
-  (Vercel's request limit is 4.5 MB). Env vars are typed in `astro.config.mjs`; see `.env.example`.
+  (keeps attachments comfortably inside email limits). Env vars are typed in `astro.config.mjs`; see `.env.example`.
 - Privacy-aware analytics only (no ad trackers at launch).
 
 ## Brand
@@ -79,7 +81,10 @@ imagery, generic outdoorsy/mountain clichés beyond the logo, and template-looki
 - No published prices, guaranteed speeds, uptime %, "24/7" claims, or reseller/partner status.
 - No fabricated reviews, testimonials, logos, or case studies. No client names or client
   imagery without written approval — third-party company signage in photos counts.
-- Do not name any parent company, affiliated business, or the owner's other work.
+- Do not name any parent company, affiliated business, or the owner's other work. **Exception:**
+  the registered entity (`site.legalEntity`) appears on the privacy policy and terms only, as the
+  owner approved. Never use it in marketing copy, and never publish
+  the owner's personal email address.
 - Location: "Bozeman, MT" (or a clearly labeled mailing address) — never a street address.
 - No thin duplicate location pages for SEO.
 - Do not market help desk / general MSP / residential support / web design.

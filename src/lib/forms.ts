@@ -17,7 +17,7 @@ export const POWER = ['Yes', 'Not yet', 'Not sure'] as const;
 
 export const UPLOAD = {
   maxFiles: 3,
-  // Vercel functions accept request bodies up to 4.5 MB; leave headroom for the other fields.
+  // Keeps attachments well inside email size limits.
   maxTotalBytes: 4 * 1024 * 1024,
   accept: '.pdf,.png,.jpg,.jpeg',
   types: {

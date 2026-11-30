@@ -18,5 +18,7 @@ dist/
 .DS_Store
 *.log
 
-# Vercel build output
-.vercel/
+
+# Cloudflare local state and secrets
+.wrangler/
+.dev.vars

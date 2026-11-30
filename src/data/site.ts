@@ -1,5 +1,7 @@
 export const site = {
   name: 'BridgerPeak Technology',
+  /** Registered entity; BridgerPeak Technology is its trade name (DBA). Shown on the legal pages only. */
+  legalEntity: 'IDLogix Consulting Inc.',
   tagline: 'Reliable connectivity, wherever you build.',
   description:
     'Managed jobsite internet and Wi-Fi for construction trailers and remote sites in Bozeman, Big Sky and Southwest Montana. Satellite, managed Wi-Fi and optional cellular failover.',

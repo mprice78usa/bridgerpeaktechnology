@@ -1,6 +1,6 @@
 // @ts-check
 import { defineConfig, envField } from 'astro/config';
-import vercel from '@astrojs/vercel';
+import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
@@ -12,8 +12,11 @@ export default defineConfig({
   site: process.env.SITE_URL ?? 'https://bridgerpeaktechnology.com',
   trailingSlash: 'ignore',
   devToolbar: { enabled: false },
-  // Static by default; only the form endpoint (prerender = false) runs as a Vercel function.
-  adapter: vercel(),
+  // No sessions are used; this stops the adapter provisioning a KV namespace for them.
+  session: false,
+  // Static by default; only the form endpoint (prerender = false) runs in the Worker.
+  // Images are optimized with sharp at build time, so no Cloudflare Images binding is needed.
+  adapter: cloudflare({ imageService: 'compile' }),
   env: {
     schema: {
       RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
