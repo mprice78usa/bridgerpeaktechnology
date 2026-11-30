@@ -1,0 +1,63 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props {
+  name: string;
+  label: string;
+  hint?: string;
+  required?: boolean;
+  /** Message shown when a required field is left empty. */
+  requiredMessage?: string;
+  type?: 'text' | 'email' | 'tel' | 'date' | 'textarea' | 'select';
+  options?: readonly string[];
+  autocomplete?: HTMLAttributes<'input'>['autocomplete'];
+  maxlength?: number;
+  class?: string;
+}
+
+const {
+  name,
+  label,
+  hint,
+  required = false,
+  requiredMessage,
+  type = 'text',
+  options = [],
+  autocomplete,
+  maxlength,
+  class: cls,
+} = Astro.props;
+const id = `f-${name}`;
+const hintId = hint ? `${id}-hint` : undefined;
+const errorId = `${id}-error`;
+const describedBy = [hintId, errorId].filter(Boolean).join(' ');
+const common = {
+  id,
+  name,
+  required,
+  'aria-describedby': describedBy,
+  'data-required-msg': requiredMessage,
+  class: 'field-input',
+};
+---
+
+<div class={cls}>
+  <label for={id} class="field-label">
+    {label}
+    {!required && <span class="field-optional"> (optional)</span>}
+  </label>
+  {hint && <p id={hintId} class="field-hint">{hint}</p>}
+  {
+    type === 'textarea' ? (
+      <textarea {...common} maxlength={maxlength ?? 4000} rows="5" />
+    ) : type === 'select' ? (
+      <select {...common}>
+        <option value="">Choose one</option>
+        {options.map((o) => <option value={o}>{o}</option>)}
+      </select>
+    ) : (
+      <input {...common} type={type} autocomplete={autocomplete} maxlength={maxlength ?? 200} />
+    )
+  }
+  <p id={errorId} class="field-error" data-error-for={name}></p>
+</div>

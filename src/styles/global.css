@@ -112,4 +112,34 @@
     text-underline-offset: 0.25em;
   }
   .link:hover { text-decoration-color: var(--color-forest); }
+
+  /* Forms */
+  .field-label {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-forest);
+  }
+  .field-optional { font-family: var(--font-sans); font-weight: 400; color: var(--color-slate); }
+  .field-hint { margin-top: 0.25rem; font-size: 0.9rem; color: var(--color-slate); }
+  .field-input {
+    display: block;
+    width: 100%;
+    margin-top: 0.5rem;
+    min-height: 3rem;
+    padding: 0.7rem 0.85rem;
+    border: 1.5px solid #8c9294;
+    border-radius: 0.25rem;
+    background: var(--color-white);
+    color: var(--color-charcoal);
+    font: inherit;
+  }
+  .field-input:focus-visible { outline: 3px solid var(--color-bronze); outline-offset: 1px; border-color: var(--color-forest); }
+  .field-input[aria-invalid='true'] { border-color: #a3271f; box-shadow: inset 4px 0 0 #a3271f; }
+  textarea.field-input { min-height: 8rem; resize: vertical; }
+  select.field-input { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23173A24' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.9rem center; padding-right: 2.5rem; }
+  .field-error { margin-top: 0.4rem; font-weight: 600; color: #a3271f; }
+  .field-error:empty { display: none; }
+  .choice { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.35rem 0; cursor: pointer; }
+  .choice input { width: 1.25rem; height: 1.25rem; margin-top: 0.2rem; accent-color: var(--color-forest); flex-shrink: 0; }
 }

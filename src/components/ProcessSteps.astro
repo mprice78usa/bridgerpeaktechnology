@@ -1,0 +1,34 @@
+---
+interface Props {
+  steps: { title: string; body: string }[];
+  /** Background behind the numbered markers, so the connector line is masked cleanly. */
+  surface?: 'white' | 'ivory';
+}
+const { steps, surface = 'white' } = Astro.props;
+const markerBg = surface === 'white' ? 'bg-white' : 'bg-ivory';
+---
+
+<ol class="mt-12 grid gap-0 lg:grid-cols-[repeat(var(--steps),minmax(0,1fr))] lg:gap-6" style={`--steps:${steps.length}`}>
+  {
+    steps.map((s, i) => (
+      <li class="relative grid grid-cols-[2.75rem_1fr] gap-x-4 pb-8 last:pb-0 lg:block lg:pb-0">
+        <span
+          aria-hidden="true"
+          class:list={["relative z-10 flex h-11 w-11 items-center justify-center rounded-full border-2 border-forest font-display font-bold text-forest", markerBg]}
+        >
+          {i + 1}
+        </span>
+        {i < steps.length - 1 && (
+          <span
+            aria-hidden="true"
+            class="absolute top-11 bottom-0 left-[1.3rem] w-px bg-bronze/60 lg:top-[1.35rem] lg:right-[-1.5rem] lg:bottom-auto lg:left-11 lg:h-px lg:w-auto"
+          />
+        )}
+        <div class="lg:mt-5">
+          <h3 class="pt-2 text-step-1 font-bold lg:pt-0">{s.title}</h3>
+          <p class="mt-2 text-[0.95rem] text-slate">{s.body}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>

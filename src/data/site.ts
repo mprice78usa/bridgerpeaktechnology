@@ -6,6 +6,8 @@ export const site = {
   locality: 'Bozeman',
   region: 'MT',
   serviceArea: ['Bozeman', 'Big Sky', 'Belgrade', 'Livingston', 'Southwest Montana'],
+  /** Public contact address. Set this to the alias once it exists; pages hide it while empty. */
+  email: '' as string,
 };
 
 export const quoteHref = '/request-quote';

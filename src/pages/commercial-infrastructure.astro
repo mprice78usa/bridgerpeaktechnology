@@ -1,5 +1,135 @@
 ---
-import DraftPage from '../components/DraftPage.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const surveys = [
+  {
+    name: 'Predictive design',
+    body: 'Coverage modelled from floor plans before any access points are bought, so you buy the right number and put them in the right places.',
+  },
+  {
+    name: 'On-site survey',
+    body: 'We measure real coverage and interference in an existing building and find out why the Wi-Fi struggles.',
+  },
+  {
+    name: 'Post-install validation',
+    body: 'After installation we measure again, to confirm the building is covered the way the design said it would be.',
+  },
+];
+
+const newBuild = [
+  'Data cabling locations and equipment room planning, coordinated with the electrical contractor',
+  'Access point placement based on the floor plan and how each space will be used',
+  'Internet service coordination, so the connection is ready when the building is',
+  'A temporary jobsite network during construction that hands over to the permanent one',
+];
+
+const security = [
+  { name: 'Firewall deployment', body: 'Business firewalls installed and configured for the building and how it is used.' },
+  { name: 'Network segmentation', body: 'Separate networks for staff, guests, cameras and building systems.' },
+  { name: 'Secure remote access', body: 'VPN access for staff and vendors who need to reach the network from outside.' },
+];
+
+const steps = [
+  { title: 'Survey', body: 'We review plans or walk the building and measure what is there today.' },
+  { title: 'Design', body: 'We plan coverage, cabling, equipment and network layout, and put it in writing.' },
+  { title: 'Install', body: 'We install and configure the equipment, working around your schedule.' },
+  { title: 'Validate', body: 'We test coverage and performance against the design before handover.' },
+  { title: 'Support', body: 'We document the network and can maintain it under a managed agreement.' },
+];
 ---
 
-<DraftPage title="Commercial networks" intro="Wi-Fi surveys, heatmaps, network design and firewalls for permanent buildings." />
+<BaseLayout
+  title="Commercial networks"
+  description="Wi-Fi surveys and heatmaps, network design for new buildings, and firewall deployment for hotels, restaurants and commercial buildings in Southwest Montana."
+>
+  <PageHero
+    title="Commercial networks"
+    lead="Wi-Fi surveys, network design and firewalls for buildings that need reliable coverage for years, not months."
+    photo="tripodAtDusk"
+    cta={false}
+    secondary={{ href: '/contact', label: 'Talk to us about a building' }}
+  />
+
+  <section aria-labelledby="survey-heading" class="bg-white">
+    <div class="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div>
+        <h2 id="survey-heading" class="text-step-3 font-bold">Wi-Fi surveys and heatmaps</h2>
+        <p class="measure mt-5 text-slate">
+          A heatmap shows where coverage is strong, where it drops off, and where access points belong. It replaces
+          guesswork with a plan you can hand to an installer.
+        </p>
+      </div>
+      <dl class="divide-y divide-forest/15 border-y border-forest/15">
+        {
+          surveys.map((s) => (
+            <div class="py-6 sm:grid sm:grid-cols-[13rem_1fr] sm:gap-8">
+              <dt class="font-display text-step-1 font-bold text-forest">{s.name}</dt>
+              <dd class="mt-2 text-slate sm:mt-0">{s.body}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="newbuild-heading" class="border-y border-forest/10">
+    <div class="wrap grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1fr_1fr] lg:gap-16">
+      <Photo photo="trailerNetworkRack" ratio="4/3" sizes="(min-width: 1024px) 560px, 100vw" class="lg:order-2" />
+      <div>
+        <h2 id="newbuild-heading" class="text-step-3 font-bold">Networks for new buildings</h2>
+        <p class="measure mt-5 text-slate">
+          Networks are easiest to get right while the walls are still open. We work alongside the general contractor
+          so the network is planned with the building, not added after it.
+        </p>
+        <ul class="mt-6 space-y-3">
+          {
+            newBuild.map((item) => (
+              <li class="flex gap-3">
+                <span aria-hidden="true" class="mt-[0.7rem] h-px w-5 shrink-0 bg-bronze" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="security-heading" class="bg-white">
+    <div class="wrap py-16 md:py-24">
+      <h2 id="security-heading" class="text-step-3 font-bold">Firewalls and network security</h2>
+      <p class="measure mt-5 text-slate">
+        Every network we build is segmented and protected by a business firewall. We can look after it afterwards
+        too, through <a href="/managed-infrastructure" class="link">managed infrastructure</a>.
+      </p>
+      <ul class="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
+        {
+          security.map((s) => (
+            <li class="border-t-2 border-forest pt-4">
+              <h3 class="text-step-1 font-bold">{s.name}</h3>
+              <p class="mt-2 text-[0.95rem] text-slate">{s.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="process-heading" class="border-y border-forest/10">
+    <div class="wrap py-16 md:py-24">
+      <h2 id="process-heading" class="text-step-3 font-bold">How a project runs</h2>
+      <ProcessSteps steps={steps} surface="ivory" />
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Planning a building, or fixing a network?"
+    body="Tell us about the building and what isn't working. We'll suggest a survey, a design, or both."
+    cta="Contact us"
+    href="/contact"
+  />
+</BaseLayout>

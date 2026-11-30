@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Quote request sent" description="Your jobsite quote request has been sent." noindex>
+  <section class="wrap py-20 md:py-28">
+    <h1 class="text-step-4 font-extrabold">Quote request sent</h1>
+    <p class="measure mt-6 text-step-1 leading-relaxed">
+      Thanks. We've received your site details and will follow up by email to scope the deployment.
+    </p>
+    <p class="measure mt-4 text-slate">
+      You should also receive a confirmation email shortly. If it doesn't arrive, check your spam folder.
+    </p>
+    <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+      <a href="/jobsite-connectivity" class="btn btn-secondary">How jobsite connectivity works</a>
+      <a href="/" class="btn btn-secondary">Back to home</a>
+    </div>
+  </section>
+</BaseLayout>

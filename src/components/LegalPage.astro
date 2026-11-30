@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  updated: string;
+}
+const { title, description, updated } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="wrap py-14 md:py-20">
+    <h1 class="text-step-4 font-extrabold">{title}</h1>
+    <p class="mt-4 text-step--1 text-slate">Last updated {updated}</p>
+    <div class="legal mt-10 max-w-[44rem]">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal :global(h2) {
+    margin-top: 2.5rem;
+    font-size: var(--text-step-2);
+    font-weight: 700;
+  }
+  .legal :global(p),
+  .legal :global(ul) {
+    margin-top: 1rem;
+  }
+  .legal :global(ul) {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .legal :global(li + li) {
+    margin-top: 0.4rem;
+  }
+  .legal :global(a) {
+    color: var(--color-forest);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-bronze);
+    text-underline-offset: 0.2em;
+  }
+</style>

@@ -22,8 +22,12 @@ network maintenance.
 - Content in **Astro content collections** (services, industries, project stories, package
   cards) with a git-based CMS so the owner can edit without code.
 - Self-hosted fonts (no Google Fonts runtime requests): **Manrope** for headings, **Inter** for body.
-- Forms: server-side validation + spam protection (honeypot + Turnstile-class challenge),
-  routed to an owner-owned CRM. File uploads: type/size limits, private storage.
+- Forms: `/request-quote` and `/contact` post to `src/pages/api/form.ts` (the only server
+  route; everything else is prerendered). Validation lives in `src/lib/forms.ts` (server is the
+  source of truth; `src/scripts/forms.ts` mirrors it in the browser). Delivery is email via
+  Resend for now (CRM later). Spam: honeypot + minimum fill time, plus Cloudflare Turnstile when
+  its keys are set. Uploads: PDF/PNG/JPG checked by file signature, 3 files / 4 MB total
+  (Vercel's request limit is 4.5 MB). Env vars are typed in `astro.config.mjs`; see `.env.example`.
 - Privacy-aware analytics only (no ad trackers at launch).
 
 ## Brand
@@ -52,6 +56,10 @@ Bronze on forest 2.88 — never use for text.
 Logo rules: horizontal lockup in header, icon-only for favicon and small sizes, ivory/gold or
 mono-white version only on dark backgrounds. Keep clear space; never stretch, shadow, recolor,
 or place on busy photos.
+
+Photos: placeholders from the owner, registered in `src/data/photos.ts` (swap a file there to
+replace it everywhere). Third-party company signage has been blurred; keep doing that for any
+new photo until the client has approved its use.
 
 Look and feel: clean architectural typography, generous whitespace, documentary jobsite
 photography, restrained motion (respect `prefers-reduced-motion`). **Avoid** stock help-desk
