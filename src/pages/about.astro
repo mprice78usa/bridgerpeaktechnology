@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const principles = [
+  {
+    name: 'Local field engineering',
+    body: 'The same local team designs your network, installs it, and comes back when it needs attention.',
+  },
+  {
+    name: 'Repeatable equipment',
+    body: 'Standard, tested kits that go up the same way on every site, so installs are quick and support is simple.',
+  },
+  {
+    name: 'Monitoring as standard',
+    body: 'Every network we run is monitored, so problems are often fixed before anyone on site notices.',
+  },
+  {
+    name: 'Temporary to permanent',
+    body: 'The network that serves the jobsite can lead straight into the one that serves the finished building.',
+  },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="BridgerPeak Technology is a Bozeman, Montana connectivity and network infrastructure company serving construction sites and businesses across Southwest Montana."
+>
+  <PageHero
+    title="About BridgerPeak"
+    lead="A Bozeman connectivity and network infrastructure company, built for the way projects in Southwest Montana actually run."
+    photo="tripodAtDusk"
+  />
+
+  <section aria-labelledby="why-heading" class="bg-white">
+    <div class="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <h2 id="why-heading" class="text-step-3 font-bold">Construction moves faster than broadband</h2>
+      <div class="space-y-5 text-slate">
+        <p class="measure">
+          Across Southwest Montana, job sites are often miles from the nearest cable, and permanent service arrives
+          near the end of a project. Until then, crews make do with phone hotspots and dropped calls.
+        </p>
+        <p class="measure">
+          BridgerPeak exists to close that gap. We deliver the complete managed network: the connection, the Wi-Fi, the
+          security and the support. That's more than a satellite dish, and it means the site works on day one.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-heading" class="border-y border-forest/10">
+    <div class="wrap py-16 md:py-24">
+      <h2 id="how-heading" class="text-step-3 font-bold">How we work</h2>
+      <ul class="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
+        {
+          principles.map((p) => (
+            <li class="border-t-2 border-forest pt-4">
+              <h3 class="text-step-2 font-bold">{p.name}</h3>
+              <p class="measure mt-2 text-slate">{p.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="where-heading" class="bg-white">
+    <div class="wrap grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1fr_1fr] lg:gap-16">
+      <div>
+        <h2 id="where-heading" class="text-step-3 font-bold">Where we work</h2>
+        <p class="measure mt-5 text-slate">
+          We're based in Bozeman and work across Big Sky, Belgrade, Livingston and the rest of Southwest Montana, from
+          town-center builds to sites at the end of a gravel road.
+        </p>
+      </div>
+      <Photo photo="portablePowerSetup" ratio="3/2" sizes="(min-width: 1024px) 560px, 100vw" />
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

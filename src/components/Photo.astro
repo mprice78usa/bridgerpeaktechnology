@@ -1,0 +1,33 @@
+---
+import { Picture } from 'astro:assets';
+import { photos, type PhotoKey } from '../data/photos';
+
+interface Props {
+  photo: PhotoKey;
+  /** CSS sizes hint for responsive selection. */
+  sizes?: string;
+  caption?: string;
+  class?: string;
+  /** Aspect ratio applied with object-fit: cover. */
+  ratio?: '4/3' | '3/2' | '16/9' | '1/1';
+  eager?: boolean;
+}
+
+const { photo, sizes = '(min-width: 1024px) 50vw, 100vw', caption, class: cls, ratio = '4/3', eager = false } = Astro.props;
+const p = photos[photo];
+---
+
+<figure class:list={['m-0', cls]}>
+  <Picture
+    src={p.src}
+    alt={p.alt}
+    formats={['avif', 'webp']}
+    widths={[480, 768, 1024, 1448]}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    class="block h-auto w-full rounded-[3px] object-cover"
+    style={`aspect-ratio: ${ratio}`}
+  />
+  {caption && <figcaption class="mt-3 text-step--1 text-slate">{caption}</figcaption>}
+</figure>

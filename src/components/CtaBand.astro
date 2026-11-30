@@ -1,0 +1,26 @@
+---
+import { quoteHref } from '../data/site';
+
+interface Props {
+  heading?: string;
+  body?: string;
+  cta?: string;
+  href?: string;
+}
+const {
+  heading = "Tell us where and when you're building.",
+  body = "Send the site location, start date and how long you'll be there. We'll follow up to scope the deployment.",
+  cta = 'Request a jobsite quote',
+  href = quoteHref,
+} = Astro.props;
+---
+
+<section aria-labelledby="cta-heading" class="on-dark bg-forest">
+  <div class="wrap flex flex-col gap-8 py-16 md:flex-row md:items-center md:justify-between md:py-20">
+    <div>
+      <h2 id="cta-heading" class="text-step-3 font-bold text-ivory">{heading}</h2>
+      <p class="measure mt-4 text-stone">{body}</p>
+    </div>
+    <a href={href} class="btn btn-on-dark shrink-0">{cta}</a>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+---
+import Photo from './Photo.astro';
+import { quoteHref } from '../data/site';
+import type { PhotoKey } from '../data/photos';
+
+interface Props {
+  title: string;
+  lead: string;
+  photo?: PhotoKey;
+  /** Show the primary quote button. */
+  cta?: boolean;
+  secondary?: { href: string; label: string };
+}
+const { title, lead, photo, cta = true, secondary } = Astro.props;
+---
+
+<section class="border-b border-forest/10">
+  <div
+    class:list={[
+      'wrap grid items-center gap-10 pt-12 pb-14 md:pt-16 md:pb-20',
+      photo && 'lg:grid-cols-[1fr_1fr] lg:gap-16',
+    ]}
+  >
+    <div>
+      <h1 class="text-step-4 font-extrabold">{title}</h1>
+      <p class="measure mt-5 text-step-1 leading-relaxed text-charcoal">{lead}</p>
+      <slot />
+      {
+        (cta || secondary) && (
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            {cta && <a href={quoteHref} class="btn btn-primary">Request a jobsite quote</a>}
+            {secondary && <a href={secondary.href} class="btn btn-secondary">{secondary.label}</a>}
+          </div>
+        )
+      }
+    </div>
+    {photo && <Photo photo={photo} eager ratio="4/3" sizes="(min-width: 1024px) 560px, 100vw" />}
+  </div>
+</section>

@@ -1,0 +1,57 @@
+---
+import { packages, packageRows } from '../data/home';
+---
+
+<!-- Desktop: equipment-schedule table -->
+<div class="mt-10 hidden overflow-hidden rounded-[3px] border border-forest/15 bg-white md:block">
+  <table class="w-full table-fixed border-collapse text-left">
+    <caption class="sr-only">What each SiteConnect package includes</caption>
+    <colgroup><col class="w-[19%]" /><col /><col /><col /></colgroup>
+    <thead>
+      <tr class="border-b-2 border-forest">
+        <td class="p-5"></td>
+        {
+          packages.map((p) => (
+            <th scope="col" class="p-5 align-top">
+              <span class="block font-display text-step-1 font-bold text-forest">{p.name.replace('SiteConnect ', '')}</span>
+              <span class="mt-1 block text-step--1 font-normal text-slate">{p.summary}</span>
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    <tbody>
+      {
+        packageRows.map((row) => (
+          <tr class="border-b border-forest/10 last:border-b-0">
+            <th scope="row" class="p-5 align-top font-display text-[0.95rem] font-semibold text-bronze-text">{row.label}</th>
+            {packages.map((p) => <td class="p-5 align-top text-[0.95rem] leading-relaxed">{p.spec[row.key]}</td>)}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<!-- Mobile: one block per package -->
+<div class="mt-10 space-y-5 md:hidden">
+  {
+    packages.map((p) => (
+      <section class="rounded-[3px] border border-forest/15 bg-white p-5" aria-label={p.name}>
+        <h3 class="text-step-1 font-bold">{p.name}</h3>
+        <p class="mt-1 text-step--1 text-slate">{p.summary}</p>
+        <dl class="mt-4 divide-y divide-forest/10 border-t-2 border-forest">
+          {packageRows.map((row) => (
+            <div class="py-3">
+              <dt class="font-display text-sm font-semibold text-bronze-text">{row.label}</dt>
+              <dd class="mt-0.5">{p.spec[row.key]}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))
+  }
+</div>
+<p class="mt-6 text-step--1 text-slate">
+  Site surveys, installation, removal, extra access points and outdoor mounting are quoted per project.
+</p>

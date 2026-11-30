@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const included = [
+  {
+    name: 'Monitoring',
+    body: 'We watch your connections, firewall and access points remotely, and act on outages and warning signs.',
+  },
+  {
+    name: 'Firewall maintenance',
+    body: 'Firmware updates, rule reviews and configuration backups, so the firewall keeps doing its job.',
+  },
+  {
+    name: 'Network security',
+    body: 'Segmentation, guest isolation, secure remote access, and regular reviews of who can reach what.',
+  },
+  {
+    name: 'Changes and support',
+    body: 'New devices, moved desks, extra coverage, and troubleshooting, including working with your internet provider.',
+  },
+];
+
+const takeover = [
+  { title: 'Assess', body: 'We review what is installed, how it is configured and what is at risk.' },
+  { title: 'Document', body: 'We record the network: equipment, settings, passwords and who to call.' },
+  { title: 'Stabilize', body: 'We fix urgent problems and bring firmware and firewall rules up to date.' },
+  { title: 'Maintain', body: 'Ongoing monitoring, maintenance and support under a written agreement.' },
+];
+---
+
+<BaseLayout
+  title="Managed infrastructure"
+  description="Network monitoring, firewall maintenance and network security for businesses in Bozeman and Southwest Montana, for networks we build and ones we inherit."
+>
+  <PageHero
+    title="Managed infrastructure"
+    lead="Monitoring, firewall maintenance and network security for the networks we build, and the ones we inherit."
+    photo="trailerNetworkRack"
+    cta={false}
+    secondary={{ href: '/contact', label: 'Ask about managed service' }}
+  />
+
+  <section aria-labelledby="included-heading" class="bg-white">
+    <div class="wrap py-16 md:py-24">
+      <h2 id="included-heading" class="text-step-3 font-bold">What's included</h2>
+      <ul class="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
+        {
+          included.map((item) => (
+            <li class="border-t-2 border-forest pt-4">
+              <h3 class="text-step-2 font-bold">{item.name}</h3>
+              <p class="measure mt-2 text-slate">{item.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="support-heading" class="border-y border-forest/10">
+    <div class="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <h2 id="support-heading" class="text-step-3 font-bold">Clear support terms</h2>
+      <div class="space-y-5 text-slate">
+        <p class="measure">
+          Support hours, response targets and what's covered are written into each agreement, so you know exactly what
+          to expect and when.
+        </p>
+        <p class="measure">
+          Monitoring catches many problems before anyone on site notices. When something needs hands on, we're local
+          and can be on site across Southwest Montana.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="takeover-heading" class="bg-white">
+    <div class="wrap py-16 md:py-24">
+      <h2 id="takeover-heading" class="text-step-3 font-bold">Taking over a network we didn't build</h2>
+      <p class="measure mt-5 text-slate">
+        Many networks have no documentation and nobody who remembers how they were set up. We start there.
+      </p>
+      <ProcessSteps steps={takeover} />
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Want someone to look after your network?"
+    body="Tell us what you have today and what keeps going wrong. We'll start with an assessment."
+    cta="Contact us"
+    href="/contact"
+  />
+</BaseLayout>

@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FormShell from '../../components/form/FormShell.astro';
+import Field from '../../components/form/Field.astro';
+import Photo from '../../components/Photo.astro';
+import { DURATIONS, COVERAGE, POWER, UPLOAD } from '../../lib/forms';
+
+const legend = 'font-display text-step-2 font-bold text-forest';
+---
+
+<BaseLayout
+  title="Request a jobsite quote"
+  description="Tell us where and when you're building. Request a quote for managed jobsite internet and Wi-Fi in Bozeman, Big Sky and Southwest Montana."
+>
+  <section class="wrap grid gap-14 pt-12 pb-20 md:pt-16 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-20">
+    <div>
+      <h1 class="text-step-4 font-extrabold">Request a jobsite quote</h1>
+      <p class="measure mt-5 text-step-1 leading-relaxed">
+        Tell us where and when you're building. A rough idea is enough to start; we'll fill in the details on a call
+        or site visit.
+      </p>
+
+      <div class="mt-12 max-w-2xl">
+        <FormShell kind="quote" submitLabel="Send quote request">
+          <fieldset class="space-y-6">
+            <legend class={legend}>About you</legend>
+            <div class="grid gap-6 sm:grid-cols-2">
+              <Field name="name" label="Name" required requiredMessage="Enter your name." autocomplete="name" />
+              <Field name="company" label="Company" required requiredMessage="Enter your company name." autocomplete="organization" />
+              <Field name="email" label="Email" type="email" required requiredMessage="Enter your email address." autocomplete="email" />
+              <Field name="phone" label="Phone" type="tel" autocomplete="tel" maxlength={40} />
+            </div>
+          </fieldset>
+
+          <fieldset class="space-y-6">
+            <legend class={legend}>About the site</legend>
+            <Field
+              name="location"
+              label="Site location"
+              hint="An address, the nearest town, or GPS coordinates."
+              required
+              requiredMessage="Enter the site location, such as an address or nearest town."
+            />
+            <div class="grid gap-6 sm:grid-cols-2">
+              <Field
+                name="start_date"
+                label="Expected start"
+                type="date"
+                hint="An estimate is fine."
+                required
+                requiredMessage="Enter an expected start date. An estimate is fine."
+              />
+              <Field
+                name="duration"
+                label="Estimated duration"
+                type="select"
+                options={DURATIONS}
+                hint="How long you'll need service."
+                required
+                requiredMessage="Choose how long you expect to need service."
+              />
+            </div>
+            <Field
+              name="requirements"
+              label="What does the site need?"
+              type="textarea"
+              hint="Number of trailers, roughly how many people, and anything unusual about the site."
+              required
+              requiredMessage="Tell us briefly what the site needs."
+            />
+          </fieldset>
+
+          <fieldset class="space-y-6">
+            <legend class={legend}>More detail</legend>
+            <p class="field-hint -mt-2">Answer what you know. We'll ask about the rest.</p>
+            <Field name="trailers_users" label="Trailers and users" hint="For example: 2 trailers, about 15 people." />
+
+            <fieldset>
+              <legend class="field-label">Where do you need Wi-Fi? <span class="field-optional">(optional)</span></legend>
+              <div class="mt-2">
+                {COVERAGE.map((c) => <label class="choice"><input type="radio" name="coverage" value={c} /> {c}</label>)}
+              </div>
+              <p class="field-error" data-error-for="coverage"></p>
+            </fieldset>
+
+            <fieldset>
+              <legend class="field-label">Is power available at the trailer? <span class="field-optional">(optional)</span></legend>
+              <div class="mt-2">
+                {POWER.map((c) => <label class="choice"><input type="radio" name="power" value={c} /> {c}</label>)}
+              </div>
+              <p class="field-error" data-error-for="power"></p>
+            </fieldset>
+
+            <Field
+              name="existing_service"
+              label="Existing internet on or near the site"
+              hint="For example: none, a cellular hotspot, or a nearby building."
+            />
+
+            <fieldset>
+              <legend class="field-label">Also needed <span class="field-optional">(optional)</span></legend>
+              <div class="mt-2">
+                <label class="choice"><input type="checkbox" name="cameras" value="yes" /> Site cameras need to connect</label>
+                <label class="choice"><input type="checkbox" name="redundancy" value="yes" /> A backup connection, such as cellular failover</label>
+              </div>
+            </fieldset>
+
+            <div>
+              <label for="f-drawings" class="field-label">Drawings or site plans <span class="field-optional">(optional)</span></label>
+              <p id="f-drawings-hint" class="field-hint">Up to {UPLOAD.maxFiles} files, 4 MB in total. PDF, PNG or JPG.</p>
+              <input
+                id="f-drawings"
+                name="drawings"
+                type="file"
+                multiple
+                accept={UPLOAD.accept}
+                aria-describedby="f-drawings-hint f-drawings-error"
+                class="mt-3 block w-full text-[0.95rem] file:mr-4 file:min-h-11 file:cursor-pointer file:rounded file:border-0 file:bg-forest file:px-4 file:py-2 file:font-display file:font-bold file:text-white hover:file:bg-forest-deep"
+              />
+              <p id="f-drawings-error" class="field-error" data-error-for="drawings"></p>
+            </div>
+          </fieldset>
+        </FormShell>
+      </div>
+    </div>
+
+    <aside class="lg:pt-2" aria-labelledby="next-heading">
+      <div class="lg:sticky lg:top-28">
+        <h2 id="next-heading" class="text-step-2 font-bold">What happens next</h2>
+        <ol class="mt-5 space-y-5">
+          <li>
+            <p class="font-display font-bold text-forest">We review the site</p>
+            <p class="mt-1 text-[0.95rem] text-slate">We look at the location, schedule and what you need.</p>
+          </li>
+          <li>
+            <p class="font-display font-bold text-forest">We follow up</p>
+            <p class="mt-1 text-[0.95rem] text-slate">Usually with a few questions, or to arrange a site visit.</p>
+          </li>
+          <li>
+            <p class="font-display font-bold text-forest">You get a written quote</p>
+            <p class="mt-1 text-[0.95rem] text-slate">Equipment, installation, monthly service and removal, set out clearly.</p>
+          </li>
+        </ol>
+        <Photo photo="remoteSiteTailgate" ratio="4/3" class="mt-10" sizes="(min-width: 1024px) 320px, 100vw" />
+      </div>
+    </aside>
+  </section>
+</BaseLayout>

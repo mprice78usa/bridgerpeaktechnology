@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const construction = {
+  needs: [
+    'Internet in the office trailer from the day it arrives',
+    'Plan rooms, video calls and cloud project software that work',
+    'A separate network for subcontractors, inspectors and visitors',
+    'Connected site cameras at gates, yards and the building',
+    'Coverage on remote sites far from any cable',
+  ],
+  help: [
+    { label: 'SiteConnect packages', href: '/jobsite-connectivity' },
+    { label: 'Optional cellular failover', href: '/jobsite-connectivity' },
+    { label: 'Transition to the permanent building network', href: '/commercial-infrastructure' },
+  ],
+};
+
+const others = [
+  {
+    id: 'hospitality',
+    name: 'Hotels and lodging',
+    body: 'Guests judge a stay by the Wi-Fi. We survey the property, design coverage for rooms and common areas, and keep guest traffic away from the business network.',
+    services: ['Wi-Fi surveys and heatmaps', 'Guest and staff network separation', 'Firewall maintenance'],
+  },
+  {
+    id: 'restaurants',
+    name: 'Restaurants',
+    body: 'Dining rooms, kitchens and patios are hard places for Wi-Fi. We plan coverage that reaches where you need it and keep guest, staff and business devices on separate networks.',
+    services: ['Coverage design', 'Separate guest and staff networks', 'Ongoing support'],
+  },
+  {
+    id: 'commercial',
+    name: 'Commercial buildings',
+    body: 'Owners and tenants need networks that work on move-in day and keep working. We plan networks during construction and maintain them afterwards.',
+    services: ['Networks for new buildings', 'Tenant network segmentation', 'Managed infrastructure'],
+  },
+  {
+    id: 'remote',
+    name: 'Remote operations',
+    body: 'Ranches, lodges, utility sites and seasonal operations often sit beyond any wired service. We bring satellite connectivity and a managed network to wherever the work is.',
+    services: ['Satellite connectivity', 'Battery-backed power options', 'Remote monitoring'],
+  },
+];
+---
+
+<BaseLayout
+  title="Industries"
+  description="Jobsite connectivity for general contractors and developers, plus Wi-Fi and network services for hotels, restaurants, commercial buildings and remote operations in Southwest Montana."
+>
+  <PageHero
+    title="Industries"
+    lead="Built around construction, and useful anywhere reliable connectivity is hard to come by."
+    photo="remoteSiteTailgate"
+  />
+
+  <section aria-labelledby="construction-heading" id="construction" class="bg-white">
+    <div class="wrap py-16 md:py-24">
+      <div class="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div>
+          <h2 id="construction-heading" class="text-step-3 font-bold">Construction</h2>
+          <p class="measure mt-5 text-slate">
+            For general contractors, developers, superintendents and project managers running commercial and remote
+            sites. Jobsite connectivity is what BridgerPeak is built around.
+          </p>
+          <div class="mt-10 grid gap-10 sm:grid-cols-2">
+            <div>
+              <h3 class="text-step-1 font-bold">What sites need</h3>
+              <ul class="mt-4 space-y-2.5">
+                {
+                  construction.needs.map((n) => (
+                    <li class="flex gap-3 text-[0.95rem]">
+                      <span aria-hidden="true" class="mt-[0.65rem] h-px w-4 shrink-0 bg-bronze" />
+                      <span>{n}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-step-1 font-bold">How we help</h3>
+              <ul class="mt-4 space-y-2.5">
+                {construction.help.map((h) => <li><a href={h.href} class="link">{h.label}</a></li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
+        <Photo photo="trailerMastMount" ratio="4/3" sizes="(min-width: 1024px) 480px, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  {
+    others.map((o, i) => (
+      <section aria-labelledby={`${o.id}-heading`} id={o.id} class:list={['border-t border-forest/10', i % 2 === 1 && 'bg-white']}>
+        <div class="wrap grid gap-8 py-14 md:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <h2 id={`${o.id}-heading`} class="text-step-3 font-bold">{o.name}</h2>
+          <div>
+            <p class="measure text-slate">{o.body}</p>
+            <h3 class="mt-6 font-display text-[0.95rem] font-bold text-forest">What we provide</h3>
+            <ul class="mt-2 space-y-1.5">
+              {o.services.map((s) => (
+                <li class="flex gap-3 text-[0.95rem]">
+                  <span aria-hidden="true" class="mt-[0.65rem] h-px w-4 shrink-0 bg-bronze" />
+                  <span>{s}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <CtaBand
+    heading="Not sure if we're a fit?"
+    body="Tell us about the site or building. If we can't help, we'll say so."
+    cta="Contact us"
+    href="/contact"
+  />
+</BaseLayout>

@@ -1,0 +1,156 @@
+---
+// Hero illustration: a typical jobsite connectivity plan drawn like a construction sheet.
+// Purely illustrative — the accessible description carries the meaning.
+---
+
+<figure class="siteplan m-0 rounded-[3px] border border-forest/15 bg-white p-3 shadow-[0_1px_0_rgba(23,58,36,0.06)] sm:p-4">
+  <svg viewBox="0 0 520 440" role="img" aria-labelledby="sp-title sp-desc" class="block h-auto w-full">
+    <title id="sp-title">Typical jobsite connectivity plan</title>
+    <desc id="sp-desc">
+      Plan view of a construction site. A satellite terminal on the office trailer feeds a gateway and firewall
+      inside. One access point covers the office and plan room trailers, and an outdoor access point on a pole
+      covers the laydown yard beside the new building.
+    </desc>
+
+    <defs>
+      <pattern id="sp-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="9" stroke="var(--color-bronze)" stroke-width="1.3" opacity="0.45" />
+      </pattern>
+      <radialGradient id="sp-heat">
+        <stop offset="0" stop-color="var(--color-forest)" stop-opacity="0.42" />
+        <stop offset="0.55" stop-color="var(--color-forest)" stop-opacity="0.16" />
+        <stop offset="1" stop-color="var(--color-forest)" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <!-- Column / row grid, as on structural drawings -->
+    <g class="grid-lines" stroke="var(--color-bronze)" stroke-width="0.8" stroke-dasharray="10 3 2 3" opacity="0.45">
+      <line x1="100" y1="30" x2="100" y2="360" />
+      <line x1="200" y1="30" x2="200" y2="360" />
+      <line x1="300" y1="30" x2="300" y2="360" />
+      <line x1="400" y1="30" x2="400" y2="360" />
+      <line x1="30" y1="100" x2="500" y2="100" />
+      <line x1="30" y1="200" x2="500" y2="200" />
+      <line x1="30" y1="300" x2="500" y2="300" />
+    </g>
+    <g class="sp-text" font-size="11" fill="var(--color-bronze-text)" text-anchor="middle" dominant-baseline="central">
+      <g fill="none" stroke="var(--color-bronze)" stroke-width="1">
+        <circle cx="100" cy="18" r="10" /><circle cx="200" cy="18" r="10" />
+        <circle cx="300" cy="18" r="10" /><circle cx="400" cy="18" r="10" />
+        <circle cx="18" cy="100" r="10" /><circle cx="18" cy="200" r="10" /><circle cx="18" cy="300" r="10" />
+      </g>
+      <text x="100" y="18">A</text><text x="200" y="18">B</text><text x="300" y="18">C</text><text x="400" y="18">D</text>
+      <text x="18" y="100">1</text><text x="18" y="200">2</text><text x="18" y="300">3</text>
+    </g>
+
+    <!-- North arrow -->
+    <g transform="translate(486 18)" class="sp-text">
+      <path d="M0 -12 L7 8 L0 3 L-7 8 Z" fill="var(--color-charcoal)" />
+      <text y="22" font-size="10" text-anchor="middle" fill="var(--color-charcoal)">N</text>
+    </g>
+
+    <!-- Wi-Fi coverage (the one animated moment) -->
+    <g class="heat">
+      <circle class="heat-a" cx="104" cy="268" r="138" fill="url(#sp-heat)" />
+      <circle class="heat-b" cx="372" cy="294" r="112" fill="url(#sp-heat)" />
+    </g>
+    <g fill="none" stroke="var(--color-forest)" stroke-width="1" opacity="0.5" stroke-dasharray="3 4">
+      <circle class="ring ring-1" cx="104" cy="268" r="62" />
+      <circle class="ring ring-2" cx="104" cy="268" r="104" />
+      <circle class="ring ring-3" cx="372" cy="294" r="56" />
+      <circle class="ring ring-4" cx="372" cy="294" r="92" />
+    </g>
+
+    <!-- Property line -->
+    <rect x="45" y="42" width="455" height="318" fill="none" stroke="var(--color-charcoal)" stroke-width="1.4" stroke-dasharray="16 4 3 4" />
+
+    <!-- New building, under construction -->
+    <rect x="255" y="66" width="215" height="132" fill="url(#sp-hatch)" stroke="var(--color-forest)" stroke-width="1.6" />
+    <rect x="262" y="74" width="104" height="22" fill="white" />
+    <text x="268" y="89" class="sp-text" font-size="13" font-weight="600" fill="var(--color-forest)">New building</text>
+
+    <!-- Laydown yard -->
+    <rect x="272" y="238" width="200" height="104" fill="none" stroke="var(--color-slate)" stroke-width="1.2" stroke-dasharray="6 5" />
+    <text x="282" y="333" class="sp-text" font-size="13" fill="var(--color-slate)">Laydown yard</text>
+
+    <!-- Trailers -->
+    <g class="sp-text" font-size="13" font-weight="600" fill="var(--color-forest)" text-anchor="middle">
+      <rect x="75" y="250" width="125" height="36" fill="white" stroke="var(--color-forest)" stroke-width="2" />
+      <text x="137" y="273">Office</text>
+      <rect x="75" y="296" width="125" height="36" fill="white" stroke="var(--color-forest)" stroke-width="2" />
+      <text x="137" y="319">Plan room</text>
+    </g>
+
+    <!-- Satellite terminal on trailer -->
+    <rect x="181" y="238" width="16" height="10" rx="1.5" fill="var(--color-ivory)" stroke="var(--color-charcoal)" stroke-width="1.4" transform="rotate(-18 189 243)" />
+
+    <!-- Access points -->
+    <g stroke="white" stroke-width="2">
+      <circle cx="104" cy="268" r="5.5" fill="var(--color-forest)" />
+      <circle cx="372" cy="294" r="5.5" fill="var(--color-forest)" />
+    </g>
+
+    <!-- Callouts -->
+    <g class="sp-text" font-size="13" fill="var(--color-charcoal)">
+      <g stroke="var(--color-charcoal)" stroke-width="0.9" fill="none">
+        <polyline points="189,237 162,170 56,170" />
+        <polyline points="378,288 410,226 432,226" />
+      </g>
+      <circle cx="189" cy="237" r="2.2" />
+      <circle cx="378" cy="288" r="2.2" />
+      <text x="56" y="144">Satellite terminal</text>
+      <text x="56" y="161" font-size="11.5" fill="var(--color-slate)">Gateway + firewall inside</text>
+      <text x="436" y="222" font-size="13">Outdoor</text>
+      <text x="436" y="238" font-size="13">access point</text>
+    </g>
+
+    <!-- Legend -->
+    <g class="sp-text" font-size="11.5" fill="var(--color-charcoal)">
+      <circle cx="52" cy="388" r="5" fill="var(--color-forest)" stroke="white" stroke-width="2" />
+      <text x="64" y="392">Access point</text>
+      <circle cx="52" cy="414" r="9" fill="url(#sp-heat)" />
+      <text x="64" y="418">Wi-Fi coverage</text>
+    </g>
+
+    <!-- Title block -->
+    <g class="sp-text">
+      <rect x="272" y="374" width="228" height="58" fill="white" stroke="var(--color-charcoal)" stroke-width="1.2" />
+      <line x1="452" y1="374" x2="452" y2="432" stroke="var(--color-charcoal)" stroke-width="1" />
+      <text x="282" y="398" font-size="14" font-weight="700" fill="var(--color-forest)">Site connectivity plan</text>
+      <text x="282" y="419" font-size="11" fill="var(--color-slate)">Typical layout, not to scale</text>
+      <text x="476" y="392" font-size="9.5" text-anchor="middle" fill="var(--color-slate)">Sheet</text>
+      <text x="476" y="416" font-size="16" font-weight="700" text-anchor="middle" fill="var(--color-forest)">C-1</text>
+    </g>
+  </svg>
+</figure>
+
+<style>
+  .siteplan :global(.sp-text) {
+    font-family: var(--font-sans);
+  }
+  .heat-a,
+  .heat-b,
+  .ring {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .heat-a,
+    .heat-b {
+      animation: spread 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .heat-b { animation-delay: 0.35s; }
+    .ring { animation: ring 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    .ring-2 { animation-delay: 0.15s; }
+    .ring-3 { animation-delay: 0.4s; }
+    .ring-4 { animation-delay: 0.55s; }
+  }
+  @keyframes spread {
+    from { transform: scale(0.15); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  @keyframes ring {
+    from { transform: scale(0.3); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+</style>

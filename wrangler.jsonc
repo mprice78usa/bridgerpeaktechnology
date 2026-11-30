@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bridgerpeak-website",
+  "compatibility_date": "2026-11-15",
+  // Buffer and other Node APIs used by the form endpoint.
+  "compatibility_flags": ["nodejs_compat"],
+  // Preview URL on workers.dev until the production domain is approved.
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}

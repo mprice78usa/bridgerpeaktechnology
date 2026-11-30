@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PackagesSchedule from '../components/PackagesSchedule.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import NetworkDiagram from '../components/NetworkDiagram.astro';
+import Photo from '../components/Photo.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { steps } from '../data/home';
+
+const phases = [
+  {
+    name: 'Mobilization',
+    body: 'Site assessment, installation and testing. A one-time charge, quoted up front.',
+  },
+  {
+    name: 'Monthly managed service',
+    body: 'The equipment and the network, monitored and supported for as long as the project runs.',
+  },
+  {
+    name: 'Demobilization',
+    body: 'We remove everything at closeout, or hand the building over to a permanent connection.',
+  },
+];
+
+const siteTypes = [
+  { name: 'Single trailer offices', body: 'A superintendent and a few staff who need email, plans and video calls from day one.' },
+  { name: 'Multi-trailer compounds', body: 'Several trailers, a plan room and visiting subcontractors on one managed network.' },
+  { name: 'Remote and off-grid sites', body: 'Sites far from any cable, where generators or battery power are part of the plan.' },
+  { name: 'Yards and site cameras', body: 'Outdoor coverage for laydown yards, gates and the cameras watching them.' },
+];
+
+const prerequisites = [
+  { name: 'Location and access', body: 'Where the trailers will sit, and how we get to them.' },
+  { name: 'A clear view of the sky', body: 'We check this during the assessment and pick the mounting point.' },
+  { name: 'Power at the trailer', body: 'Battery backup is available and quoted separately.' },
+  { name: 'Your schedule', body: 'When the site opens, and roughly how long it will run.' },
+];
+
+const faqs = [
+  {
+    q: 'How soon can you set up?',
+    a: 'It depends on the site and on equipment availability. Give us your start date in the quote request and we’ll confirm a schedule in writing.',
+  },
+  {
+    q: 'What speeds will we get?',
+    a: 'Satellite performance varies with location, sky view, weather and network load, so we don’t promise fixed speeds. We size each deployment for how the site will use it, and can add a second connection for resilience.',
+  },
+  {
+    q: 'How long is the agreement?',
+    a: 'Agreements are set per project. The minimum term, renewal and removal terms are agreed in writing before installation.',
+  },
+  {
+    q: 'Do we have to buy any equipment?',
+    a: 'No. We own and maintain the equipment, and it leaves with us at closeout.',
+  },
+  {
+    q: 'Can the network move as the site changes?',
+    a: 'Yes. As trailers move or the site grows, we can relocate equipment and add access points. Changes are quoted as they come up.',
+  },
+  {
+    q: 'What if equipment is damaged or stolen?',
+    a: 'Responsibility for damage and theft is set out in the rental agreement before installation, and we recommend mounting and placement that reduce the risk.',
+  },
+];
+---
+
+<BaseLayout
+  title="Jobsite connectivity"
+  description="Managed satellite internet and Wi-Fi for construction trailers, laydown yards and remote sites in Bozeman, Big Sky and Southwest Montana. No wired broadband required."
+>
+  <PageHero
+    title="Jobsite connectivity"
+    lead="Managed internet and Wi-Fi for construction trailers, laydown yards and remote sites, from the first day on site to closeout."
+    photo="trailerMastMount"
+  />
+
+  <!-- Rental model -->
+  <section aria-labelledby="model-heading" class="bg-white">
+    <div class="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div>
+        <h2 id="model-heading" class="text-step-3 font-bold">A service, not a box of equipment</h2>
+        <p class="measure mt-5 text-slate">
+          You don't buy hardware or manage a network. We design the deployment, own and maintain the equipment, and
+          look after it for the life of the project.
+        </p>
+      </div>
+      <dl class="divide-y divide-forest/15 border-y border-forest/15">
+        {
+          phases.map((p) => (
+            <div class="py-6 sm:grid sm:grid-cols-[14rem_1fr] sm:gap-8">
+              <dt class="font-display text-step-1 font-bold text-forest">{p.name}</dt>
+              <dd class="mt-2 text-slate sm:mt-0">{p.body}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Site types -->
+  <section aria-labelledby="sites-heading" class="border-y border-forest/10">
+    <div class="wrap py-16 md:py-24">
+      <h2 id="sites-heading" class="text-step-3 font-bold">Sites we set up</h2>
+      <div class="mt-10 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <ul class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {
+            siteTypes.map((s) => (
+              <li class="border-t-2 border-forest pt-4">
+                <h3 class="text-step-1 font-bold">{s.name}</h3>
+                <p class="mt-2 text-[0.95rem] text-slate">{s.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <Photo photo="portablePowerSetup" ratio="4/3" sizes="(min-width: 1024px) 480px, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section aria-labelledby="packages-heading" class="bg-white">
+    <div class="wrap py-16 md:py-24">
+      <h2 id="packages-heading" class="text-step-3 font-bold">SiteConnect packages</h2>
+      <p class="measure mt-4 text-slate">
+        Three starting points. Each one is sized and quoted for your site after the assessment.
+      </p>
+      <PackagesSchedule />
+    </div>
+  </section>
+
+  <!-- Technology -->
+  <section aria-labelledby="tech-heading" class="on-dark bg-forest text-ivory">
+    <div class="wrap py-16 md:py-24">
+      <h2 id="tech-heading" class="text-step-3 font-bold text-ivory">What's on site</h2>
+      <p class="measure mt-4 text-stone">
+        Business-grade equipment, set up the same way on every site so it's quick to install and easy to support.
+      </p>
+      <NetworkDiagram />
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section aria-labelledby="process-heading" class="bg-white">
+    <div class="wrap py-16 md:py-24">
+      <h2 id="process-heading" class="text-step-3 font-bold">How a deployment runs</h2>
+      <ProcessSteps steps={steps} />
+    </div>
+  </section>
+
+  <!-- What we need -->
+  <section aria-labelledby="needs-heading" class="border-y border-forest/10">
+    <div class="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div>
+        <h2 id="needs-heading" class="text-step-3 font-bold">What we need from you</h2>
+        <p class="measure mt-5 text-slate">Not much. If you don't know an answer yet, we'll work it out together.</p>
+      </div>
+      <ul class="grid gap-x-10 gap-y-7 sm:grid-cols-2">
+        {
+          prerequisites.map((p) => (
+            <li>
+              <h3 class="text-step-1 font-bold">{p.name}</h3>
+              <p class="mt-1.5 text-[0.95rem] text-slate">{p.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section aria-labelledby="faq-heading" class="bg-white">
+    <div class="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <h2 id="faq-heading" class="text-step-3 font-bold">Common questions</h2>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

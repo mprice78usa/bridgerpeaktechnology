@@ -1,0 +1,91 @@
+---
+import logo from '../assets/brand/horizontal.svg';
+import { primaryNav, quoteHref } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="sticky top-0 z-40 border-b border-forest/10 bg-ivory/95 backdrop-blur supports-[backdrop-filter]:bg-ivory/85">
+  <div class="wrap flex h-18 items-center justify-between gap-6">
+    <a href="/" class="shrink-0 py-2" aria-label="BridgerPeak Technology home">
+      <img src={logo.src} width="220" height="28" alt="" class="h-auto w-[180px] sm:w-[210px]" />
+    </a>
+
+    <nav aria-label="Main" class="hidden xl:block">
+      <ul class="flex items-center gap-6 text-[0.95rem] font-medium whitespace-nowrap">
+        {
+          primaryNav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={path === item.href ? 'page' : undefined}
+                class="py-2 text-charcoal hover:text-forest aria-[current=page]:text-forest aria-[current=page]:underline decoration-bronze decoration-2 underline-offset-8"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href={quoteHref} class="btn btn-primary hidden sm:inline-flex">Request a jobsite quote</a>
+      <button
+        type="button"
+        class="inline-flex h-11 w-11 items-center justify-center rounded text-forest xl:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-nav-toggle
+      >
+        <span class="sr-only">Menu</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path data-open d="M4 7h16M4 12h16M4 17h16" />
+          <path data-close class="hidden" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" aria-label="Main" class="hidden border-t border-forest/10 bg-ivory xl:hidden" data-nav-panel>
+    <ul class="wrap flex flex-col py-3">
+      {
+        primaryNav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={path === item.href ? 'page' : undefined}
+              class="block py-3 font-display text-lg font-semibold text-forest"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="pt-3 pb-2">
+        <a href={quoteHref} class="btn btn-primary w-full">Request a jobsite quote</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const panel = document.querySelector<HTMLElement>('[data-nav-panel]');
+  if (toggle && panel) {
+    const set = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.classList.toggle('hidden', !open);
+      toggle.querySelector('[data-open]')?.classList.toggle('hidden', open);
+      toggle.querySelector('[data-close]')?.classList.toggle('hidden', !open);
+    };
+    toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        set(false);
+        toggle.focus();
+      }
+    });
+    matchMedia('(min-width: 80rem)').addEventListener('change', (e) => e.matches && set(false));
+  }
+</script>

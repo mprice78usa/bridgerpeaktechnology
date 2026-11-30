@@ -1,0 +1,22 @@
+---
+interface Props {
+  items: { q: string; a: string }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="divide-y divide-forest/15 border-y border-forest/15">
+  {
+    items.map((item) => (
+      <details class="group py-1">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4 font-display text-step-1 font-bold text-forest [&::-webkit-details-marker]:hidden">
+          {item.q}
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" class="shrink-0 transition-transform group-open:rotate-45">
+            <path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </summary>
+        <p class="measure pb-5 text-slate">{item.a}</p>
+      </details>
+    ))
+  }
+</div>
