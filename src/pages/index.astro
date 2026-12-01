@@ -14,6 +14,7 @@ const packages = (await getCollection('packages')).sort((a, b) => a.data.order -
 
 const page = await getPage('home');
 const steps = (await getPage('shared')).section('deploymentSteps').items;
+const facts = page.section('facts');
 const problem = page.section('problem');
 const pkg = page.section('packages');
 const tech = page.section('technology');
@@ -49,8 +50,19 @@ const jsonLd = {
     <div class="wrap grid items-center gap-12 pt-12 pb-16 md:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:pt-20 lg:pb-24">
       <div>
         <h1 class="text-step-4 font-extrabold">{page.hero.title}</h1>
-        <p class="mt-5 font-display text-step-2 font-semibold leading-snug text-charcoal">{site.tagline}</p>
-        <Paras text={page.hero.lead} class="measure mt-5 text-slate" />
+        <p class="mt-5 max-w-[30ch] font-display text-step-2 font-semibold leading-snug text-charcoal">{page.hero.lead}</p>
+        <ul class="mt-7 space-y-2.5">
+          {
+            facts.items.map((f) => (
+              <li class="flex gap-3">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" class="mt-[0.2rem] shrink-0 text-bronze">
+                  <path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>{f.name}</span>
+              </li>
+            ))
+          }
+        </ul>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href={quoteHref} class="btn btn-primary">Request a jobsite quote</a>
           <a href="/jobsite-connectivity" class="btn btn-secondary">Explore connectivity solutions</a>

@@ -1,8 +1,8 @@
 name: "SiteConnect Enterprise"
 order: 3
-summary: "Large or remote sites with many users."
-bestFor: "Large, complex or remote projects"
-internet: "Multiple satellite and cellular connections, designed for the site"
+summary: "Large, complex or remote projects."
+bestFor: "Large sites with many users"
+internet: "Multiple satellite and cellular connections"
 wifi: "Distributed coverage planned from a site survey"
 network: "Fully managed, segmented network"
 monitoring: "Included"

@@ -1,6 +1,6 @@
 name: "Commercial buildings"
 order: 4
-summary: "Owners and tenants need networks that work on move-in day and keep working. We plan networks during construction and maintain them afterwards."
+summary: "Networks planned during construction and maintained after occupancy, for building owners and tenants."
 services:
   - "Networks for new buildings"
   - "Tenant network segmentation"

@@ -1,39 +1,39 @@
 # Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
 title: Managed infrastructure
-description: Network monitoring, firewall maintenance and network security for businesses in Bozeman and Southwest Montana, for networks we build and ones we inherit.
+description: Network monitoring, firewall maintenance and network security for businesses in Bozeman and Southwest Montana, for new and existing networks.
 hero:
   title: Managed infrastructure
-  lead: Monitoring, firewall maintenance and network security for the networks we build, and the ones we inherit.
+  lead: Monitoring, firewall maintenance and network security for networks BridgerPeak builds and networks it takes over.
 sections:
   included:
-    heading: What's included
+    heading: Included services
     items:
     - name: Monitoring
-      body: We watch your connections, firewall and access points remotely, and act on outages and warning signs.
+      body: Connections, firewalls and access points monitored remotely, with outages and warnings acted on.
     - name: Firewall maintenance
-      body: Firmware updates, rule reviews and configuration backups, so the firewall keeps doing its job.
+      body: Firmware updates, rule reviews and configuration backups.
     - name: Network security
-      body: Segmentation, guest isolation, secure remote access, and regular reviews of who can reach what.
+      body: Segmentation, guest isolation, secure remote access and periodic access reviews.
     - name: Changes and support
-      body: New devices, moved desks, extra coverage, and troubleshooting, including working with your internet provider.
+      body: New devices, additional coverage, troubleshooting and coordination with the internet provider.
   support:
-    heading: Clear support terms
+    heading: Support terms
     body: |-
-      Support hours, response targets and what's covered are written into each agreement, so you know exactly what to expect and when.
+      Support hours, response targets and scope are defined in each written agreement.
 
-      Monitoring catches many problems before anyone on site notices. When something needs hands on, we're local and can be on site across Southwest Montana.
+      Monitoring identifies many issues before they affect users. When on-site work is needed, a local technician is available across Southwest Montana.
   takeover:
-    heading: Taking over a network we didn't build
-    body: Many networks have no documentation and nobody who remembers how they were set up. We start there.
+    heading: Existing networks
+    body: Many networks have no documentation and no record of how they were configured. Takeover begins with an assessment.
     items:
     - name: Assess
-      body: We review what is installed, how it is configured and what is at risk.
+      body: Review of installed equipment, configuration and risk.
     - name: Document
-      body: 'We record the network: equipment, settings, passwords and who to call.'
+      body: Equipment, settings, credentials and contacts recorded.
     - name: Stabilize
-      body: We fix urgent problems and bring firmware and firewall rules up to date.
+      body: Urgent issues resolved; firmware and firewall rules brought up to date.
     - name: Maintain
       body: Ongoing monitoring, maintenance and support under a written agreement.
   cta:
-    heading: Want someone to look after your network?
-    body: Tell us what you have today and what keeps going wrong. We'll start with an assessment.
+    heading: Request a network assessment.
+    body: Describe the current network and any recurring issues. Managed service begins with an assessment.

@@ -1,6 +1,6 @@
 name: "Hotels and lodging"
 order: 2
-summary: "Guests judge a stay by the Wi-Fi. We survey the property, design coverage for rooms and common areas, and keep guest traffic away from the business network."
+summary: "Coverage for guest rooms and common areas, designed from a site survey, with guest traffic separated from the business network."
 services:
   - "Wi-Fi surveys and heatmaps"
   - "Guest and staff network separation"

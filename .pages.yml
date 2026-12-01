@@ -157,6 +157,24 @@ content:
         label: Sections
         type: object
         fields:
+        - name: facts
+          label: Key facts (top of homepage)
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: items
+            label: Items
+            type: object
+            list:
+              min: 1
+            fields:
+            - name: name
+              label: Item
+              type: string
+              required: true
         - name: problem
           label: Problem and solution
           type: object
@@ -943,7 +961,7 @@ content:
         type: object
         fields:
         - name: next
-          label: What happens next
+          label: Next steps
           type: object
           fields:
           - name: heading

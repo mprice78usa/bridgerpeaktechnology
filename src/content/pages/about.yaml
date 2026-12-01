@@ -3,25 +3,25 @@ title: About
 description: BridgerPeak Technology is a Bozeman, Montana connectivity and network infrastructure company serving construction sites and businesses across Southwest Montana.
 hero:
   title: About BridgerPeak
-  lead: A Bozeman connectivity and network infrastructure company, built for the way projects in Southwest Montana actually run.
+  lead: A Bozeman connectivity and network infrastructure company serving construction and commercial projects across Southwest Montana.
 sections:
   why:
-    heading: Construction moves faster than broadband
+    heading: Why BridgerPeak exists
     body: |-
-      Across Southwest Montana, job sites are often miles from the nearest cable, and permanent service arrives near the end of a project. Until then, crews make do with phone hotspots and dropped calls.
+      Across Southwest Montana, job sites are often miles from wired service, and permanent broadband typically arrives near the end of a project. Until then, project teams rely on phone hotspots.
 
-      BridgerPeak exists to close that gap. We deliver the complete managed network: the connection, the Wi-Fi, the security and the support. That's more than a satellite dish, and it means the site works on day one.
+      BridgerPeak closes that gap with a complete managed network: connection, Wi-Fi, security and support, operational from the start of the project.
   how:
     heading: How we work
     items:
     - name: Local field engineering
-      body: The same local team designs your network, installs it, and comes back when it needs attention.
-    - name: Repeatable equipment
-      body: Standard, tested kits that go up the same way on every site, so installs are quick and support is simple.
+      body: One local team designs, installs and supports each network.
+    - name: Standardized deployments
+      body: Tested configurations installed the same way on every site, for faster installation and simpler support.
     - name: Monitoring as standard
-      body: Every network we run is monitored, so problems are often fixed before anyone on site notices.
+      body: Every managed network is monitored remotely.
     - name: Temporary to permanent
-      body: The network that serves the jobsite can lead straight into the one that serves the finished building.
+      body: The jobsite network can transition directly into the finished building’s network.
   where:
-    heading: Where we work
-    body: We're based in Bozeman and work across Big Sky, Belgrade, Livingston and the rest of Southwest Montana, from town-center builds to sites at the end of a gravel road.
+    heading: Service area
+    body: Based in Bozeman, serving Big Sky, Belgrade, Livingston and Southwest Montana, from in-town projects to remote sites.

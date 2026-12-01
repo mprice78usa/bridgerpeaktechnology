@@ -3,49 +3,49 @@ title: Commercial networks
 description: Wi-Fi surveys and heatmaps, network design for new buildings, and firewall deployment for hotels, restaurants and commercial buildings in Southwest Montana.
 hero:
   title: Commercial networks
-  lead: Wi-Fi surveys, network design and firewalls for buildings that need reliable coverage for years, not months.
+  lead: Wi-Fi surveys, network design and firewalls for buildings that need reliable long-term coverage.
 sections:
   surveys:
     heading: Wi-Fi surveys and heatmaps
-    body: A heatmap shows where coverage is strong, where it drops off, and where access points belong. It replaces guesswork with a plan you can hand to an installer.
+    body: A heatmap shows where coverage is strong, where it falls off and where access points belong. The result is a documented plan an installer can follow.
     items:
     - name: Predictive design
-      body: Coverage modelled from floor plans before any access points are bought, so you buy the right number and put them in the right places.
+      body: Coverage modeled from floor plans before access points are purchased, to set the right quantity and placement.
     - name: On-site survey
-      body: We measure real coverage and interference in an existing building and find out why the Wi-Fi struggles.
+      body: Coverage and interference measured in an existing building, with the causes of poor performance identified.
     - name: Post-install validation
-      body: After installation we measure again, to confirm the building is covered the way the design said it would be.
+      body: Coverage measured after installation and checked against the design.
   newBuildings:
     heading: Networks for new buildings
-    body: Networks are easiest to get right while the walls are still open. We work alongside the general contractor so the network is planned with the building, not added after it.
+    body: Networks are best planned while walls are open. BridgerPeak works with the general contractor so the network is designed with the building, not added afterwards.
     items:
-    - name: Data cabling locations and equipment room planning, coordinated with the electrical contractor
-    - name: Access point placement based on the floor plan and how each space will be used
-    - name: Internet service coordination, so the connection is ready when the building is
-    - name: A temporary jobsite network during construction that hands over to the permanent one
+    - name: Data cabling locations and equipment rooms, coordinated with the electrical contractor
+    - name: Access point placement based on floor plans and how each space is used
+    - name: Internet service coordination, so the connection is ready at occupancy
+    - name: A temporary jobsite network during construction, transitioned to the permanent network
   security:
     heading: Firewalls and network security
-    body: Every network we build is segmented and protected by a business firewall. We can look after it afterwards too, through [managed infrastructure](/managed-infrastructure).
+    body: Every network BridgerPeak builds is segmented and protected by a business firewall, and can be maintained afterwards through [managed infrastructure](/managed-infrastructure).
     items:
     - name: Firewall deployment
-      body: Business firewalls installed and configured for the building and how it is used.
+      body: Business firewalls installed and configured for the building and its use.
     - name: Network segmentation
       body: Separate networks for staff, guests, cameras and building systems.
     - name: Secure remote access
-      body: VPN access for staff and vendors who need to reach the network from outside.
+      body: VPN access for staff and vendors who need to reach the network remotely.
   process:
-    heading: How a project runs
+    heading: Project process
     items:
     - name: Survey
-      body: We review plans or walk the building and measure what is there today.
+      body: Plan review or on-site measurement of existing conditions.
     - name: Design
-      body: We plan coverage, cabling, equipment and network layout, and put it in writing.
+      body: Coverage, cabling, equipment and network layout, documented in writing.
     - name: Install
-      body: We install and configure the equipment, working around your schedule.
+      body: Equipment installed and configured around the building schedule.
     - name: Validate
-      body: We test coverage and performance against the design before handover.
+      body: Coverage and performance tested against the design before handover.
     - name: Support
-      body: We document the network and can maintain it under a managed agreement.
+      body: Network documented, with ongoing maintenance available under a managed agreement.
   cta:
-    heading: Planning a building, or fixing a network?
-    body: Tell us about the building and what isn't working. We'll suggest a survey, a design, or both.
+    heading: Discuss a building or an existing network.
+    body: Describe the building and any current issues. BridgerPeak will recommend a survey, a design, or both.
