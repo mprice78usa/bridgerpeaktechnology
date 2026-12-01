@@ -1,5 +1,6 @@
 ---
 import { quoteHref } from '../data/site';
+import { getPage } from '../lib/pages';
 
 interface Props {
   heading?: string;
@@ -7,12 +8,9 @@ interface Props {
   cta?: string;
   href?: string;
 }
-const {
-  heading = "Tell us where and when you're building.",
-  body = "Send the site location, start date and how long you'll be there. We'll follow up to scope the deployment.",
-  cta = 'Request a jobsite quote',
-  href = quoteHref,
-} = Astro.props;
+// Without a heading, show the shared "request a quote" band from src/content/pages/shared.yaml.
+const fallback = Astro.props.heading ? undefined : (await getPage('shared')).section('quoteCta');
+const { heading = fallback!.heading, body = fallback!.body, cta = 'Request a jobsite quote', href = quoteHref } = Astro.props;
 ---
 
 <section aria-labelledby="cta-heading" class="on-dark bg-forest">

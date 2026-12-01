@@ -46,4 +46,19 @@ const packages = defineCollection({
   }),
 });
 
-export const collections = { photos, industries, packages };
+// Page text: one file per page (plus "shared"). Each page has an optional title and
+// description, an optional hero, and named sections. Section text may hold several paragraphs
+// (separated by a blank line) and internal links written as [text](/path).
+const item = z.object({ name: z.string(), body: z.string().optional(), href: z.string().startsWith('/').optional() });
+const section = z.object({ heading: z.string(), body: z.string().optional(), items: z.array(item).optional() });
+const pages = defineCollection({
+  loader: glob({ pattern: '*.{yaml,yml}', base: './src/content/pages' }),
+  schema: z.object({
+    title: z.string().optional(),
+    description: z.string().optional(),
+    hero: z.object({ title: z.string(), lead: z.string() }).optional(),
+    sections: z.record(z.string(), section),
+  }),
+});
+
+export const collections = { photos, industries, packages, pages };

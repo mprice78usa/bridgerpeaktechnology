@@ -1,0 +1,53 @@
+# Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
+hero:
+  title: Internet before infrastructure.
+  lead: Managed satellite internet and site-wide Wi-Fi for job trailers, laydown yards and remote sites. We design it, install it, keep watch over it, and take it out at closeout. No wired broadband required.
+sections:
+  problem:
+    heading: Your trailer is on site months before the phone company.
+    body: Permanent broadband usually arrives near the end of a project. Your superintendent, plan room and site cameras need to be online on day one.
+    items:
+    - name: Satellite internet
+      body: The site gets its own connection on the day equipment arrives, wherever the site is.
+    - name: Managed site Wi-Fi
+      body: One network across trailers and yard, with separate networks for staff, guests and cameras.
+    - name: Optional cellular failover
+      body: A second connection takes over automatically if the primary one drops.
+  packages:
+    heading: SiteConnect packages
+    body: Every deployment is quoted for your site and schedule. Pick a starting point, and we'll size it during the site assessment.
+  process:
+    heading: From site walk to closeout
+  technology:
+    heading: How the network fits together
+    body: Every deployment uses the same proven building blocks, sized to the site. The same local team designs, installs and supports it.
+  beyond:
+    heading: Beyond the jobsite
+    body: Many sites that start on a temporary network finish with a permanent one. We design and maintain networks for buildings that need to work for years.
+    items:
+    - name: Wi-Fi surveys and heatmaps
+      body: Measure coverage before buying access points, or find out why existing Wi-Fi struggles.
+      href: /commercial-infrastructure
+    - name: Networks for new buildings
+      body: Plan cabling, equipment rooms and coverage alongside the construction schedule.
+      href: /commercial-infrastructure
+    - name: Firewall deployment and maintenance
+      body: Install, update and look after firewalls and network security over the long term.
+      href: /managed-infrastructure
+  industries:
+    heading: Who we work with
+    items:
+    - name: Hotels and lodging
+      body: Guest and back-of-house Wi-Fi that covers the whole property.
+    - name: Restaurants
+      body: Separate networks for guests and staff, with coverage from dining room to patio.
+    - name: Commercial buildings
+      body: Coverage surveys, tenant networks and firewall management.
+    - name: Remote operations
+      body: Connectivity for sites that are a long way from the nearest cable.
+  construction:
+    heading: Construction
+    body: General contractors, developers, superintendents and project managers running commercial and remote sites. Jobsite connectivity is what we're built around.
+  serviceArea:
+    heading: Service area
+    body: Based in Bozeman, working across Big Sky, Belgrade, Livingston and the rest of Southwest Montana.

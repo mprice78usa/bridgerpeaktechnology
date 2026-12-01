@@ -1,0 +1,39 @@
+# Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
+title: Managed infrastructure
+description: Network monitoring, firewall maintenance and network security for businesses in Bozeman and Southwest Montana, for networks we build and ones we inherit.
+hero:
+  title: Managed infrastructure
+  lead: Monitoring, firewall maintenance and network security for the networks we build, and the ones we inherit.
+sections:
+  included:
+    heading: What's included
+    items:
+    - name: Monitoring
+      body: We watch your connections, firewall and access points remotely, and act on outages and warning signs.
+    - name: Firewall maintenance
+      body: Firmware updates, rule reviews and configuration backups, so the firewall keeps doing its job.
+    - name: Network security
+      body: Segmentation, guest isolation, secure remote access, and regular reviews of who can reach what.
+    - name: Changes and support
+      body: New devices, moved desks, extra coverage, and troubleshooting, including working with your internet provider.
+  support:
+    heading: Clear support terms
+    body: |-
+      Support hours, response targets and what's covered are written into each agreement, so you know exactly what to expect and when.
+
+      Monitoring catches many problems before anyone on site notices. When something needs hands on, we're local and can be on site across Southwest Montana.
+  takeover:
+    heading: Taking over a network we didn't build
+    body: Many networks have no documentation and nobody who remembers how they were set up. We start there.
+    items:
+    - name: Assess
+      body: We review what is installed, how it is configured and what is at risk.
+    - name: Document
+      body: 'We record the network: equipment, settings, passwords and who to call.'
+    - name: Stabilize
+      body: We fix urgent problems and bring firmware and firewall rules up to date.
+    - name: Maintain
+      body: Ongoing monitoring, maintenance and support under a written agreement.
+  cta:
+    heading: Want someone to look after your network?
+    body: Tell us what you have today and what keeps going wrong. We'll start with an assessment.

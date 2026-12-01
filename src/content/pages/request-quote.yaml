@@ -1,0 +1,16 @@
+# Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
+title: Request a jobsite quote
+description: Tell us where and when you're building. Request a quote for managed jobsite internet and Wi-Fi in Bozeman, Big Sky and Southwest Montana.
+hero:
+  title: Request a jobsite quote
+  lead: Tell us where and when you're building. A rough idea is enough to start; we'll fill in the details on a call or site visit.
+sections:
+  next:
+    heading: What happens next
+    items:
+    - name: We review the site
+      body: We look at the location, schedule and what you need.
+    - name: We follow up
+      body: Usually with a few questions, or to arrange a site visit.
+    - name: You get a written quote
+      body: Equipment, installation, monthly service and removal, set out clearly.

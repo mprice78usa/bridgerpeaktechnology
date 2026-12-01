@@ -1,0 +1,18 @@
+# Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
+sections:
+  deploymentSteps:
+    heading: Deployment steps
+    items:
+    - name: Assess
+      body: We visit the site and check sky view, power, and where people and cameras need coverage.
+    - name: Design
+      body: We plan equipment placement, coverage and separate networks for staff, guests and cameras.
+    - name: Deploy
+      body: We mount, cable and test everything, so the trailer is ready when your team moves in.
+    - name: Monitor
+      body: We watch the network remotely and handle changes as the site grows and moves.
+    - name: Recover or transition
+      body: At closeout we remove the equipment, or help move the building to a permanent connection.
+  quoteCta:
+    heading: Tell us where and when you're building.
+    body: Send the site location, start date and how long you'll be there. We'll follow up to scope the deployment.

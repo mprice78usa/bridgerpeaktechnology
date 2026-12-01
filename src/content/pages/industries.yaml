@@ -1,0 +1,10 @@
+# Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
+title: Industries
+description: Jobsite connectivity for general contractors and developers, plus Wi-Fi and network services for hotels, restaurants, commercial buildings and remote operations in Southwest Montana.
+hero:
+  title: Industries
+  lead: Built around construction, and useful anywhere reliable connectivity is hard to come by.
+sections:
+  cta:
+    heading: Not sure if we're a fit?
+    body: Tell us about the site or building. If we can't help, we'll say so.

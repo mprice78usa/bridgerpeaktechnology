@@ -4,6 +4,10 @@ import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { getCollection } from 'astro:content';
+import { getPage } from '../lib/pages';
+
+const page = await getPage('industries');
+const cta = page.section('cta');
 
 const all = (await getCollection('industries')).sort((a, b) => a.data.order - b.data.order);
 const construction = all.find((i) => i.id === 'construction');
@@ -18,13 +22,10 @@ const help = [
 ];
 ---
 
-<BaseLayout
-  title="Industries"
-  description="Jobsite connectivity for general contractors and developers, plus Wi-Fi and network services for hotels, restaurants, commercial buildings and remote operations in Southwest Montana."
->
+<BaseLayout title={page.title} description={page.description}>
   <PageHero
-    title="Industries"
-    lead="Built around construction, and useful anywhere reliable connectivity is hard to come by."
+    title={page.hero.title}
+    lead={page.hero.lead}
     photo="industries-hero"
   />
 
@@ -91,8 +92,8 @@ const help = [
   }
 
   <CtaBand
-    heading="Not sure if we're a fit?"
-    body="Tell us about the site or building. If we can't help, we'll say so."
+    heading={cta.heading}
+    body={cta.body}
     cta="Contact us"
     href="/contact"
   />

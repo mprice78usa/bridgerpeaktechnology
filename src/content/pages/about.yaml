@@ -1,0 +1,27 @@
+# Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
+title: About
+description: BridgerPeak Technology is a Bozeman, Montana connectivity and network infrastructure company serving construction sites and businesses across Southwest Montana.
+hero:
+  title: About BridgerPeak
+  lead: A Bozeman connectivity and network infrastructure company, built for the way projects in Southwest Montana actually run.
+sections:
+  why:
+    heading: Construction moves faster than broadband
+    body: |-
+      Across Southwest Montana, job sites are often miles from the nearest cable, and permanent service arrives near the end of a project. Until then, crews make do with phone hotspots and dropped calls.
+
+      BridgerPeak exists to close that gap. We deliver the complete managed network: the connection, the Wi-Fi, the security and the support. That's more than a satellite dish, and it means the site works on day one.
+  how:
+    heading: How we work
+    items:
+    - name: Local field engineering
+      body: The same local team designs your network, installs it, and comes back when it needs attention.
+    - name: Repeatable equipment
+      body: Standard, tested kits that go up the same way on every site, so installs are quick and support is simple.
+    - name: Monitoring as standard
+      body: Every network we run is monitored, so problems are often fixed before anyone on site notices.
+    - name: Temporary to permanent
+      body: The network that serves the jobsite can lead straight into the one that serves the finished building.
+  where:
+    heading: Where we work
+    body: We're based in Bozeman and work across Big Sky, Belgrade, Livingston and the rest of Southwest Montana, from town-center builds to sites at the end of a gravel road.

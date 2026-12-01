@@ -2,20 +2,20 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FormShell from '../../components/form/FormShell.astro';
 import Field from '../../components/form/Field.astro';
+import Paras from '../../components/Paras.astro';
 import { site, quoteHref } from '../../data/site';
+import { getPage } from '../../lib/pages';
+
+const page = await getPage('contact');
+const quote = page.section('quote');
+const where = page.section('where');
 ---
 
-<BaseLayout
-  title="Contact"
-  description="Contact BridgerPeak Technology in Bozeman, MT about jobsite internet, commercial Wi-Fi or network infrastructure."
->
+<BaseLayout title={page.title} description={page.description}>
   <section class="wrap grid gap-14 pt-12 pb-20 md:pt-16 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-20">
     <div>
-      <h1 class="text-step-4 font-extrabold">Contact</h1>
-      <p class="measure mt-5 text-step-1 leading-relaxed">
-        Questions about a building, an existing network, or whether we can help? Send a message and we'll reply by
-        email.
-      </p>
+      <h1 class="text-step-4 font-extrabold">{page.hero.title}</h1>
+      <Paras text={page.hero.lead} class="measure mt-5 text-step-1 leading-relaxed" />
       <div class="mt-12 max-w-2xl">
         <FormShell kind="contact" submitLabel="Send message" enctype="application/x-www-form-urlencoded">
           <div class="grid gap-6 sm:grid-cols-2">
@@ -31,16 +31,13 @@ import { site, quoteHref } from '../../data/site';
 
     <aside class="space-y-10 lg:pt-2">
       <div class="border-l-4 border-bronze pl-5">
-        <h2 class="text-step-1 font-bold">Planning a jobsite?</h2>
-        <p class="mt-2 text-[0.95rem] text-slate">The quote form asks the questions we need to size a deployment.</p>
+        <h2 class="text-step-1 font-bold">{quote.heading}</h2>
+        <Paras text={quote.body} class="mt-2 text-[0.95rem] text-slate" />
         <a href={quoteHref} class="link mt-3 inline-block">Request a jobsite quote</a>
       </div>
       <div>
-        <h2 class="text-step-1 font-bold">Where we work</h2>
-        <p class="mt-2 text-[0.95rem] text-slate">
-          Based in {site.locality}, {site.region}. Working across Big Sky, Belgrade, Livingston and the rest of Southwest
-          Montana.
-        </p>
+        <h2 class="text-step-1 font-bold">{where.heading}</h2>
+        <Paras text={where.body} class="mt-2 text-[0.95rem] text-slate" />
       </div>
       {
         site.email && (

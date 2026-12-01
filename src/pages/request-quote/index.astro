@@ -3,22 +3,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import FormShell from '../../components/form/FormShell.astro';
 import Field from '../../components/form/Field.astro';
 import Photo from '../../components/Photo.astro';
+import Paras from '../../components/Paras.astro';
 import { DURATIONS, COVERAGE, POWER, UPLOAD } from '../../lib/forms';
+import { getPage } from '../../lib/pages';
+
+const page = await getPage('request-quote');
+const next = page.section('next');
 
 const legend = 'font-display text-step-2 font-bold text-forest';
 ---
 
-<BaseLayout
-  title="Request a jobsite quote"
-  description="Tell us where and when you're building. Request a quote for managed jobsite internet and Wi-Fi in Bozeman, Big Sky and Southwest Montana."
->
+<BaseLayout title={page.title} description={page.description}>
   <section class="wrap grid gap-14 pt-12 pb-20 md:pt-16 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-20">
     <div>
-      <h1 class="text-step-4 font-extrabold">Request a jobsite quote</h1>
-      <p class="measure mt-5 text-step-1 leading-relaxed">
-        Tell us where and when you're building. A rough idea is enough to start; we'll fill in the details on a call
-        or site visit.
-      </p>
+      <h1 class="text-step-4 font-extrabold">{page.hero.title}</h1>
+      <Paras text={page.hero.lead} class="measure mt-5 text-step-1 leading-relaxed" />
 
       <div class="mt-12 max-w-2xl">
         <FormShell kind="quote" submitLabel="Send quote request">
@@ -126,20 +125,16 @@ const legend = 'font-display text-step-2 font-bold text-forest';
 
     <aside class="lg:pt-2" aria-labelledby="next-heading">
       <div class="lg:sticky lg:top-28">
-        <h2 id="next-heading" class="text-step-2 font-bold">What happens next</h2>
+        <h2 id="next-heading" class="text-step-2 font-bold">{next.heading}</h2>
         <ol class="mt-5 space-y-5">
-          <li>
-            <p class="font-display font-bold text-forest">We review the site</p>
-            <p class="mt-1 text-[0.95rem] text-slate">We look at the location, schedule and what you need.</p>
-          </li>
-          <li>
-            <p class="font-display font-bold text-forest">We follow up</p>
-            <p class="mt-1 text-[0.95rem] text-slate">Usually with a few questions, or to arrange a site visit.</p>
-          </li>
-          <li>
-            <p class="font-display font-bold text-forest">You get a written quote</p>
-            <p class="mt-1 text-[0.95rem] text-slate">Equipment, installation, monthly service and removal, set out clearly.</p>
-          </li>
+          {
+            next.items.map((it) => (
+              <li>
+                <p class="font-display font-bold text-forest">{it.name}</p>
+                <p class="mt-1 text-[0.95rem] text-slate">{it.body}</p>
+              </li>
+            ))
+          }
         </ol>
         <Photo slot="quote-sidebar" ratio="4/3" class="mt-10" sizes="(min-width: 1024px) 320px, 100vw" />
       </div>
