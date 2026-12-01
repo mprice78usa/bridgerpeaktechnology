@@ -9,6 +9,7 @@ import trailerNetworkRack from '../assets/photos/trailer-network-rack.jpg';
 import rackWalkthrough from '../assets/photos/rack-walkthrough.jpg';
 import wifiHeatmapSurvey from '../assets/photos/wifi-heatmap-survey.jpg';
 import ceilingAccessPoint from '../assets/photos/ceiling-access-point.jpg';
+import managedNetworkRack from '../assets/photos/managed-network-rack.jpg';
 
 export const photos = {
   trailerMastMount: {
@@ -42,6 +43,10 @@ export const photos = {
   ceilingAccessPoint: {
     src: ceilingAccessPoint,
     alt: 'Ceiling-mounted wireless access point in a commercial office with glass-walled meeting rooms',
+  },
+  managedNetworkRack: {
+    src: managedNetworkRack,
+    alt: 'Network rack with a Fortinet firewall, Peplink router and patched switches, with a Wi-Fi heatmap on a screen in the office behind',
   },
 } as const;
 
