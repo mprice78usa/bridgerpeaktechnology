@@ -16,6 +16,7 @@ import restaurantCounterAp from '../assets/photos/restaurant-counter-ap.jpg';
 import lodgeLobbyAp from '../assets/photos/lodge-lobby-ap.jpg';
 import gravelRoadRemoteSite from '../assets/photos/gravel-road-remote-site.jpg';
 import trailerRoofInstall from '../assets/photos/trailer-roof-install.jpg';
+import trailerSunsetSite from '../assets/photos/trailer-sunset-site.jpg';
 
 export const photos = {
   trailerMastMount: {
@@ -77,6 +78,10 @@ export const photos = {
   trailerRoofInstall: {
     src: trailerRoofInstall,
     alt: 'Technician in a safety harness setting up a satellite terminal on a job trailer roof at sunset, with a steel-frame building going up behind',
+  },
+  trailerSunsetSite: {
+    src: trailerSunsetSite,
+    alt: 'Satellite terminal on a wall bracket outside a lit job trailer at sunset, overlooking a muddy construction site with a steel frame and mountains beyond',
   },
 } as const;
 
