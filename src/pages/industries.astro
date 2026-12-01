@@ -3,51 +3,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { getCollection } from 'astro:content';
 
-const construction = {
-  needs: [
-    'Internet in the office trailer from the day it arrives',
-    'Plan rooms, video calls and cloud project software that work',
-    'A separate network for subcontractors, inspectors and visitors',
-    'Connected site cameras at gates, yards and the building',
-    'Coverage on remote sites far from any cable',
-  ],
-  help: [
-    { label: 'SiteConnect packages', href: '/jobsite-connectivity' },
-    { label: 'Optional cellular failover', href: '/jobsite-connectivity' },
-    { label: 'Transition to the permanent building network', href: '/commercial-infrastructure' },
-  ],
-};
+const all = (await getCollection('industries')).sort((a, b) => a.data.order - b.data.order);
+const construction = all.find((i) => i.id === 'construction');
+if (!construction) throw new Error('Missing src/content/industries/construction.yaml');
+const others = all.filter((i) => i.id !== 'construction');
 
-const others = [
-  {
-    id: 'hospitality',
-    photo: 'lodgeLobbyAp' as const,
-    name: 'Hotels and lodging',
-    body: 'Guests judge a stay by the Wi-Fi. We survey the property, design coverage for rooms and common areas, and keep guest traffic away from the business network.',
-    services: ['Wi-Fi surveys and heatmaps', 'Guest and staff network separation', 'Firewall maintenance'],
-  },
-  {
-    id: 'restaurants',
-    photo: 'restaurantCounterAp' as const,
-    name: 'Restaurants',
-    body: 'Dining rooms, kitchens and patios are hard places for Wi-Fi. We plan coverage that reaches where you need it and keep guest, staff and business devices on separate networks.',
-    services: ['Coverage design', 'Separate guest and staff networks', 'Ongoing support'],
-  },
-  {
-    id: 'commercial',
-    photo: 'officeWifiSurvey' as const,
-    name: 'Commercial buildings',
-    body: 'Owners and tenants need networks that work on move-in day and keep working. We plan networks during construction and maintain them afterwards.',
-    services: ['Networks for new buildings', 'Tenant network segmentation', 'Managed infrastructure'],
-  },
-  {
-    id: 'remote',
-    photo: 'remoteSiteTailgate' as const,
-    name: 'Remote operations',
-    body: 'Ranches, lodges, utility sites and seasonal operations often sit beyond any wired service. We bring satellite connectivity and a managed network to wherever the work is.',
-    services: ['Satellite connectivity', 'Battery-backed power options', 'Remote monitoring'],
-  },
+// Links stay in code so a CMS edit can't break them.
+const help = [
+  { label: 'SiteConnect packages', href: '/jobsite-connectivity' },
+  { label: 'Optional cellular failover', href: '/jobsite-connectivity' },
+  { label: 'Transition to the permanent building network', href: '/commercial-infrastructure' },
 ];
 ---
 
@@ -58,24 +25,21 @@ const others = [
   <PageHero
     title="Industries"
     lead="Built around construction, and useful anywhere reliable connectivity is hard to come by."
-    photo="ranchRemoteKit"
+    photo="industries-hero"
   />
 
   <section aria-labelledby="construction-heading" id="construction" class="bg-white">
     <div class="wrap py-16 md:py-24">
       <div class="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div>
-          <h2 id="construction-heading" class="text-step-3 font-bold">Construction</h2>
-          <p class="measure mt-5 text-slate">
-            For general contractors, developers, superintendents and project managers running commercial and remote
-            sites. Jobsite connectivity is what BridgerPeak is built around.
-          </p>
+          <h2 id="construction-heading" class="text-step-3 font-bold">{construction.data.name}</h2>
+          <p class="measure mt-5 text-slate">{construction.data.summary}</p>
           <div class="mt-10 grid gap-10 sm:grid-cols-2">
             <div>
               <h3 class="text-step-1 font-bold">What sites need</h3>
               <ul class="mt-4 space-y-2.5">
                 {
-                  construction.needs.map((n) => (
+                  construction.data.needs.map((n) => (
                     <li class="flex gap-3 text-[0.95rem]">
                       <span aria-hidden="true" class="mt-[0.65rem] h-px w-4 shrink-0 bg-bronze" />
                       <span>{n}</span>
@@ -87,12 +51,12 @@ const others = [
             <div>
               <h3 class="text-step-1 font-bold">How we help</h3>
               <ul class="mt-4 space-y-2.5">
-                {construction.help.map((h) => <li><a href={h.href} class="link">{h.label}</a></li>)}
+                {help.map((h) => <li><a href={h.href} class="link">{h.label}</a></li>)}
               </ul>
             </div>
           </div>
         </div>
-        <Photo photo="trailerSunsetSite" ratio="4/3" sizes="(min-width: 1024px) 480px, 100vw" />
+        <Photo src={construction.data.photo} alt={construction.data.photoAlt} ratio="4/3" sizes="(min-width: 1024px) 480px, 100vw" />
       </div>
     </div>
   </section>
@@ -102,17 +66,18 @@ const others = [
       <section aria-labelledby={`${o.id}-heading`} id={o.id} class:list={['border-t border-forest/10', i % 2 === 1 && 'bg-white']}>
         <div class="wrap grid items-center gap-10 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
           <Photo
-            photo={o.photo}
+            src={o.data.photo}
+            alt={o.data.photoAlt}
             ratio="3/2"
             sizes="(min-width: 1024px) 560px, 100vw"
             class:list={[i % 2 === 1 && 'lg:order-2']}
           />
           <div>
-            <h2 id={`${o.id}-heading`} class="text-step-3 font-bold">{o.name}</h2>
-            <p class="measure mt-5 text-slate">{o.body}</p>
+            <h2 id={`${o.id}-heading`} class="text-step-3 font-bold">{o.data.name}</h2>
+            <p class="measure mt-5 text-slate">{o.data.summary}</p>
             <h3 class="mt-6 font-display text-[0.95rem] font-bold text-forest">What we provide</h3>
             <ul class="mt-2 space-y-1.5">
-              {o.services.map((s) => (
+              {o.data.services.map((s) => (
                 <li class="flex gap-3 text-[0.95rem]">
                   <span aria-hidden="true" class="mt-[0.65rem] h-px w-4 shrink-0 bg-bronze" />
                   <span>{s}</span>

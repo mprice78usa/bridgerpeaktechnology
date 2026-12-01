@@ -6,7 +6,10 @@ import ProcessSteps from '../components/ProcessSteps.astro';
 import NetworkDiagram from '../components/NetworkDiagram.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site, quoteHref } from '../data/site';
-import { packages, steps, beyond, industries } from '../data/home';
+import { getCollection } from 'astro:content';
+import { steps, beyond, industries } from '../data/home';
+
+const packages = (await getCollection('packages')).sort((a, b) => a.data.order - b.data.order).map((p) => p.data);
 
 const areaList = `${site.serviceArea.slice(0, -1).join(', ')} and ${site.serviceArea.at(-1)}`;
 

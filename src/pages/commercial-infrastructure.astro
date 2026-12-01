@@ -49,7 +49,7 @@ const steps = [
   <PageHero
     title="Commercial networks"
     lead="Wi-Fi surveys, network design and firewalls for buildings that need reliable coverage for years, not months."
-    photo="rackWalkthrough"
+    photo="commercial-hero"
     cta={false}
     secondary={{ href: '/contact', label: 'Talk to us about a building' }}
   />
@@ -62,7 +62,7 @@ const steps = [
           A heatmap shows where coverage is strong, where it drops off, and where access points belong. It replaces
           guesswork with a plan you can hand to an installer.
         </p>
-        <Photo photo="wifiHeatmapSurvey" ratio="4/5" sizes="(min-width: 1024px) 420px, 100vw" class="mt-10 max-w-md" />
+        <Photo slot="commercial-surveys" ratio="4/5" sizes="(min-width: 1024px) 420px, 100vw" class="mt-10 max-w-md" />
       </div>
       <dl class="self-start divide-y divide-forest/15 border-y border-forest/15">
         {
@@ -79,7 +79,7 @@ const steps = [
 
   <section aria-labelledby="newbuild-heading" class="border-y border-forest/10">
     <div class="wrap grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1fr_1fr] lg:gap-16">
-      <Photo photo="ceilingAccessPoint" ratio="4/5" sizes="(min-width: 1024px) 448px, 100vw" class="max-w-md lg:order-2 lg:justify-self-end lg:w-full" />
+      <Photo slot="commercial-new-buildings" ratio="4/5" sizes="(min-width: 1024px) 448px, 100vw" class="max-w-md lg:order-2 lg:justify-self-end lg:w-full" />
       <div>
         <h2 id="newbuild-heading" class="text-step-3 font-bold">Networks for new buildings</h2>
         <p class="measure mt-5 text-slate">

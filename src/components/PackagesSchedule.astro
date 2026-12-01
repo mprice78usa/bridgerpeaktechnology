@@ -1,5 +1,8 @@
 ---
-import { packages, packageRows } from '../data/home';
+import { getCollection } from 'astro:content';
+import { packageRows } from '../data/home';
+
+const packages = (await getCollection('packages')).sort((a, b) => a.data.order - b.data.order).map((p) => p.data);
 ---
 
 <!-- Desktop: equipment-schedule table -->
@@ -25,7 +28,7 @@ import { packages, packageRows } from '../data/home';
         packageRows.map((row) => (
           <tr class="border-b border-forest/10 last:border-b-0">
             <th scope="row" class="p-5 align-top font-display text-[0.95rem] font-semibold text-bronze-text">{row.label}</th>
-            {packages.map((p) => <td class="p-5 align-top text-[0.95rem] leading-relaxed">{p.spec[row.key]}</td>)}
+            {packages.map((p) => <td class="p-5 align-top text-[0.95rem] leading-relaxed">{p[row.key]}</td>)}
           </tr>
         ))
       }
@@ -44,7 +47,7 @@ import { packages, packageRows } from '../data/home';
           {packageRows.map((row) => (
             <div class="py-3">
               <dt class="font-display text-sm font-semibold text-bronze-text">{row.label}</dt>
-              <dd class="mt-0.5">{p.spec[row.key]}</dd>
+              <dd class="mt-0.5">{p[row.key]}</dd>
             </div>
           ))}
         </dl>

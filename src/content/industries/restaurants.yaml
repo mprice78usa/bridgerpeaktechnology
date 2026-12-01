@@ -1,0 +1,9 @@
+name: "Restaurants"
+order: 3
+summary: "Dining rooms, kitchens and patios are hard places for Wi-Fi. We plan coverage that reaches where you need it and keep guest, staff and business devices on separate networks."
+services:
+  - "Coverage design"
+  - "Separate guest and staff networks"
+  - "Ongoing support"
+photo: ../../assets/photos/restaurant-counter-ap.jpg
+photoAlt: "Restaurant counter with a point-of-sale screen and card reader, and a wall-mounted access point on a timber post beside it"
