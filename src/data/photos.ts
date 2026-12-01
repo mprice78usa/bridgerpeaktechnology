@@ -14,6 +14,8 @@ import ranchRemoteKit from '../assets/photos/ranch-remote-kit.jpg';
 import officeWifiSurvey from '../assets/photos/office-wifi-survey.jpg';
 import restaurantCounterAp from '../assets/photos/restaurant-counter-ap.jpg';
 import lodgeLobbyAp from '../assets/photos/lodge-lobby-ap.jpg';
+import gravelRoadRemoteSite from '../assets/photos/gravel-road-remote-site.jpg';
+import trailerRoofInstall from '../assets/photos/trailer-roof-install.jpg';
 
 export const photos = {
   trailerMastMount: {
@@ -67,6 +69,14 @@ export const photos = {
   lodgeLobbyAp: {
     src: lodgeLobbyAp,
     alt: 'Lodge lobby with timber beams, a stone fireplace and front desk, and a ceiling-mounted access point near the entrance',
+  },
+  gravelRoadRemoteSite: {
+    src: gravelRoadRemoteSite,
+    alt: 'Pickup truck parked on a gravel road leading across open rangeland to a remote job trailer and excavator below snow-capped mountains',
+  },
+  trailerRoofInstall: {
+    src: trailerRoofInstall,
+    alt: 'Technician in a safety harness setting up a satellite terminal on a job trailer roof at sunset, with a steel-frame building going up behind',
   },
 } as const;
 
