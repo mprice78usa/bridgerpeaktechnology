@@ -7,6 +7,28 @@ const FILE_TYPES = /\.(pdf|png|jpe?g)$/i;
 
 type Errors = Record<string, string>;
 
+type TurnstileApi = {
+  render: (el: HTMLElement, opts: { sitekey: string; action: string; theme: 'light' }) => string;
+  reset: (widgetId: string) => void;
+  getResponse: (widgetId: string) => string | undefined;
+};
+const tsWindow = window as Window & { turnstile?: TurnstileApi };
+let turnstileLoad: Promise<void> | undefined;
+
+/** Load Turnstile once, in explicit-render mode, so each form keeps its own widget ID. */
+function loadTurnstile(): Promise<void> {
+  turnstileLoad ??= new Promise((resolve, reject) => {
+    if (tsWindow.turnstile) return resolve();
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.addEventListener('load', () => resolve(), { once: true });
+    script.addEventListener('error', () => reject(new Error('Turnstile failed to load')), { once: true });
+    document.head.append(script);
+  });
+  return turnstileLoad;
+}
+
 function fieldMessage(el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement): string | null {
   const v = el.validity;
   if (v.valueMissing) return el.dataset.requiredMsg || 'This field is required.';
@@ -71,6 +93,26 @@ export function enhanceForms() {
     const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
     const label = submit.textContent;
 
+    const tsContainer = form.querySelector<HTMLElement>('[data-turnstile]');
+    let widgetId: string | undefined;
+    if (tsContainer) {
+      loadTurnstile()
+        .then(() => {
+          widgetId = tsWindow.turnstile!.render(tsContainer, {
+            sitekey: tsContainer.dataset.sitekey!,
+            action: tsContainer.dataset.action!,
+            theme: 'light',
+          });
+        })
+        .catch(() => {
+          const slot = form.querySelector<HTMLElement>('[data-error-for="cf-turnstile-response"]');
+          if (slot) slot.textContent = 'The security check could not load. Check your connection, or email us instead.';
+        });
+    }
+    const resetTurnstile = () => {
+      if (widgetId !== undefined) tsWindow.turnstile?.reset(widgetId);
+    };
+
     // Clear a field's error as soon as it's corrected.
     form.addEventListener('input', (e) => {
       const el = e.target as HTMLInputElement;
@@ -90,6 +132,9 @@ export function enhanceForms() {
       });
       const fileMsg = checkFiles(form.querySelector<HTMLInputElement>('input[type="file"]'));
       if (fileMsg) errors.drawings = fileMsg;
+      if (tsContainer && !(widgetId !== undefined && tsWindow.turnstile?.getResponse(widgetId))) {
+        errors['cf-turnstile-response'] = 'Complete the security check before sending.';
+      }
       if (Object.keys(errors).length) return showErrors(form, errors);
 
       showErrors(form, {});
@@ -106,6 +151,8 @@ export function enhanceForms() {
       } catch {
         showErrors(form, {}, 'Your request could not be sent. Check your connection and try again.');
       }
+      // Tokens are single-use: get a fresh one before any retry.
+      resetTurnstile();
       submit.disabled = false;
       submit.textContent = label;
     });

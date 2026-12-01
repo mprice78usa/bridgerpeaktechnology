@@ -10,6 +10,7 @@ in this repository: they live as encrypted Worker secrets.
 | `info@bridgerpeaktechnology.com` | Done: Cloudflare Email Routing forwards it to the owner's inbox |
 | Resend sending domain `mail.bridgerpeaktechnology.com` | Done: DNS records added in Cloudflare and verified |
 | Worker `bridgerpeak-website` | Deploys through Workers Builds (GitHub) to its `workers.dev` URL |
+| Turnstile widget "BridgerPeak website forms" | Created (managed). Site key is in `astro.config.mjs`; secret is the Worker secret `TURNSTILE_SECRET_KEY` |
 | Production domain | **Not attached.** Waits for the owner's launch approval |
 
 ## Worker settings
@@ -22,6 +23,7 @@ Cloudflare → Workers & Pages → `bridgerpeak-website` → Settings → Variab
 | `FORM_TO_EMAIL` | Secret | `info@bridgerpeaktechnology.com` |
 | `FORM_FROM_EMAIL` | Secret | `BridgerPeak Technology <website@mail.bridgerpeaktechnology.com>` |
 | `SEND_ACKNOWLEDGMENT` | Variable | `true` |
+| `TURNSTILE_SECRET_KEY` | Secret | Secret of the Turnstile widget (Cloudflare → Turnstile). The server only checks tokens when this is set |
 
 ## Deploying
 
@@ -37,7 +39,6 @@ Manual deploy from a machine logged in with `wrangler login`: `npm run deploy`.
    `bridgerpeaktechnology.com` and `www.bridgerpeaktechnology.com`. Cloudflare creates the DNS
    records and certificate. The existing MX and TXT records for email are not affected.
 2. Add a redirect from `www` to the root (Rules → Redirect Rules).
-3. Optional: Cloudflare → Turnstile → add the site, then set `PUBLIC_TURNSTILE_SITE_KEY` (variable,
-   needed at build time) and `TURNSTILE_SECRET_KEY` (secret).
+3. Turnstile already covers both domains; nothing to change at launch.
 4. Google Search Console: add the domain, verify with its TXT record in Cloudflare DNS, and submit
    `https://bridgerpeaktechnology.com/sitemap-index.xml`.

@@ -30,7 +30,14 @@ const { kind, submitLabel, enctype = 'multipart/form-data' } = Astro.props;
 
   <slot />
 
-  {PUBLIC_TURNSTILE_SITE_KEY && <div class="cf-turnstile" data-sitekey={PUBLIC_TURNSTILE_SITE_KEY} data-theme="light"></div>}
+  {
+    PUBLIC_TURNSTILE_SITE_KEY && (
+      <div>
+        <div data-turnstile data-sitekey={PUBLIC_TURNSTILE_SITE_KEY} data-action={kind} class="min-h-[65px]" />
+        <p class="field-error" data-error-for="cf-turnstile-response" />
+      </div>
+    )
+  }
 
   <div class="border-t border-forest/15 pt-8">
     <p class="measure text-step--1 text-slate">
@@ -46,8 +53,6 @@ const { kind, submitLabel, enctype = 'multipart/form-data' } = Astro.props;
     }
   </div>
 </form>
-
-{PUBLIC_TURNSTILE_SITE_KEY && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 
 <script>
   import { enhanceForms } from '../../scripts/forms';
