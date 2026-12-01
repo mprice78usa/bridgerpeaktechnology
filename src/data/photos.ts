@@ -6,6 +6,16 @@ import tripodAtDusk from '../assets/photos/tripod-at-dusk.jpg';
 import portablePowerSetup from '../assets/photos/portable-power-setup.jpg';
 import remoteSiteTailgate from '../assets/photos/remote-site-tailgate.jpg';
 import trailerNetworkRack from '../assets/photos/trailer-network-rack.jpg';
+import rackWalkthrough from '../assets/photos/rack-walkthrough.jpg';
+import wifiHeatmapSurvey from '../assets/photos/wifi-heatmap-survey.jpg';
+import ceilingAccessPoint from '../assets/photos/ceiling-access-point.jpg';
+import managedNetworkRack from '../assets/photos/managed-network-rack.jpg';
+import ranchRemoteKit from '../assets/photos/ranch-remote-kit.jpg';
+import officeWifiSurvey from '../assets/photos/office-wifi-survey.jpg';
+import restaurantCounterAp from '../assets/photos/restaurant-counter-ap.jpg';
+import lodgeLobbyAp from '../assets/photos/lodge-lobby-ap.jpg';
+import gravelRoadRemoteSite from '../assets/photos/gravel-road-remote-site.jpg';
+import trailerRoofInstall from '../assets/photos/trailer-roof-install.jpg';
 
 export const photos = {
   trailerMastMount: {
@@ -27,6 +37,46 @@ export const photos = {
   trailerNetworkRack: {
     src: trailerNetworkRack,
     alt: 'Satellite terminal on a ground stand beside a job trailer, with a rack-mounted mobile network kit inside the doorway',
+  },
+  rackWalkthrough: {
+    src: rackWalkthrough,
+    alt: 'Network technician pointing out equipment in a server rack to a colleague reviewing it on a laptop beside a floor plan',
+  },
+  wifiHeatmapSurvey: {
+    src: wifiHeatmapSurvey,
+    alt: 'Laptop showing a Wi-Fi coverage heatmap over an office floor plan, with a survey equipment case beside it',
+  },
+  ceilingAccessPoint: {
+    src: ceilingAccessPoint,
+    alt: 'Ceiling-mounted wireless access point in a commercial office with glass-walled meeting rooms',
+  },
+  managedNetworkRack: {
+    src: managedNetworkRack,
+    alt: 'Network rack with a Fortinet firewall, Peplink router and patched switches, with a Wi-Fi heatmap on a screen in the office behind',
+  },
+  ranchRemoteKit: {
+    src: ranchRemoteKit,
+    alt: 'Satellite terminal on a tripod beside a rugged network case and laptop on a ranch, with cattle pens, a utility vehicle and mountains behind',
+  },
+  officeWifiSurvey: {
+    src: officeWifiSurvey,
+    alt: 'Technician checking a Wi-Fi coverage heatmap on a rugged tablet beneath a ceiling access point in an open-plan office',
+  },
+  restaurantCounterAp: {
+    src: restaurantCounterAp,
+    alt: 'Restaurant counter with a point-of-sale screen and card reader, and a wall-mounted access point on a timber post beside it',
+  },
+  lodgeLobbyAp: {
+    src: lodgeLobbyAp,
+    alt: 'Lodge lobby with timber beams, a stone fireplace and front desk, and a ceiling-mounted access point near the entrance',
+  },
+  gravelRoadRemoteSite: {
+    src: gravelRoadRemoteSite,
+    alt: 'Pickup truck parked on a gravel road leading across open rangeland to a remote job trailer and excavator below snow-capped mountains',
+  },
+  trailerRoofInstall: {
+    src: trailerRoofInstall,
+    alt: 'Technician in a safety harness setting up a satellite terminal on a job trailer roof at sunset, with a steel-frame building going up behind',
   },
 } as const;
 
