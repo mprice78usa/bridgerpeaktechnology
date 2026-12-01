@@ -16,6 +16,9 @@ import restaurantCounterAp from '../assets/photos/restaurant-counter-ap.jpg';
 import lodgeLobbyAp from '../assets/photos/lodge-lobby-ap.jpg';
 import gravelRoadRemoteSite from '../assets/photos/gravel-road-remote-site.jpg';
 import trailerRoofInstall from '../assets/photos/trailer-roof-install.jpg';
+import trailerSunsetSite from '../assets/photos/trailer-sunset-site.jpg';
+import trailerDoorTripod from '../assets/photos/trailer-door-tripod.jpg';
+import tailgateSunsetKit from '../assets/photos/tailgate-sunset-kit.jpg';
 
 export const photos = {
   trailerMastMount: {
@@ -77,6 +80,18 @@ export const photos = {
   trailerRoofInstall: {
     src: trailerRoofInstall,
     alt: 'Technician in a safety harness setting up a satellite terminal on a job trailer roof at sunset, with a steel-frame building going up behind',
+  },
+  trailerSunsetSite: {
+    src: trailerSunsetSite,
+    alt: 'Satellite terminal on a wall bracket outside a lit job trailer at sunset, overlooking a muddy construction site with a steel frame and mountains beyond',
+  },
+  trailerDoorTripod: {
+    src: trailerDoorTripod,
+    alt: 'Job trailer with its door open on a network rack and plans inside, cabled to a satellite terminal on a tripod outside, with a steel-frame building going up at sunset',
+  },
+  tailgateSunsetKit: {
+    src: tailgateSunsetKit,
+    alt: 'Rugged laptop, portable battery and satellite terminal on a truck tailgate at a construction site at sunset, with an excavator and crane behind',
   },
 } as const;
 
