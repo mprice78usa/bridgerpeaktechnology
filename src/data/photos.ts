@@ -10,6 +10,10 @@ import rackWalkthrough from '../assets/photos/rack-walkthrough.jpg';
 import wifiHeatmapSurvey from '../assets/photos/wifi-heatmap-survey.jpg';
 import ceilingAccessPoint from '../assets/photos/ceiling-access-point.jpg';
 import managedNetworkRack from '../assets/photos/managed-network-rack.jpg';
+import ranchRemoteKit from '../assets/photos/ranch-remote-kit.jpg';
+import officeWifiSurvey from '../assets/photos/office-wifi-survey.jpg';
+import restaurantCounterAp from '../assets/photos/restaurant-counter-ap.jpg';
+import lodgeLobbyAp from '../assets/photos/lodge-lobby-ap.jpg';
 
 export const photos = {
   trailerMastMount: {
@@ -47,6 +51,22 @@ export const photos = {
   managedNetworkRack: {
     src: managedNetworkRack,
     alt: 'Network rack with a Fortinet firewall, Peplink router and patched switches, with a Wi-Fi heatmap on a screen in the office behind',
+  },
+  ranchRemoteKit: {
+    src: ranchRemoteKit,
+    alt: 'Satellite terminal on a tripod beside a rugged network case and laptop on a ranch, with cattle pens, a utility vehicle and mountains behind',
+  },
+  officeWifiSurvey: {
+    src: officeWifiSurvey,
+    alt: 'Technician checking a Wi-Fi coverage heatmap on a rugged tablet beneath a ceiling access point in an open-plan office',
+  },
+  restaurantCounterAp: {
+    src: restaurantCounterAp,
+    alt: 'Restaurant counter with a point-of-sale screen and card reader, and a wall-mounted access point on a timber post beside it',
+  },
+  lodgeLobbyAp: {
+    src: lodgeLobbyAp,
+    alt: 'Lodge lobby with timber beams, a stone fireplace and front desk, and a ceiling-mounted access point near the entrance',
   },
 } as const;
 

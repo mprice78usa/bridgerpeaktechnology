@@ -22,24 +22,28 @@ const construction = {
 const others = [
   {
     id: 'hospitality',
+    photo: 'lodgeLobbyAp' as const,
     name: 'Hotels and lodging',
     body: 'Guests judge a stay by the Wi-Fi. We survey the property, design coverage for rooms and common areas, and keep guest traffic away from the business network.',
     services: ['Wi-Fi surveys and heatmaps', 'Guest and staff network separation', 'Firewall maintenance'],
   },
   {
     id: 'restaurants',
+    photo: 'restaurantCounterAp' as const,
     name: 'Restaurants',
     body: 'Dining rooms, kitchens and patios are hard places for Wi-Fi. We plan coverage that reaches where you need it and keep guest, staff and business devices on separate networks.',
     services: ['Coverage design', 'Separate guest and staff networks', 'Ongoing support'],
   },
   {
     id: 'commercial',
+    photo: 'officeWifiSurvey' as const,
     name: 'Commercial buildings',
     body: 'Owners and tenants need networks that work on move-in day and keep working. We plan networks during construction and maintain them afterwards.',
     services: ['Networks for new buildings', 'Tenant network segmentation', 'Managed infrastructure'],
   },
   {
     id: 'remote',
+    photo: 'ranchRemoteKit' as const,
     name: 'Remote operations',
     body: 'Ranches, lodges, utility sites and seasonal operations often sit beyond any wired service. We bring satellite connectivity and a managed network to wherever the work is.',
     services: ['Satellite connectivity', 'Battery-backed power options', 'Remote monitoring'],
@@ -96,10 +100,16 @@ const others = [
   {
     others.map((o, i) => (
       <section aria-labelledby={`${o.id}-heading`} id={o.id} class:list={['border-t border-forest/10', i % 2 === 1 && 'bg-white']}>
-        <div class="wrap grid gap-8 py-14 md:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <h2 id={`${o.id}-heading`} class="text-step-3 font-bold">{o.name}</h2>
+        <div class="wrap grid items-center gap-10 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
+          <Photo
+            photo={o.photo}
+            ratio="3/2"
+            sizes="(min-width: 1024px) 560px, 100vw"
+            class:list={[i % 2 === 1 && 'lg:order-2']}
+          />
           <div>
-            <p class="measure text-slate">{o.body}</p>
+            <h2 id={`${o.id}-heading`} class="text-step-3 font-bold">{o.name}</h2>
+            <p class="measure mt-5 text-slate">{o.body}</p>
             <h3 class="mt-6 font-display text-[0.95rem] font-bold text-forest">What we provide</h3>
             <ul class="mt-2 space-y-1.5">
               {o.services.map((s) => (
