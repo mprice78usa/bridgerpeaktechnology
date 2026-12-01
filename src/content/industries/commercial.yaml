@@ -1,0 +1,9 @@
+name: "Commercial buildings"
+order: 4
+summary: "Owners and tenants need networks that work on move-in day and keep working. We plan networks during construction and maintain them afterwards."
+services:
+  - "Networks for new buildings"
+  - "Tenant network segmentation"
+  - "Managed infrastructure"
+photo: ../../assets/photos/office-wifi-survey.jpg
+photoAlt: "Technician checking a Wi-Fi coverage heatmap on a rugged tablet beneath a ceiling access point in an open-plan office"

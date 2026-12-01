@@ -21,8 +21,10 @@ network maintenance.
   `wrangler.jsonc`); security headers live in `public/_headers`. The domain, DNS and email
   routing are also on Cloudflare. (Vercel was dropped: its Hobby plan is non-commercial.)
 - **Tailwind CSS** with brand tokens defined once as CSS custom properties.
-- Content in **Astro content collections** (services, industries, project stories, package
-  cards) with a git-based CMS so the owner can edit without code.
+- Content in **Astro content collections** (`src/content.config.ts`, YAML in `src/content/`):
+  page photo slots, industries and SiteConnect packages so far. The owner edits them in
+  **Pages CMS** (`.pages.yml`); every save is a commit. Keep `.pages.yml` fields in sync with the
+  collection schemas. See `docs/editing-content.md`.
 - Self-hosted fonts (no Google Fonts runtime requests): **Manrope** for headings, **Inter** for body.
 - Forms: `/request-quote` and `/contact` post to `src/pages/api/form.ts` (the only server
   route; everything else is prerendered). Validation lives in `src/lib/forms.ts` (server is the
@@ -59,8 +61,9 @@ Logo rules: horizontal lockup in header, icon-only for favicon and small sizes, 
 mono-white version only on dark backgrounds. Keep clear space; never stretch, shadow, recolor,
 or place on busy photos.
 
-Photos: placeholders from the owner, registered in `src/data/photos.ts` (swap a file there to
-replace it everywhere). Third-party company signage has been blurred; keep doing that for any
+Photos: owner-supplied files in `src/assets/photos/`. Each place a photo appears is a slot in
+`src/content/photos/<slot>.yaml` (image + alt), used as `<Photo slot="...">` or a `PageHero`
+`photo`; industries carry their own photo. Third-party company signage has been blurred; keep doing that for any
 new photo until the client has approved its use.
 
 Look and feel: clean architectural typography, generous whitespace, documentary jobsite

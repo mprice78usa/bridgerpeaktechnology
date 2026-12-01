@@ -1,0 +1,11 @@
+name: "Construction"
+order: 1
+summary: "For general contractors, developers, superintendents and project managers running commercial and remote sites. Jobsite connectivity is what BridgerPeak is built around."
+needs:
+  - "Internet in the office trailer from the day it arrives"
+  - "Plan rooms, video calls and cloud project software that work"
+  - "A separate network for subcontractors, inspectors and visitors"
+  - "Connected site cameras at gates, yards and the building"
+  - "Coverage on remote sites far from any cable"
+photo: ../../assets/photos/trailer-sunset-site.jpg
+photoAlt: "Satellite terminal on a wall bracket outside a lit job trailer at sunset, overlooking a muddy construction site with a steel frame and mountains beyond"

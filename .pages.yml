@@ -1,0 +1,80 @@
+# Pages CMS configuration (https://pagescms.org). Lets the owner edit photos, industries and
+# SiteConnect packages in a browser; every save is a commit, and Cloudflare redeploys on merge.
+media:
+  input: src/assets/photos
+  output: ../../assets/photos
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+content:
+  - name: photos
+    label: Page photos
+    description: One entry per place a photo appears on the site. Pick a new photo and update its description.
+    type: collection
+    path: src/content/photos
+    operations:
+      create: false
+      delete: false
+      rename: false
+    view:
+      fields: [label, image]
+      primary: label
+    fields:
+      - name: label
+        label: Where it appears
+        type: string
+        readonly: true
+      - name: image
+        label: Photo
+        type: image
+        required: true
+        description: Blur any third-party company signage unless that company has approved it.
+      - name: alt
+        label: Description for screen readers
+        type: text
+        required: true
+        description: One sentence describing what the photo shows.
+
+  - name: industries
+    label: Industries
+    type: collection
+    path: src/content/industries
+    filename: "{primary}.yaml"
+    view:
+      fields: [name, order]
+      primary: name
+      sort: [order]
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: order, label: Order on the page, type: number, required: true }
+      - { name: summary, label: Summary, type: text, required: true }
+      - name: needs
+        label: What sites need (construction only)
+        type: string
+        list: true
+      - name: services
+        label: What we provide
+        type: string
+        list: true
+      - { name: photo, label: Photo, type: image, required: true }
+      - { name: photoAlt, label: Photo description for screen readers, type: text, required: true }
+
+  - name: packages
+    label: SiteConnect packages
+    description: No prices, guaranteed speeds or uptime figures.
+    type: collection
+    path: src/content/packages
+    filename: "{primary}.yaml"
+    view:
+      fields: [name, order]
+      primary: name
+      sort: [order]
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: order, label: Order, type: number, required: true }
+      - { name: summary, label: One-line summary, type: string, required: true }
+      - { name: bestFor, label: Best for, type: string, required: true }
+      - { name: internet, label: Internet, type: string, required: true }
+      - { name: wifi, label: Wi-Fi, type: string, required: true }
+      - { name: network, label: Network, type: string, required: true }
+      - { name: monitoring, label: Monitoring, type: string, required: true }

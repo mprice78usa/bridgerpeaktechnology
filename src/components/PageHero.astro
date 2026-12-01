@@ -1,12 +1,12 @@
 ---
 import Photo from './Photo.astro';
 import { quoteHref } from '../data/site';
-import type { PhotoKey } from '../data/photos';
 
 interface Props {
   title: string;
   lead: string;
-  photo?: PhotoKey;
+  /** Photo slot id: a file in src/content/photos. */
+  photo?: string;
   /** Show the primary quote button. */
   cta?: boolean;
   secondary?: { href: string; label: string };
@@ -34,6 +34,6 @@ const { title, lead, photo, cta = true, secondary } = Astro.props;
         )
       }
     </div>
-    {photo && <Photo photo={photo} eager ratio="4/3" sizes="(min-width: 1024px) 560px, 100vw" />}
+    {photo && <Photo slot={photo} eager ratio="4/3" sizes="(min-width: 1024px) 560px, 100vw" />}
   </div>
 </section>

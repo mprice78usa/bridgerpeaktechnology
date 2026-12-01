@@ -1,26 +1,38 @@
 ---
 import { Picture } from 'astro:assets';
-import { photos, type PhotoKey } from '../data/photos';
+import type { ImageMetadata } from 'astro';
+import { getEntry } from 'astro:content';
 
-interface Props {
-  photo: PhotoKey;
-  /** CSS sizes hint for responsive selection. */
+type Props = {
+  /** Sizes hint for responsive selection. */
   sizes?: string;
   caption?: string;
   class?: string;
   /** Aspect ratio applied with object-fit: cover. */
   ratio?: '4/3' | '3/2' | '16/9' | '1/1' | '4/5';
   eager?: boolean;
-}
+} & (
+  | { /** Photo slot id: a file in src/content/photos. */ slot: string; src?: never; alt?: never }
+  | { slot?: never; src: ImageMetadata; alt: string }
+);
 
-const { photo, sizes = '(min-width: 1024px) 50vw, 100vw', caption, class: cls, ratio = '4/3', eager = false } = Astro.props;
-const p = photos[photo];
+const { slot, sizes = '(min-width: 1024px) 50vw, 100vw', caption, class: cls, ratio = '4/3', eager = false } = Astro.props;
+
+let src: ImageMetadata;
+let alt: string;
+if (slot) {
+  const entry = await getEntry('photos', slot);
+  if (!entry) throw new Error(`Unknown photo slot "${slot}" (expected src/content/photos/${slot}.yaml)`);
+  ({ image: src, alt } = entry.data);
+} else {
+  ({ src, alt } = Astro.props as { src: ImageMetadata; alt: string });
+}
 ---
 
 <figure class:list={['m-0', cls]}>
   <Picture
-    src={p.src}
-    alt={p.alt}
+    src={src}
+    alt={alt}
     formats={['avif', 'webp']}
     widths={[480, 768, 1024, 1448]}
     sizes={sizes}

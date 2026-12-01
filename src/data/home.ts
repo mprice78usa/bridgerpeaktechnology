@@ -1,5 +1,6 @@
-// Homepage content. Kept as typed data so it can move into the CMS later without
-// touching markup. No prices, speeds or uptime figures — see CLAUDE.md content rules.
+// Homepage content. SiteConnect packages, industries and photos live in src/content (edited
+// through Pages CMS); packageRows are the schedule's row labels, keyed to package fields.
+// No prices, speeds or uptime figures — see CLAUDE.md content rules.
 
 export const packageRows = [
   { key: 'bestFor', label: 'Best for' },
@@ -8,44 +9,6 @@ export const packageRows = [
   { key: 'network', label: 'Network' },
   { key: 'monitoring', label: 'Monitoring' },
 ] as const;
-
-type RowKey = (typeof packageRows)[number]['key'];
-
-export const packages: { name: string; summary: string; spec: Record<RowKey, string> }[] = [
-  {
-    name: 'SiteConnect Essential',
-    summary: 'One trailer, online fast.',
-    spec: {
-      bestFor: 'A single job trailer',
-      internet: 'One satellite connection',
-      wifi: 'Coverage inside the trailer',
-      network: 'Gateway and firewall',
-      monitoring: 'Included',
-    },
-  },
-  {
-    name: 'SiteConnect Pro',
-    summary: 'Several trailers and a working yard.',
-    spec: {
-      bestFor: 'Multiple trailers and outdoor work areas',
-      internet: 'Satellite, with optional cellular or second connection',
-      wifi: 'Managed access points across trailers and yard',
-      network: 'Managed switching and separate networks for staff, guests and cameras',
-      monitoring: 'Included',
-    },
-  },
-  {
-    name: 'SiteConnect Enterprise',
-    summary: 'Large or remote sites with many users.',
-    spec: {
-      bestFor: 'Large, complex or remote projects',
-      internet: 'Multiple satellite and cellular connections, designed for the site',
-      wifi: 'Distributed coverage planned from a site survey',
-      network: 'Fully managed, segmented network',
-      monitoring: 'Included',
-    },
-  },
-];
 
 export const steps = [
   { title: 'Assess', body: 'We visit the site and check sky view, power, and where people and cameras need coverage.' },

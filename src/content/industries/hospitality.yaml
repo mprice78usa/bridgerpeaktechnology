@@ -1,0 +1,9 @@
+name: "Hotels and lodging"
+order: 2
+summary: "Guests judge a stay by the Wi-Fi. We survey the property, design coverage for rooms and common areas, and keep guest traffic away from the business network."
+services:
+  - "Wi-Fi surveys and heatmaps"
+  - "Guest and staff network separation"
+  - "Firewall maintenance"
+photo: ../../assets/photos/lodge-lobby-ap.jpg
+photoAlt: "Lodge lobby with timber beams, a stone fireplace and front desk, and a ceiling-mounted access point near the entrance"

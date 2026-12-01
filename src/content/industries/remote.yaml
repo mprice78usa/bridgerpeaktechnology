@@ -1,0 +1,9 @@
+name: "Remote operations"
+order: 5
+summary: "Ranches, lodges, utility sites and seasonal operations often sit beyond any wired service. We bring satellite connectivity and a managed network to wherever the work is."
+services:
+  - "Satellite connectivity"
+  - "Battery-backed power options"
+  - "Remote monitoring"
+photo: ../../assets/photos/remote-site-tailgate.jpg
+photoAlt: "Satellite terminal and battery station on a truck tailgate at a remote excavation site in the mountains"
