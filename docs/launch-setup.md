@@ -11,7 +11,7 @@ in this repository: they live as encrypted Worker secrets.
 | Resend sending domain `mail.bridgerpeaktechnology.com` | Done: DNS records added in Cloudflare and verified |
 | Worker `bridgerpeak-website` | Deploys through Workers Builds (GitHub) to its `workers.dev` URL |
 | Turnstile widget "BridgerPeak website forms" | Created (managed). Site key is in `astro.config.mjs`; secret is the Worker secret `TURNSTILE_SECRET_KEY` |
-| Production domain | **Not attached.** Waits for the owner's launch approval |
+| Production domain | **Live** since 2026-12-01: `bridgerpeaktechnology.com` and `www` are Worker custom domains; a zone redirect rule sends `www` to the root (301, path and query kept) |
 
 ## Worker settings
 
