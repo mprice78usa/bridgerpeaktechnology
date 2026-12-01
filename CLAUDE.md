@@ -22,7 +22,10 @@ network maintenance.
   routing are also on Cloudflare. (Vercel was dropped: its Hobby plan is non-commercial.)
 - **Tailwind CSS** with brand tokens defined once as CSS custom properties.
 - Content in **Astro content collections** (`src/content.config.ts`, YAML in `src/content/`):
-  page photo slots, industries and SiteConnect packages so far. The owner edits them in
+  page text (`src/content/pages/<page>.yaml`, read with `getPage()` from `src/lib/pages.ts`;
+  FAQs, steps and the shared quote band included), page photo slots, industries and SiteConnect
+  packages. Form labels, nav, legal pages and the network diagram stay in code. Section text
+  renders through `Paras.astro`: blank-line paragraphs and internal `[text](/path)` links only. The owner edits them in
   **Pages CMS** (`.pages.yml`); every save is a commit. Keep `.pages.yml` fields in sync with the
   collection schemas. See `docs/editing-content.md`.
 - Self-hosted fonts (no Google Fonts runtime requests): **Manrope** for headings, **Inter** for body.

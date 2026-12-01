@@ -1,0 +1,13 @@
+# Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
+title: Contact
+description: Contact BridgerPeak Technology in Bozeman, MT about jobsite internet, commercial Wi-Fi or network infrastructure.
+hero:
+  title: Contact
+  lead: Questions about a building, an existing network, or whether we can help? Send a message and we'll reply by email.
+sections:
+  quote:
+    heading: Planning a jobsite?
+    body: The quote form asks the questions we need to size a deployment.
+  where:
+    heading: Where we work
+    body: Based in Bozeman, MT. Working across Big Sky, Belgrade, Livingston and the rest of Southwest Montana.

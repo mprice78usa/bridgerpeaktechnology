@@ -1,0 +1,12 @@
+---
+// Renders CMS text as one <p> per paragraph. See paragraphs() in src/lib/pages.ts.
+import { paragraphs } from '../lib/pages';
+
+interface Props {
+  text: string;
+  class?: string;
+}
+const { text, class: cls } = Astro.props;
+---
+
+{paragraphs(text).map((html) => <p class={cls} set:html={html} />)}
