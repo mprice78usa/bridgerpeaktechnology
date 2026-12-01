@@ -6,6 +6,9 @@ import tripodAtDusk from '../assets/photos/tripod-at-dusk.jpg';
 import portablePowerSetup from '../assets/photos/portable-power-setup.jpg';
 import remoteSiteTailgate from '../assets/photos/remote-site-tailgate.jpg';
 import trailerNetworkRack from '../assets/photos/trailer-network-rack.jpg';
+import rackWalkthrough from '../assets/photos/rack-walkthrough.jpg';
+import wifiHeatmapSurvey from '../assets/photos/wifi-heatmap-survey.jpg';
+import ceilingAccessPoint from '../assets/photos/ceiling-access-point.jpg';
 
 export const photos = {
   trailerMastMount: {
@@ -27,6 +30,18 @@ export const photos = {
   trailerNetworkRack: {
     src: trailerNetworkRack,
     alt: 'Satellite terminal on a ground stand beside a job trailer, with a rack-mounted mobile network kit inside the doorway',
+  },
+  rackWalkthrough: {
+    src: rackWalkthrough,
+    alt: 'Network technician pointing out equipment in a server rack to a colleague reviewing it on a laptop beside a floor plan',
+  },
+  wifiHeatmapSurvey: {
+    src: wifiHeatmapSurvey,
+    alt: 'Laptop showing a Wi-Fi coverage heatmap over an office floor plan, with a survey equipment case beside it',
+  },
+  ceilingAccessPoint: {
+    src: ceilingAccessPoint,
+    alt: 'Ceiling-mounted wireless access point in a commercial office with glass-walled meeting rooms',
   },
 } as const;
 
