@@ -8,6 +8,9 @@ import {
   TURNSTILE_HOSTNAMES,
 } from 'astro:env/server';
 import { parseSubmission, looksAutomated, type FormKind } from '../../lib/forms';
+import { site } from '../../data/site';
+
+const FAILED = `We couldn't submit your request. Please try again or email ${site.email}.`;
 import { buildNotification, buildAcknowledgment, sendWithResend } from '../../lib/email';
 
 export const prerender = false;
@@ -60,7 +63,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   try {
     form = await request.formData();
   } catch {
-    return reply(400, { ok: false, message: 'The form could not be read. Try again.' }, '/request-quote?status=error');
+    return reply(400, { ok: false, message: FAILED }, '/request-quote?status=error');
   }
 
   const kind: FormKind = form.get('kind') === 'contact' ? 'contact' : 'quote';
@@ -88,7 +91,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       return reply(200, { ok: true, redirect: pages.thanks }, pages.thanks);
     }
     console.error('[form] RESEND_API_KEY, FORM_TO_EMAIL or FORM_FROM_EMAIL is not set.');
-    return reply(503, { ok: false, message: 'The form is not accepting submissions right now. Email us instead.' }, `${pages.form}?status=error`);
+    return reply(503, { ok: false, message: FAILED }, `${pages.form}?status=error`);
   }
 
   try {
@@ -102,7 +105,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     });
   } catch (err) {
     console.error('[form] Notification failed:', err);
-    return reply(502, { ok: false, message: 'Your request could not be sent. Try again, or email us directly.' }, `${pages.form}?status=error`);
+    return reply(502, { ok: false, message: FAILED }, `${pages.form}?status=error`);
   }
 
   if (SEND_ACKNOWLEDGMENT) {

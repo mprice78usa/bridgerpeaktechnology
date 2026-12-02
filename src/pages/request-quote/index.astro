@@ -20,105 +20,95 @@ const legend = 'font-display text-step-2 font-bold text-forest';
       <Paras text={page.hero.lead} class="measure mt-5 text-step-1 leading-relaxed" />
 
       <div class="mt-12 max-w-2xl">
-        <FormShell kind="quote" submitLabel="Send quote request">
+        <FormShell kind="quote" submitLabel="Request my quote" note={page.section('submit').body}>
           <fieldset class="space-y-6">
             <legend class={legend}>About you</legend>
             <div class="grid gap-6 sm:grid-cols-2">
-              <Field name="name" label="Name" required requiredMessage="Enter your name." autocomplete="name" />
+              <Field name="name" label="Full name" required requiredMessage="Enter your name." autocomplete="name" />
               <Field name="company" label="Company" required requiredMessage="Enter your company name." autocomplete="organization" />
-              <Field name="email" label="Email" type="email" required requiredMessage="Enter your email address." autocomplete="email" />
+              <Field name="email" label="Work email" type="email" required requiredMessage="Enter your email address." autocomplete="email" />
               <Field name="phone" label="Phone" type="tel" autocomplete="tel" maxlength={40} />
             </div>
           </fieldset>
 
           <fieldset class="space-y-6">
-            <legend class={legend}>About the site</legend>
+            <legend class={legend}>About the project</legend>
             <Field
               name="location"
-              label="Site location"
-              hint="An address, the nearest town, or GPS coordinates."
+              label="Project location"
+              hint="An address, town or general location."
               required
-              requiredMessage="Enter the site location, such as an address or nearest town."
+              requiredMessage="Enter the project location, such as an address or nearest town."
             />
             <div class="grid gap-6 sm:grid-cols-2">
-              <Field
-                name="start_date"
-                label="Expected start"
-                type="date"
-                hint="An estimate is fine."
-                required
-                requiredMessage="Enter an expected start date. An estimate is fine."
-              />
-              <Field
-                name="duration"
-                label="Estimated duration"
-                type="select"
-                options={DURATIONS}
-                hint="Expected length of service."
-                required
-                requiredMessage="Choose how long you expect to need service."
-              />
+              <Field name="start_date" label="Estimated start" hint="A date, a month, or not sure." maxlength={40} />
+              <Field name="duration" label="Project duration" type="select" options={DURATIONS} />
             </div>
             <Field
               name="requirements"
-              label="What does the site need?"
+              label="Tell us about your project"
               type="textarea"
-              hint="Number of trailers, roughly how many people, and anything unusual about the site."
-              required
-              requiredMessage="Tell us briefly what the site needs."
+              hint="Team size, trailers, coverage needs, or anything unusual about the site."
             />
           </fieldset>
 
-          <fieldset class="space-y-6">
-            <legend class={legend}>More detail</legend>
-            <p class="field-hint -mt-2">Answer what is known. Remaining details are confirmed later.</p>
-            <Field name="trailers_users" label="Trailers and users" hint="For example: 2 trailers, about 15 people." />
+          <details class="group rounded-[3px] border border-forest/15 bg-white" data-details-section>
+            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-display text-step-1 font-bold text-forest [&::-webkit-details-marker]:hidden">
+              <span>Additional technical details <span class="field-optional font-sans text-[0.95rem] font-normal">(optional)</span></span>
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" class="shrink-0 transition-transform group-open:rotate-45">
+                <path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </summary>
+            <div class="space-y-6 border-t border-forest/10 px-5 pt-5 pb-6">
+              <p class="field-hint">Answer what you know. Every question here can be left blank.</p>
+              <Field name="trailers_users" label="Trailers and users" hint="For example: 2 trailers, about 15 people." />
 
-            <fieldset>
-              <legend class="field-label">Where do you need Wi-Fi? <span class="field-optional">(optional)</span></legend>
-              <div class="mt-2">
-                {COVERAGE.map((c) => <label class="choice"><input type="radio" name="coverage" value={c} /> {c}</label>)}
-              </div>
-              <p class="field-error" data-error-for="coverage"></p>
-            </fieldset>
+              <fieldset>
+                <legend class="field-label">Where do you need Wi-Fi? <span class="field-optional">(optional)</span></legend>
+                <div class="mt-2">
+                  {COVERAGE.map((c) => <label class="choice"><input type="radio" name="coverage" value={c} /> {c}</label>)}
+                </div>
+                <p class="field-error" data-error-for="coverage"></p>
+              </fieldset>
 
-            <fieldset>
-              <legend class="field-label">Is power available at the trailer? <span class="field-optional">(optional)</span></legend>
-              <div class="mt-2">
-                {POWER.map((c) => <label class="choice"><input type="radio" name="power" value={c} /> {c}</label>)}
-              </div>
-              <p class="field-error" data-error-for="power"></p>
-            </fieldset>
+              <fieldset>
+                <legend class="field-label">Power at the site <span class="field-optional">(optional)</span></legend>
+                <div class="mt-2">
+                  {POWER.map((c) => <label class="choice"><input type="radio" name="power" value={c} /> {c}</label>)}
+                </div>
+                <p class="field-error" data-error-for="power"></p>
+              </fieldset>
 
-            <Field
-              name="existing_service"
-              label="Existing internet on or near the site"
-              hint="For example: none, a cellular hotspot, or a nearby building."
-            />
-
-            <fieldset>
-              <legend class="field-label">Also needed <span class="field-optional">(optional)</span></legend>
-              <div class="mt-2">
-                <label class="choice"><input type="checkbox" name="cameras" value="yes" /> Site cameras need to connect</label>
-                <label class="choice"><input type="checkbox" name="redundancy" value="yes" /> A backup connection, such as cellular failover</label>
-              </div>
-            </fieldset>
-
-            <div>
-              <label for="f-drawings" class="field-label">Drawings or site plans <span class="field-optional">(optional)</span></label>
-              <p id="f-drawings-hint" class="field-hint">Up to {UPLOAD.maxFiles} files, 4 MB in total. PDF, PNG or JPG.</p>
-              <input
-                id="f-drawings"
-                name="drawings"
-                type="file"
-                multiple
-                accept={UPLOAD.accept}
-                aria-describedby="f-drawings-hint f-drawings-error"
-                class="mt-3 block w-full text-[0.95rem] file:mr-4 file:min-h-11 file:cursor-pointer file:rounded file:border-0 file:bg-forest file:px-4 file:py-2 file:font-display file:font-bold file:text-white hover:file:bg-forest-deep"
+              <Field
+                name="existing_service"
+                label="Existing internet on or near the site"
+                hint="For example: none, a cellular hotspot, or a nearby building."
               />
-              <p id="f-drawings-error" class="field-error" data-error-for="drawings"></p>
+
+              <fieldset>
+                <legend class="field-label">Also needed <span class="field-optional">(optional)</span></legend>
+                <div class="mt-2">
+                  <label class="choice"><input type="checkbox" name="cameras" value="yes" /> Site cameras need to connect</label>
+                  <label class="choice"><input type="checkbox" name="redundancy" value="yes" /> A backup connection, such as cellular failover</label>
+                </div>
+              </fieldset>
+
+              <div>
+                <label for="f-drawings" class="field-label">Drawings or site plans <span class="field-optional">(optional)</span></label>
+                <p id="f-drawings-hint" class="field-hint">Up to {UPLOAD.maxFiles} files, 4 MB in total. PDF, PNG or JPG. Larger drawings can be emailed after we reply.</p>
+                <input
+                  id="f-drawings"
+                  name="drawings"
+                  type="file"
+                  multiple
+                  accept={UPLOAD.accept}
+                  aria-describedby="f-drawings-hint f-drawings-error"
+                  class="mt-3 block w-full text-[0.95rem] file:mr-4 file:min-h-11 file:cursor-pointer file:rounded file:border-0 file:bg-forest file:px-4 file:py-2 file:font-display file:font-bold file:text-white hover:file:bg-forest-deep"
+                />
+                <p id="f-drawings-error" class="field-error" data-error-for="drawings"></p>
+              </div>
             </div>
-          </fieldset>
+          </details>
         </FormShell>
       </div>
     </div>
@@ -126,12 +116,14 @@ const legend = 'font-display text-step-2 font-bold text-forest';
     <aside class="lg:pt-2" aria-labelledby="next-heading">
       <div class="lg:sticky lg:top-28">
         <h2 id="next-heading" class="text-step-2 font-bold">{next.heading}</h2>
-        <ol class="mt-5 space-y-5">
+        <ol class="mt-5 space-y-4">
           {
-            next.items.map((it) => (
-              <li>
-                <p class="font-display font-bold text-forest">{it.name}</p>
-                <p class="mt-1 text-[0.95rem] text-slate">{it.body}</p>
+            next.items.map((it, i) => (
+              <li class="grid grid-cols-[2rem_1fr] gap-3">
+                <span aria-hidden="true" class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-forest font-display text-sm font-bold text-forest">
+                  {i + 1}
+                </span>
+                <p class="pt-1 text-[0.95rem]">{it.name}</p>
               </li>
             ))
           }

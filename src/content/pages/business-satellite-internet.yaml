@@ -1,0 +1,28 @@
+# Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
+title: Business Starlink & Satellite Internet | BridgerPeak Technology
+description: Professionally installed and managed satellite internet for businesses, construction sites and remote operations across Southwest Montana.
+hero:
+  title: Business satellite internet, professionally managed.
+  lead: Reliable connectivity can be difficult when wired internet is unavailable or unreliable. We design, install and manage satellite internet solutions for construction projects, remote properties and businesses across Southwest Montana. Where appropriate, we deploy Starlink as part of a complete network solution.
+sections:
+  dish:
+    heading: More than a satellite dish.
+    body: We assess site conditions, obstructions, power and network requirements, then select the right connectivity and mounting approach. We can provide routing, firewalls, wired and wireless coverage, structured cabling and off-grid power where needed.
+  role:
+    heading: Primary or backup connectivity
+    body: Satellite internet can serve as a primary connection at remote locations or a backup to existing business internet. We can design multi-provider connectivity and automatic failover to reduce disruption. Availability and performance depend on site conditions and provider service.
+  uses:
+    heading: Built for your operation
+    items:
+    - name: Construction sites
+      body: Temporary managed connectivity from mobilization through closeout.
+    - name: Remote properties
+      body: Internet and network infrastructure where traditional service is limited.
+    - name: Commercial businesses
+      body: Backup connectivity and network integration for critical operations.
+  how:
+    heading: How we get you connected
+    body: We assess your site, define requirements, provide a custom proposal, install and validate the solution, and agree on ongoing support. Each deployment is scoped individually.
+  cta:
+    heading: Request a connectivity assessment.
+    body: Tell us about your location and what needs to stay connected. We'll help determine the right approach.

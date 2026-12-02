@@ -10,7 +10,7 @@ export function buildNotification(sub: Submission) {
   const subject = oneLine(
     sub.kind === 'quote'
       ? `Jobsite quote request: ${who} (${sub.fields.location ?? 'location not given'})`
-      : `Website enquiry: ${who}`,
+      : `Website inquiry (${sub.fields.inquiry ?? 'General inquiry'}): ${who}`,
   );
   const text =
     rows.map(([key, label]) => `${label}:\n${sub.fields[key]}`).join('\n\n') +
@@ -32,8 +32,8 @@ export function buildAcknowledgment(sub: Submission) {
     `Hi ${first},`,
     '',
     isQuote
-      ? `Thanks for sending the details for ${sub.fields.location}. We will review them and follow up to scope the deployment, usually with a few questions about the site.`
-      : 'Thanks for getting in touch. We will review your message and reply by email.',
+      ? `Thanks for telling us about your project in ${sub.fields.location}. We've received your request and will respond within one business day.`
+      : "Thanks for reaching out. We've received your message and will be in touch.",
     '',
     'If anything changes in the meantime, reply to this email.',
     '',

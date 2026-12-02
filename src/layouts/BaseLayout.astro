@@ -17,7 +17,8 @@ interface Props {
 }
 
 const { title, description = site.description, noindex = false, ogImage = '/og-default.png' } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Jobsite internet in Southwest Montana`;
+// A title that already contains " | " is used as written (the brief sets full SEO titles); others get the site name.
+const fullTitle = title ? (title.includes(' | ') ? title : `${title} | ${site.name}`) : `${site.name} | Jobsite internet in Southwest Montana`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogUrl = new URL(ogImage, Astro.site);
 ---

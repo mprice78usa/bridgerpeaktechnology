@@ -1,6 +1,6 @@
-name: "Construction"
+name: "Construction and development"
 order: 1
-summary: "General contractors, developers, superintendents and project managers on commercial and remote sites. Jobsite connectivity is BridgerPeak’s primary service."
+summary: "Keep your project connected from initial mobilization through final occupancy. We provide temporary jobsite connectivity, infrastructure planning and permanent network deployments for general contractors, developers and project teams."
 needs:
   - "Office trailer internet from mobilization"
   - "Reliable plan rooms, video calls and cloud project software"

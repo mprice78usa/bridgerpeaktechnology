@@ -1,0 +1,49 @@
+---
+// A heading, optional intro, and a grid of titled items. Items may link out (the link text
+// names the destination so it makes sense out of context) and may carry a photo slot.
+import Paras from '../Paras.astro';
+import Photo from '../Photo.astro';
+import type { Section } from '../../lib/pages';
+
+type Extra = { href?: string; linkLabel?: string; photo?: string };
+interface Props {
+  id: string;
+  section: Section;
+  /** Per-item links and photos, matched by position. */
+  extras?: Extra[];
+  columns?: 2 | 3;
+  surface?: 'white' | 'ivory';
+  /** Optional link under the grid. */
+  link?: { href: string; label: string };
+  note?: string;
+}
+const { id, section, extras = [], columns = 3, surface = 'white', link, note } = Astro.props;
+---
+
+<section aria-labelledby={`${id}-heading`} id={id} class:list={[surface === 'white' ? 'bg-white' : 'border-y border-forest/10']}>
+  <div class="wrap py-16 md:py-24">
+    <h2 id={`${id}-heading`} class="text-step-3 font-bold">{section.heading}</h2>
+    {section.body && <div class="mt-5 space-y-4 text-slate"><Paras text={section.body} class="measure" /></div>}
+    <ul class:list={['mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2', columns === 3 && 'lg:grid-cols-3']}>
+      {
+        section.items.map((it, i) => {
+          const x = extras[i] ?? {};
+          return (
+            <li class:list={['flex flex-col', !x.photo && 'border-t-2 border-forest pt-4']}>
+              {x.photo && <Photo slot={x.photo} ratio="3/2" sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" class="mb-5" />}
+              <h3 class="text-step-1 font-bold">{it.name}</h3>
+              {it.body && <p class="mt-2 text-[0.95rem] text-slate">{it.body}</p>}
+              {x.href && (
+                <a href={x.href} class="link mt-4 inline-block self-start">
+                  {x.linkLabel ?? 'Learn more'}
+                </a>
+              )}
+            </li>
+          );
+        })
+      }
+    </ul>
+    {note && <p class="mt-8 text-step--1 text-slate">{note}</p>}
+    {link && <a href={link.href} class="link mt-8 inline-block">{link.label}</a>}
+  </div>
+</section>

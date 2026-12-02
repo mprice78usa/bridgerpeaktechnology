@@ -1,0 +1,55 @@
+---
+// Heading on the left, text (and optional items, link or photo) on the right.
+import Paras from '../Paras.astro';
+import Photo from '../Photo.astro';
+import type { Section } from '../../lib/pages';
+
+interface Props {
+  id: string;
+  section: Section;
+  /** Optional link under the text. */
+  link?: { href: string; label: string };
+  /** Photo slot shown under the heading column. */
+  photo?: string;
+  surface?: 'white' | 'ivory';
+}
+const { id, section, link, photo, surface = 'white' } = Astro.props;
+---
+
+<section aria-labelledby={`${id}-heading`} id={id} class:list={[surface === 'white' ? 'bg-white' : 'border-y border-forest/10']}>
+  <div class="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+    <div>
+      <h2 id={`${id}-heading`} class="text-step-3 font-bold">{section.heading}</h2>
+      {photo && <Photo slot={photo} ratio="4/3" sizes="(min-width: 1024px) 480px, 100vw" class="mt-10 hidden lg:block" />}
+    </div>
+    <div>
+      {section.body && (
+        <div class="space-y-5 text-slate">
+          <Paras text={section.body} class="measure" />
+        </div>
+      )}
+      {
+        section.items.length > 0 && (
+          <ul class:list={['space-y-3', section.body && 'mt-7']}>
+            {section.items.map((it) => (
+              <li class="flex gap-3">
+                <span aria-hidden="true" class="mt-[0.7rem] h-px w-5 shrink-0 bg-bronze" />
+                <span>
+                  {it.body ? (
+                    <>
+                      <strong class="font-semibold text-forest">{it.name}.</strong> {it.body}
+                    </>
+                  ) : (
+                    it.name
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      {link && <a href={link.href} class="link mt-7 inline-block">{link.label}</a>}
+      {photo && <Photo slot={photo} ratio="4/3" sizes="100vw" class="mt-10 lg:hidden" />}
+    </div>
+  </div>
+</section>

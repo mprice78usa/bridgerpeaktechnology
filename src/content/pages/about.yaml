@@ -1,27 +1,33 @@
 # Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
-title: About
-description: BridgerPeak Technology is a Bozeman, Montana connectivity and network infrastructure company serving construction sites and businesses across Southwest Montana.
+title: About BridgerPeak Technology | Bozeman Network Engineering
+description: Based in Bozeman, BridgerPeak brings 25 years of experience in network engineering, live broadcast and mobile internet to Southwest Montana.
 hero:
-  title: About BridgerPeak
-  lead: A Bozeman connectivity and network infrastructure company serving construction and commercial projects across Southwest Montana.
-sections:
-  why:
-    heading: Why BridgerPeak exists
-    body: |-
-      Across Southwest Montana, job sites are often miles from wired service, and permanent broadband typically arrives near the end of a project. Until then, project teams rely on phone hotspots.
+  title: Built on engineering. Based in Montana.
+  lead: |-
+    BridgerPeak Technology is a Bozeman-based network engineering and connectivity company serving construction projects, commercial properties and remote operations throughout Southwest Montana.
 
-      BridgerPeak closes that gap with a complete managed network: connection, Wi-Fi, security and support, operational from the start of the project.
+    Our background includes 25 years of experience in network engineering, live broadcast and mobile internet services, where reliability matters and downtime has real consequences. We bring that same engineering approach to Montana businesses, from a single construction trailer to an entire commercial property.
+sections:
+  challenges:
+    heading: Montana presents its own challenges.
+    body: Remote locations, limited internet infrastructure, changing construction environments and demanding weather can make connectivity complicated. BridgerPeak was created to bridge that gap. We combine satellite and traditional internet services, business-grade networking equipment and local field engineering to deliver connectivity wherever our customers operate. We design, deploy and support the complete network, not just the equipment.
   how:
     heading: How we work
     items:
-    - name: Local field engineering
-      body: One local team designs, installs and supports each network.
-    - name: Standardized deployments
-      body: Tested configurations installed the same way on every site, for faster installation and simpler support.
-    - name: Monitoring as standard
-      body: Every managed network is monitored remotely.
-    - name: Temporary to permanent
-      body: The jobsite network can transition directly into the finished building’s network.
-  where:
-    heading: Service area
-    body: Based in Bozeman, serving Big Sky, Belgrade, Livingston and Southwest Montana, from in-town projects to remote sites.
+    - name: Engineering first
+      body: We start by understanding the environment, requirements and people who depend on the network.
+    - name: Technology without unnecessary complexity
+      body: We recommend solutions based on what the project actually needs.
+    - name: Local accountability
+      body: Our customers have a local technology partner who understands their environment.
+    - name: Long-term thinking
+      body: We build networks with growth, reliability, maintenance and future requirements in mind.
+  technology:
+    heading: Technology we work with
+    body: Our experience spans platforms including Peplink, Fortinet, UniFi, HPE Aruba Networking, Dell, SonicWall and Starlink. We select technology based on project requirements, rather than a single manufacturer.
+  home:
+    heading: Montana is home.
+    body: Based in Bozeman, we support projects throughout Southwest Montana, from commercial buildings in the Gallatin Valley to remote construction sites and mountain properties around Big Sky. Whether your project is in town or miles from the nearest wired connection, we'll help determine the right approach.
+  cta:
+    heading: Let's talk about your project.
+    body: Tell us what you're working on. We'll help determine the best place to start.

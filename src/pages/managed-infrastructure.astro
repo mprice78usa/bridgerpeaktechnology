@@ -1,64 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import ProcessSteps from '../components/ProcessSteps.astro';
 import CtaBand from '../components/CtaBand.astro';
-import Paras from '../components/Paras.astro';
+import Cards from '../components/sections/Cards.astro';
+import Split from '../components/sections/Split.astro';
 import { getPage } from '../lib/pages';
 
 const page = await getPage('managed-infrastructure');
-const included = page.section('included');
-const support = page.section('support');
-const takeover = page.section('takeover');
 const cta = page.section('cta');
+const assess = { href: '/contact?service=managed', label: 'Request a network assessment' };
 ---
 
 <BaseLayout title={page.title} description={page.description}>
-  <PageHero
-    title={page.hero.title}
-    lead={page.hero.lead}
-    photo="managed-hero"
-    cta={false}
-    secondary={{ href: '/contact', label: 'Ask about managed service' }}
+  <PageHero title={page.hero.title} lead={page.hero.lead} photo="managed-hero" primary={assess} />
+
+  <Cards id="services" section={page.section('services')} note={page.section('agreement').body} />
+  <Split id="audience" section={page.section('audience')} surface="ivory" />
+  <Split id="it-teams" section={page.section('itTeams')} />
+  <Split id="existing" section={page.section('existing')} surface="ivory" />
+  <Split
+    id="scope"
+    section={page.section('scope')}
+    link={{ href: '/managed-firewalls', label: 'Explore managed firewalls' }}
   />
 
-  <section aria-labelledby="included-heading" class="bg-white">
-    <div class="wrap py-16 md:py-24">
-      <h2 id="included-heading" class="text-step-3 font-bold">{included.heading}</h2>
-      <ul class="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
-        {
-          included.items.map((item) => (
-            <li class="border-t-2 border-forest pt-4">
-              <h3 class="text-step-2 font-bold">{item.name}</h3>
-              <p class="measure mt-2 text-slate">{item.body}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section aria-labelledby="support-heading" class="border-y border-forest/10">
-    <div class="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-      <h2 id="support-heading" class="text-step-3 font-bold">{support.heading}</h2>
-      <div class="space-y-5 text-slate">
-        <Paras text={support.body} class="measure" />
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="takeover-heading" class="bg-white">
-    <div class="wrap py-16 md:py-24">
-      <h2 id="takeover-heading" class="text-step-3 font-bold">{takeover.heading}</h2>
-      <Paras text={takeover.body} class="measure mt-5 text-slate" />
-      <ProcessSteps steps={takeover.items} />
-    </div>
-  </section>
-
-  <CtaBand
-    heading={cta.heading}
-    body={cta.body}
-    cta="Contact us"
-    href="/contact"
-  />
+  <CtaBand heading={cta.heading} body={cta.body} primary={assess} />
 </BaseLayout>

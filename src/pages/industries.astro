@@ -14,12 +14,15 @@ const construction = all.find((i) => i.id === 'construction');
 if (!construction) throw new Error('Missing src/content/industries/construction.yaml');
 const others = all.filter((i) => i.id !== 'construction');
 
-// Links stay in code so a CMS edit can't break them.
-const help = [
-  { label: 'SiteConnect packages', href: '/jobsite-connectivity' },
-  { label: 'Optional cellular failover', href: '/jobsite-connectivity' },
-  { label: 'Transition to the permanent building network', href: '/commercial-infrastructure' },
-];
+// "Explore solutions" destinations stay in code so a CMS edit can't break them.
+const solutions: Record<string, string> = {
+  construction: '/jobsite-connectivity',
+  hospitality: '/commercial-infrastructure',
+  restaurants: '/commercial-infrastructure',
+  commercial: '/commercial-infrastructure',
+  remote: '/business-satellite-internet',
+};
+const contact = { href: '/contact', label: 'Discuss your project' };
 ---
 
 <BaseLayout title={page.title} description={page.description}>
@@ -27,6 +30,7 @@ const help = [
     title={page.hero.title}
     lead={page.hero.lead}
     photo="industries-hero"
+    primary={contact}
   />
 
   <section aria-labelledby="construction-heading" id="construction" class="bg-white">
@@ -35,7 +39,7 @@ const help = [
         <div>
           <h2 id="construction-heading" class="text-step-3 font-bold">{construction.data.name}</h2>
           <p class="measure mt-5 text-slate">{construction.data.summary}</p>
-          <div class="mt-10 grid gap-10 sm:grid-cols-2">
+          <div class="mt-10 space-y-8">
             <div>
               <h3 class="text-step-1 font-bold">What sites need</h3>
               <ul class="mt-4 space-y-2.5">
@@ -50,10 +54,7 @@ const help = [
               </ul>
             </div>
             <div>
-              <h3 class="text-step-1 font-bold">How we help</h3>
-              <ul class="mt-4 space-y-2.5">
-                {help.map((h) => <li><a href={h.href} class="link">{h.label}</a></li>)}
-              </ul>
+              <a href={solutions.construction} class="btn btn-primary">Explore construction solutions</a>
             </div>
           </div>
         </div>
@@ -85,6 +86,11 @@ const help = [
                 </li>
               ))}
             </ul>
+            {solutions[o.id] && (
+              <a href={solutions[o.id]} class="link mt-6 inline-block">
+                {`Explore solutions for ${o.data.name.toLowerCase()}`}
+              </a>
+            )}
           </div>
         </div>
       </section>
@@ -94,7 +100,6 @@ const help = [
   <CtaBand
     heading={cta.heading}
     body={cta.body}
-    cta="Contact us"
-    href="/contact"
+    primary={contact}
   />
 </BaseLayout>

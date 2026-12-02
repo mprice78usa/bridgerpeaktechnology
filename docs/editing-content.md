@@ -14,7 +14,7 @@ rebuilds the site when the change reaches `main`.
 
 | Section | What it controls |
 |---|---|
-| **Page text** | One entry per page, plus **Shared across pages** (the deployment steps and the closing "request a quote" band). Each page has its search title and description, the top-of-page heading and intro, and its sections by name. FAQs are under **Jobsite connectivity → Common questions**. |
+| **Page text** | One entry per page (including Business satellite internet, Wi-Fi site surveys and Managed firewalls), plus **Shared across pages** (the closing "Ready to get connected?" band). Each page has its search title and description, the top-of-page heading and intro, and its sections by name. FAQs are under **Jobsite connectivity → Common questions**. |
 | **Page photos** | Each place a photo appears (for example "About: top of page"). Choose a new photo and update its description. Slots can't be added or removed here. |
 | **Industries** | The sections on `/industries`: name, order, summary, lists and photo. Construction is always shown first with its "What sites need" list. |
 | **SiteConnect packages** | The package table on the homepage and `/jobsite-connectivity`. |

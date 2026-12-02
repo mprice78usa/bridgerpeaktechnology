@@ -1,16 +1,19 @@
 # Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
-title: Request a jobsite quote
-description: Request a quote for managed jobsite internet and Wi-Fi in Bozeman, Big Sky and Southwest Montana. Typically installed within 1–2 weeks of an accepted quote.
+title: Request a Jobsite Internet Quote | BridgerPeak Technology
+description: Tell us about your construction project in Southwest Montana. Request a custom quote for managed jobsite internet and Wi-Fi.
 hero:
-  title: Request a jobsite quote
-  lead: Provide the site location, schedule and requirements. Estimates are acceptable; details are confirmed by phone or site visit.
+  title: Let's get your jobsite connected.
+  lead: |-
+    Tell us a little about your project and we'll help determine the right connectivity solution. You don't need to know what equipment or bandwidth you need. That's our job. Provide what you know, and we'll work through the details together.
+
+    We respond to quote inquiries within one business day.
 sections:
   next:
-    heading: Next steps
+    heading: What happens next?
     items:
-    - name: Site review
-      body: Location, schedule and requirements reviewed.
-    - name: Follow-up
-      body: Clarifying questions, or a site visit if needed.
-    - name: Written quote
-      body: Equipment, installation, monthly service and removal, itemized.
+    - name: We review your project, schedule and connectivity needs.
+    - name: We discuss requirements and arrange a site assessment if needed.
+    - name: We provide a written proposal covering installation, equipment, monthly service and project closeout.
+  submit:
+    heading: Submission note
+    body: Submitting a request does not commit you to a service agreement. See our [Privacy Policy](/privacy-policy) for how we handle your information.

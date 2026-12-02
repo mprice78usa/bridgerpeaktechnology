@@ -2,23 +2,33 @@
 import { quoteHref } from '../data/site';
 import { getPage } from '../lib/pages';
 
+type Link = { href: string; label: string };
 interface Props {
   heading?: string;
   body?: string;
-  cta?: string;
-  href?: string;
+  primary?: Link;
+  secondary?: Link;
 }
-// Without a heading, show the shared "request a quote" band from src/content/pages/shared.yaml.
-const fallback = Astro.props.heading ? undefined : (await getPage('shared')).section('quoteCta');
-const { heading = fallback!.heading, body = fallback!.body, cta = 'Request a jobsite quote', href = quoteHref } = Astro.props;
+// Without a heading, show the shared closing band from src/content/pages/shared.yaml
+// (jobsite quote, with Contact us as the second button).
+const shared = Astro.props.heading ? undefined : (await getPage('shared')).section('quoteCta');
+const {
+  heading = shared!.heading,
+  body = shared!.body,
+  primary = { href: quoteHref, label: 'Request a jobsite quote' },
+  secondary = shared ? { href: '/contact', label: 'Contact us' } : undefined,
+} = Astro.props;
 ---
 
 <section aria-labelledby="cta-heading" class="on-dark bg-forest">
-  <div class="wrap flex flex-col gap-8 py-16 md:flex-row md:items-center md:justify-between md:py-20">
+  <div class="wrap flex flex-col gap-8 py-16 md:py-20 lg:flex-row lg:items-center lg:justify-between">
     <div>
       <h2 id="cta-heading" class="text-step-3 font-bold text-ivory">{heading}</h2>
       <p class="measure mt-4 text-stone">{body}</p>
     </div>
-    <a href={href} class="btn btn-on-dark shrink-0">{cta}</a>
+    <div class="flex shrink-0 flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <a href={primary.href} class="btn btn-on-dark">{primary.label}</a>
+      {secondary && <a href={secondary.href} class="btn btn-on-dark-secondary">{secondary.label}</a>}
+    </div>
   </div>
 </section>
