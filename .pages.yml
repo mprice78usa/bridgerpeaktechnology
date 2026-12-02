@@ -97,28 +97,6 @@ content:
         label: Sections
         type: object
         fields:
-        - name: deploymentSteps
-          label: Deployment steps (homepage and jobsite page)
-          type: object
-          fields:
-          - name: heading
-            label: Heading
-            type: string
-            required: true
-          - name: items
-            label: Items
-            type: object
-            list:
-              min: 1
-            fields:
-            - name: name
-              label: Title
-              type: string
-              required: true
-            - name: body
-              label: Text
-              type: text
-              required: true
         - name: quoteCta
           label: Closing "request a quote" band
           type: object
@@ -141,6 +119,15 @@ content:
         delete: false
         rename: false
       fields:
+      - name: title
+        label: Browser tab and search result title
+        type: string
+        required: true
+      - name: description
+        label: Search result description
+        type: text
+        required: true
+        description: About 150 characters. Shown by Google under the page title.
       - name: hero
         label: Top of page
         type: object
@@ -157,6 +144,14 @@ content:
         label: Sections
         type: object
         fields:
+        - name: heroNote
+          label: Hero note
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
         - name: facts
           label: Key facts (top of homepage)
           type: object
@@ -175,19 +170,36 @@ content:
               label: Item
               type: string
               required: true
-        - name: problem
-          label: Problem and solution
+        - name: services
+          label: Services
           type: object
           fields:
           - name: heading
             label: Heading
             type: string
             required: true
-          - name: body
-            label: Text
-            type: text
+          - name: items
+            label: Items
+            type: object
+            list:
+              min: 1
+            fields:
+            - name: name
+              label: Title
+              type: string
+              required: true
+            - name: body
+              label: Text
+              type: text
+              required: true
+        - name: why
+          label: Why we exist
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
             required: true
-            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
           - name: items
             label: Items
             type: object
@@ -210,6 +222,28 @@ content:
             label: Heading
             type: string
             required: true
+          - name: items
+            label: Items
+            type: object
+            list:
+              min: 1
+            fields:
+            - name: name
+              label: Title
+              type: string
+              required: true
+            - name: body
+              label: Text
+              type: text
+              required: true
+        - name: lifecycle
+          label: Lifecycle
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
           - name: body
             label: Text
             type: text
@@ -223,32 +257,6 @@ content:
             label: Heading
             type: string
             required: true
-        - name: technology
-          label: Network diagram intro
-          type: object
-          fields:
-          - name: heading
-            label: Heading
-            type: string
-            required: true
-          - name: body
-            label: Text
-            type: text
-            required: true
-            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
-        - name: beyond
-          label: Beyond the jobsite
-          type: object
-          fields:
-          - name: heading
-            label: Heading
-            type: string
-            required: true
-          - name: body
-            label: Text
-            type: text
-            required: true
-            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
           - name: items
             label: Items
             type: object
@@ -263,35 +271,8 @@ content:
               label: Text
               type: text
               required: true
-            - name: href
-              label: Links to
-              type: string
-              readonly: true
-              description: Set in code; ask your developer to change it.
         - name: industries
           label: Who we work with
-          type: object
-          fields:
-          - name: heading
-            label: Heading
-            type: string
-            required: true
-          - name: items
-            label: Items
-            type: object
-            list:
-              min: 1
-            fields:
-            - name: name
-              label: Title
-              type: string
-              required: true
-            - name: body
-              label: Text
-              type: text
-              required: true
-        - name: construction
-          label: Construction highlight
           type: object
           fields:
           - name: heading
@@ -350,8 +331,8 @@ content:
         label: Sections
         type: object
         fields:
-        - name: model
-          label: Rental model
+        - name: connected
+          label: Connected
           type: object
           fields:
           - name: heading
@@ -370,34 +351,8 @@ content:
               min: 1
             fields:
             - name: name
-              label: Title
+              label: Item
               type: string
-              required: true
-            - name: body
-              label: Text
-              type: text
-              required: true
-        - name: sites
-          label: Sites we set up
-          type: object
-          fields:
-          - name: heading
-            label: Heading
-            type: string
-            required: true
-          - name: items
-            label: Items
-            type: object
-            list:
-              min: 1
-            fields:
-            - name: name
-              label: Title
-              type: string
-              required: true
-            - name: body
-              label: Text
-              type: text
               required: true
         - name: packages
           label: Packages intro
@@ -412,6 +367,20 @@ content:
             type: text
             required: true
             description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
+          - name: items
+            label: Items
+            type: object
+            list:
+              min: 1
+            fields:
+            - name: name
+              label: Title
+              type: string
+              required: true
+            - name: body
+              label: Text
+              type: text
+              required: true
         - name: technology
           label: Network diagram intro
           type: object
@@ -425,16 +394,8 @@ content:
             type: text
             required: true
             description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
-        - name: process
-          label: How it works
-          type: object
-          fields:
-          - name: heading
-            label: Heading
-            type: string
-            required: true
-        - name: needs
-          label: What we need from you
+        - name: starlink
+          label: Starlink
           type: object
           fields:
           - name: heading
@@ -446,6 +407,36 @@ content:
             type: text
             required: true
             description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
+        - name: model
+          label: Rental model
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: items
+            label: Items
+            type: object
+            list:
+              min: 1
+            fields:
+            - name: name
+              label: Title
+              type: string
+              required: true
+            - name: body
+              label: Text
+              type: text
+              required: true
+        - name: process
+          label: How it works
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
           - name: items
             label: Items
             type: object
@@ -516,85 +507,8 @@ content:
         label: Sections
         type: object
         fields:
-        - name: surveys
-          label: Wi-Fi surveys
-          type: object
-          fields:
-          - name: heading
-            label: Heading
-            type: string
-            required: true
-          - name: body
-            label: Text
-            type: text
-            required: true
-            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
-          - name: items
-            label: Items
-            type: object
-            list:
-              min: 1
-            fields:
-            - name: name
-              label: Title
-              type: string
-              required: true
-            - name: body
-              label: Text
-              type: text
-              required: true
-        - name: newBuildings
-          label: Networks for new buildings
-          type: object
-          fields:
-          - name: heading
-            label: Heading
-            type: string
-            required: true
-          - name: body
-            label: Text
-            type: text
-            required: true
-            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
-          - name: items
-            label: Items
-            type: object
-            list:
-              min: 1
-            fields:
-            - name: name
-              label: Item
-              type: string
-              required: true
-        - name: security
-          label: Firewalls and security
-          type: object
-          fields:
-          - name: heading
-            label: Heading
-            type: string
-            required: true
-          - name: body
-            label: Text
-            type: text
-            required: true
-            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
-          - name: items
-            label: Items
-            type: object
-            list:
-              min: 1
-            fields:
-            - name: name
-              label: Title
-              type: string
-              required: true
-            - name: body
-              label: Text
-              type: text
-              required: true
-        - name: process
-          label: How it works
+        - name: services
+          label: Services
           type: object
           fields:
           - name: heading
@@ -615,6 +529,58 @@ content:
               label: Text
               type: text
               required: true
+        - name: existing
+          label: Existing
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: text
+            required: true
+            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
+        - name: deliverables
+          label: Deliverables
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: text
+            required: true
+            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
+        - name: construction
+          label: Construction highlight
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: text
+            required: true
+            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
+        - name: managed
+          label: Managed
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: text
+            required: true
+            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
         - name: cta
           label: Closing band
           type: object
@@ -662,8 +628,8 @@ content:
         label: Sections
         type: object
         fields:
-        - name: included
-          label: What's included
+        - name: services
+          label: Services
           type: object
           fields:
           - name: heading
@@ -684,8 +650,8 @@ content:
               label: Text
               type: text
               required: true
-        - name: support
-          label: Support terms
+        - name: agreement
+          label: Agreement
           type: object
           fields:
           - name: heading
@@ -697,8 +663,8 @@ content:
             type: text
             required: true
             description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
-        - name: takeover
-          label: Taking over a network
+        - name: audience
+          label: Audience
           type: object
           fields:
           - name: heading
@@ -710,20 +676,45 @@ content:
             type: text
             required: true
             description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
-          - name: items
-            label: Items
-            type: object
-            list:
-              min: 1
-            fields:
-            - name: name
-              label: Title
-              type: string
-              required: true
-            - name: body
-              label: Text
-              type: text
-              required: true
+        - name: itTeams
+          label: It teams
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: text
+            required: true
+            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
+        - name: existing
+          label: Existing
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: text
+            required: true
+            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
+        - name: scope
+          label: Scope
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: text
+            required: true
+            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
         - name: cta
           label: Closing band
           type: object
@@ -818,8 +809,8 @@ content:
         label: Sections
         type: object
         fields:
-        - name: why
-          label: Why we exist
+        - name: challenges
+          label: Challenges
           type: object
           fields:
           - name: heading
@@ -853,8 +844,34 @@ content:
               label: Text
               type: text
               required: true
-        - name: where
-          label: Where we work
+        - name: technology
+          label: Network diagram intro
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: text
+            required: true
+            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
+        - name: home
+          label: Home
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: text
+            required: true
+            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
+        - name: cta
+          label: Closing band
           type: object
           fields:
           - name: heading
@@ -902,19 +919,6 @@ content:
         fields:
         - name: quote
           label: Quote form pointer
-          type: object
-          fields:
-          - name: heading
-            label: Heading
-            type: string
-            required: true
-          - name: body
-            label: Text
-            type: text
-            required: true
-            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
-        - name: where
-          label: Where we work
           type: object
           fields:
           - name: heading
@@ -975,6 +979,97 @@ content:
               min: 1
             fields:
             - name: name
+              label: Item
+              type: string
+              required: true
+        - name: submit
+          label: Submit
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: text
+            required: true
+            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
+    - name: page-business-satellite-internet
+      label: Business satellite internet
+      type: file
+      path: src/content/pages/business-satellite-internet.yaml
+      operations:
+        create: false
+        delete: false
+        rename: false
+      fields:
+      - name: title
+        label: Browser tab and search result title
+        type: string
+        required: true
+      - name: description
+        label: Search result description
+        type: text
+        required: true
+        description: About 150 characters. Shown by Google under the page title.
+      - name: hero
+        label: Top of page
+        type: object
+        fields:
+        - name: title
+          label: Main heading
+          type: string
+          required: true
+        - name: lead
+          label: Intro
+          type: text
+          required: true
+      - name: sections
+        label: Sections
+        type: object
+        fields:
+        - name: dish
+          label: Dish
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: text
+            required: true
+            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
+        - name: role
+          label: Role
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: text
+            required: true
+            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
+        - name: uses
+          label: Uses
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: items
+            label: Items
+            type: object
+            list:
+              min: 1
+            fields:
+            - name: name
               label: Title
               type: string
               required: true
@@ -982,3 +1077,215 @@ content:
               label: Text
               type: text
               required: true
+        - name: how
+          label: How we work
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: text
+            required: true
+            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
+        - name: cta
+          label: Closing band
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: text
+            required: true
+            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
+    - name: page-wifi-site-surveys
+      label: Wi-Fi site surveys
+      type: file
+      path: src/content/pages/wifi-site-surveys.yaml
+      operations:
+        create: false
+        delete: false
+        rename: false
+      fields:
+      - name: title
+        label: Browser tab and search result title
+        type: string
+        required: true
+      - name: description
+        label: Search result description
+        type: text
+        required: true
+        description: About 150 characters. Shown by Google under the page title.
+      - name: hero
+        label: Top of page
+        type: object
+        fields:
+        - name: title
+          label: Main heading
+          type: string
+          required: true
+        - name: lead
+          label: Intro
+          type: text
+          required: true
+      - name: sections
+        label: Sections
+        type: object
+        fields:
+        - name: understand
+          label: Understand
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: text
+            required: true
+            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
+        - name: services
+          label: Services
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: items
+            label: Items
+            type: object
+            list:
+              min: 1
+            fields:
+            - name: name
+              label: Title
+              type: string
+              required: true
+            - name: body
+              label: Text
+              type: text
+              required: true
+        - name: deliverables
+          label: Deliverables
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: text
+            required: true
+            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
+        - name: start
+          label: Start
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: text
+            required: true
+            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
+    - name: page-managed-firewalls
+      label: Managed firewalls
+      type: file
+      path: src/content/pages/managed-firewalls.yaml
+      operations:
+        create: false
+        delete: false
+        rename: false
+      fields:
+      - name: title
+        label: Browser tab and search result title
+        type: string
+        required: true
+      - name: description
+        label: Search result description
+        type: text
+        required: true
+        description: About 150 characters. Shown by Google under the page title.
+      - name: hero
+        label: Top of page
+        type: object
+        fields:
+        - name: title
+          label: Main heading
+          type: string
+          required: true
+        - name: lead
+          label: Intro
+          type: text
+          required: true
+      - name: sections
+        label: Sections
+        type: object
+        fields:
+        - name: manage
+          label: Manage
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: items
+            label: Items
+            type: object
+            list:
+              min: 1
+            fields:
+            - name: name
+              label: Item
+              type: string
+              required: true
+        - name: existing
+          label: Existing
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: text
+            required: true
+            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
+        - name: itTeam
+          label: It team
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: text
+            required: true
+            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).
+        - name: start
+          label: Start
+          type: object
+          fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: text
+            required: true
+            description: Separate paragraphs with a blank line. Link to a page with [link text](/page-address).

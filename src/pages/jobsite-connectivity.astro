@@ -4,41 +4,68 @@ import PageHero from '../components/PageHero.astro';
 import PackagesSchedule from '../components/PackagesSchedule.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
 import NetworkDiagram from '../components/NetworkDiagram.astro';
-import Photo from '../components/Photo.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Paras from '../components/Paras.astro';
+import Split from '../components/sections/Split.astro';
 import { getPage } from '../lib/pages';
 
 const page = await getPage('jobsite-connectivity');
-const steps = (await getPage('shared')).section('deploymentSteps').items;
-const model = page.section('model');
-const sites = page.section('sites');
 const pkg = page.section('packages');
 const tech = page.section('technology');
-const needs = page.section('needs');
+const model = page.section('model');
+const process = page.section('process');
 const faq = page.section('faq');
 const faqs = faq.items.map((i) => ({ q: i.name, a: i.body ?? '' }));
 ---
 
 <BaseLayout title={page.title} description={page.description}>
-  <PageHero
-    title={page.hero.title}
-    lead={page.hero.lead}
-    photo="jobsite-hero"
+  <PageHero title={page.hero.title} lead={page.hero.lead} photo="jobsite-hero" />
+
+  <Split id="connected" section={page.section('connected')} photo="jobsite-sites" />
+
+  <!-- Packages: summary, then the detailed comparison -->
+  <section aria-labelledby="packages-heading" id="packages" class="scroll-mt-24 border-y border-forest/10">
+    <div class="wrap py-16 md:py-24">
+      <h2 id="packages-heading" class="text-step-3 font-bold">{pkg.heading}</h2>
+      <dl class="mt-8 grid gap-6 md:grid-cols-3">
+        {
+          pkg.items.map((p) => (
+            <div class="border-t-2 border-forest pt-4">
+              <dt class="font-display text-step-1 font-bold text-forest">{p.name}</dt>
+              <dd class="mt-2 text-slate">{p.body}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="mt-6 text-slate"><Paras text={pkg.body} class="measure" /></div>
+      <PackagesSchedule />
+    </div>
+  </section>
+
+  <!-- Technical architecture -->
+  <section aria-labelledby="tech-heading" class="on-dark bg-forest text-ivory">
+    <div class="wrap py-16 md:py-24">
+      <h2 id="tech-heading" class="text-step-3 font-bold text-ivory">{tech.heading}</h2>
+      <div class="mt-4 text-stone"><Paras text={tech.body} class="measure" /></div>
+      <NetworkDiagram />
+    </div>
+  </section>
+
+  <Split
+    id="starlink"
+    section={page.section('starlink')}
+    link={{ href: '/business-satellite-internet', label: 'Explore business satellite internet' }}
   />
 
-  <!-- Rental model -->
-  <section aria-labelledby="model-heading" class="bg-white">
+  <!-- Service model -->
+  <section aria-labelledby="model-heading" class="border-y border-forest/10">
     <div class="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-      <div>
-        <h2 id="model-heading" class="text-step-3 font-bold">{model.heading}</h2>
-        <Paras text={model.body} class="measure mt-5 text-slate" />
-      </div>
+      <h2 id="model-heading" class="text-step-3 font-bold">{model.heading}</h2>
       <dl class="divide-y divide-forest/15 border-y border-forest/15">
         {
           model.items.map((p) => (
-            <div class="py-6 sm:grid sm:grid-cols-[14rem_1fr] sm:gap-8">
+            <div class="py-6 sm:grid sm:grid-cols-[12rem_1fr] sm:gap-8">
               <dt class="font-display text-step-1 font-bold text-forest">{p.name}</dt>
               <dd class="mt-2 text-slate sm:mt-0">{p.body}</dd>
             </div>
@@ -48,74 +75,14 @@ const faqs = faq.items.map((i) => ({ q: i.name, a: i.body ?? '' }));
     </div>
   </section>
 
-  <!-- Site types -->
-  <section aria-labelledby="sites-heading" class="border-y border-forest/10">
-    <div class="wrap py-16 md:py-24">
-      <h2 id="sites-heading" class="text-step-3 font-bold">{sites.heading}</h2>
-      <div class="mt-10 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-        <ul class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-          {
-            sites.items.map((s) => (
-              <li class="border-t-2 border-forest pt-4">
-                <h3 class="text-step-1 font-bold">{s.name}</h3>
-                <p class="mt-2 text-[0.95rem] text-slate">{s.body}</p>
-              </li>
-            ))
-          }
-        </ul>
-        <Photo slot="jobsite-sites" ratio="4/3" sizes="(min-width: 1024px) 480px, 100vw" />
-      </div>
-    </div>
-  </section>
-
-  <!-- Packages -->
-  <section aria-labelledby="packages-heading" class="bg-white">
-    <div class="wrap py-16 md:py-24">
-      <h2 id="packages-heading" class="text-step-3 font-bold">{pkg.heading}</h2>
-      <Paras text={pkg.body} class="measure mt-4 text-slate" />
-      <PackagesSchedule />
-    </div>
-  </section>
-
-  <!-- Technology -->
-  <section aria-labelledby="tech-heading" class="on-dark bg-forest text-ivory">
-    <div class="wrap py-16 md:py-24">
-      <h2 id="tech-heading" class="text-step-3 font-bold text-ivory">{tech.heading}</h2>
-      <Paras text={tech.body} class="measure mt-4 text-stone" />
-      <NetworkDiagram />
-    </div>
-  </section>
-
-  <!-- Process -->
   <section aria-labelledby="process-heading" class="bg-white">
     <div class="wrap py-16 md:py-24">
-      <h2 id="process-heading" class="text-step-3 font-bold">{page.section('process').heading}</h2>
-      <ProcessSteps steps={steps} />
+      <h2 id="process-heading" class="text-step-3 font-bold">{process.heading}</h2>
+      <ProcessSteps steps={process.items} />
     </div>
   </section>
 
-  <!-- What we need -->
-  <section aria-labelledby="needs-heading" class="border-y border-forest/10">
-    <div class="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-      <div>
-        <h2 id="needs-heading" class="text-step-3 font-bold">{needs.heading}</h2>
-        <Paras text={needs.body} class="measure mt-5 text-slate" />
-      </div>
-      <ul class="grid gap-x-10 gap-y-7 sm:grid-cols-2">
-        {
-          needs.items.map((p) => (
-            <li>
-              <h3 class="text-step-1 font-bold">{p.name}</h3>
-              <p class="mt-1.5 text-[0.95rem] text-slate">{p.body}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section aria-labelledby="faq-heading" class="bg-white">
+  <section aria-labelledby="faq-heading" class="border-y border-forest/10">
     <div class="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
       <h2 id="faq-heading" class="text-step-3 font-bold">{faq.heading}</h2>
       <Faq items={faqs} />

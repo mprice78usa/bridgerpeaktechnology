@@ -1,6 +1,6 @@
-name: "Commercial buildings"
+name: "Commercial properties"
 order: 4
-summary: "Networks planned during construction and maintained after occupancy, for building owners and tenants."
+summary: "Build dependable infrastructure for tenants, employees and building systems. We work with property owners, developers and managers on new and existing environments."
 services:
   - "Networks for new buildings"
   - "Tenant network segmentation"

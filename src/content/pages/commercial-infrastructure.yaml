@@ -1,51 +1,40 @@
 # Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
-title: Commercial networks
-description: Wi-Fi surveys and heatmaps, network design for new buildings, and firewall deployment for hotels, restaurants and commercial buildings in Southwest Montana.
+title: Commercial Network Design & Wi-Fi | BridgerPeak Technology
+description: Commercial Wi-Fi surveys, network design, structured cabling, firewalls and network deployment in Bozeman and Southwest Montana.
 hero:
-  title: Commercial networks
-  lead: Wi-Fi surveys, network design and firewalls for buildings that need reliable long-term coverage.
+  title: Better networks start with better engineering.
+  lead: Professional network design, engineering and deployment for commercial properties, businesses and hospitality environments throughout Southwest Montana. From floor plans and Wi-Fi coverage studies to complete network installations, we build secure, reliable infrastructure designed around how your business operates.
 sections:
-  surveys:
-    heading: Wi-Fi surveys and heatmaps
-    body: A heatmap shows where coverage is strong, where it falls off and where access points belong. The result is a documented plan an installer can follow.
+  services:
+    heading: Commercial network services
     items:
-    - name: Predictive design
-      body: Coverage modeled from floor plans before access points are purchased, to set the right quantity and placement.
-    - name: On-site survey
-      body: Coverage and interference measured in an existing building, with the causes of poor performance identified.
-    - name: Post-install validation
-      body: Coverage measured after installation and checked against the design.
-  newBuildings:
-    heading: Networks for new buildings
-    body: Networks are best planned while walls are open. BridgerPeak works with the general contractor so the network is designed with the building, not added afterwards.
-    items:
-    - name: Data cabling locations and equipment rooms, coordinated with the electrical contractor
-    - name: Access point placement based on floor plans and how each space is used
-    - name: Internet service coordination, so the connection is ready at occupancy
-    - name: A temporary jobsite network during construction, transitioned to the permanent network
-  security:
-    heading: Firewalls and network security
-    body: Every network BridgerPeak builds is segmented and protected by a business firewall, and can be maintained afterwards through [managed infrastructure](/managed-infrastructure).
-    items:
-    - name: Firewall deployment
-      body: Business firewalls installed and configured for the building and its use.
-    - name: Network segmentation
-      body: Separate networks for staff, guests, cameras and building systems.
-    - name: Secure remote access
-      body: VPN access for staff and vendors who need to reach the network remotely.
-  process:
-    heading: Project process
-    items:
-    - name: Survey
-      body: Plan review or on-site measurement of existing conditions.
-    - name: Design
-      body: Coverage, cabling, equipment and network layout, documented in writing.
-    - name: Install
-      body: Equipment installed and configured around the building schedule.
-    - name: Validate
-      body: Coverage and performance tested against the design before handover.
-    - name: Support
-      body: Network documented, with ongoing maintenance available under a managed agreement.
+    - name: Wi-Fi engineering and site surveys
+      body: Predictive wireless designs, on-site surveys, interference analysis, coverage validation and troubleshooting.
+    - name: Network design and deployment
+      body: Complete wired and wireless design, switching, routing, equipment selection, configuration, installation and testing.
+    - name: Firewalls and network security
+      body: Business-grade firewalls, secure remote access, network segmentation and separation of guest and business traffic.
+    - name: New construction technology planning
+      body: Equipment room design, infrastructure planning, structured cabling and internet provider coordination during construction. We provide the cabling scope directly or through qualified subcontractors.
+    - name: Existing network upgrades
+      body: Assessment, troubleshooting, replacement and modernization of unreliable or outdated infrastructure.
+    - name: Internet redundancy and failover
+      body: Secondary internet connections, cellular and satellite backup, and automated failover to help reduce interruptions.
+  existing:
+    heading: Is your network holding your business back?
+    body: |-
+      Not every project starts with a new building. Many networks grow over time without a proper design. We can help with slow Wi-Fi, dead zones, frequent internet outages, outdated equipment, undocumented infrastructure, guest traffic interfering with business operations and networks that cannot keep up with growth.
+
+      We start by understanding your existing environment before recommending changes or new equipment.
+  deliverables:
+    heading: More than installed equipment.
+    body: Depending on your project scope, deliverables can include network diagrams, wireless heatmaps, equipment specifications, configuration documentation, segmentation plans, performance testing and maintenance recommendations.
+  construction:
+    heading: From construction to occupancy.
+    body: Planning a new property? We can coordinate the permanent network while construction is underway, including structured cabling, equipment rooms, connectivity and wireless coverage. If your site needs temporary internet before move-in, our SiteConnect service can help.
+  managed:
+    heading: Keep your network working after installation.
+    body: Our managed infrastructure service provides ongoing monitoring, maintenance and technical support for the network we build or an existing environment.
   cta:
-    heading: Discuss a building or an existing network.
-    body: Describe the building and any current issues. BridgerPeak will recommend a survey, a design, or both.
+    heading: Let's plan your network.
+    body: Tell us about your property, existing environment or upcoming project. We'll help identify the right next steps.

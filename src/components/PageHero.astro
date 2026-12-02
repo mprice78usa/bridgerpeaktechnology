@@ -1,17 +1,20 @@
 ---
 import Photo from './Photo.astro';
+import Paras from './Paras.astro';
 import { quoteHref } from '../data/site';
 
+type Link = { href: string; label: string };
 interface Props {
   title: string;
+  /** Intro text; blank-line separated paragraphs. */
   lead: string;
   /** Photo slot id: a file in src/content/photos. */
   photo?: string;
-  /** Show the primary quote button. */
-  cta?: boolean;
-  secondary?: { href: string; label: string };
+  /** Primary button. Defaults to the jobsite quote; false hides it. */
+  primary?: Link | false;
+  secondary?: Link;
 }
-const { title, lead, photo, cta = true, secondary } = Astro.props;
+const { title, lead, photo, primary = { href: quoteHref, label: 'Request a jobsite quote' }, secondary } = Astro.props;
 ---
 
 <section class="border-b border-forest/10">
@@ -23,12 +26,14 @@ const { title, lead, photo, cta = true, secondary } = Astro.props;
   >
     <div>
       <h1 class="text-step-4 font-extrabold">{title}</h1>
-      <p class="measure mt-5 text-step-1 leading-relaxed text-charcoal">{lead}</p>
+      <div class="mt-5 space-y-4">
+        <Paras text={lead} class="measure text-step-1 leading-relaxed text-charcoal" />
+      </div>
       <slot />
       {
-        (cta || secondary) && (
+        (primary || secondary) && (
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            {cta && <a href={quoteHref} class="btn btn-primary">Request a jobsite quote</a>}
+            {primary && <a href={primary.href} class="btn btn-primary">{primary.label}</a>}
             {secondary && <a href={secondary.href} class="btn btn-secondary">{secondary.label}</a>}
           </div>
         )

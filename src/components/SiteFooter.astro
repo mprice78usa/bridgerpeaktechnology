@@ -1,36 +1,49 @@
 ---
 import logo from '../assets/brand/horizontal-dark.svg';
-import { footerNav, legalNav, site } from '../data/site';
+import { serviceNav, companyNav, legalNav, site, quoteHref } from '../data/site';
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="on-dark bg-ink text-stone">
-  <div class="wrap grid gap-12 py-16 lg:grid-cols-[1fr_auto] lg:gap-20">
+  <div class="wrap grid gap-12 py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
     <div>
       <img src={logo.src} width="260" height="33" alt="BridgerPeak Technology" class="h-auto w-[240px]" />
-      <p class="mt-6 max-w-sm leading-relaxed">
-        Managed jobsite internet and commercial networks, based in {site.locality}, {site.region}.
+      <p class="mt-6 max-w-md leading-relaxed">
+        BridgerPeak Technology provides managed jobsite connectivity, commercial network engineering and infrastructure
+        management throughout Southwest Montana. Based in Bozeman. Supporting projects from the first connection to the
+        finished building.
       </p>
+      {
+        site.email && (
+          <p class="mt-6">
+            <a href={`mailto:${site.email}`} class="text-ivory underline decoration-gold/60 underline-offset-4 hover:text-gold">
+              {site.email}
+            </a>
+          </p>
+        )
+      }
+      <a href={quoteHref} class="btn btn-on-dark mt-8">Request a jobsite quote</a>
     </div>
-    <div class="grid gap-10 sm:grid-cols-[1fr_auto] sm:gap-16">
-      <nav aria-label="Footer">
-        <ul class="space-y-2.5">
-          {footerNav.map((item) => <li><a href={item.href} class="text-ivory hover:text-gold">{item.label}</a></li>)}
+    <div class="grid gap-10 sm:grid-cols-2">
+      <nav aria-labelledby="footer-services">
+        <h2 id="footer-services" class="font-display text-[0.95rem] font-semibold text-gold-text">Services</h2>
+        <ul class="mt-4 space-y-2.5">
+          {serviceNav.map((item) => <li><a href={item.href} class="text-ivory hover:text-gold">{item.label}</a></li>)}
         </ul>
       </nav>
-      <div>
-        <a href="/request-quote" class="btn btn-on-dark">Request a jobsite quote</a>
-        <p class="mt-6 max-w-[16rem] text-sm leading-relaxed">Serving {site.serviceArea.slice(0, -1).join(', ')} and {site.serviceArea.at(-1)}.</p>
-      </div>
+      <nav aria-labelledby="footer-company">
+        <h2 id="footer-company" class="font-display text-[0.95rem] font-semibold text-gold-text">Company</h2>
+        <ul class="mt-4 space-y-2.5">
+          {companyNav.map((item) => <li><a href={item.href} class="text-ivory hover:text-gold">{item.label}</a></li>)}
+          {legalNav.map((item) => <li><a href={item.href} class="text-ivory hover:text-gold">{item.label}</a></li>)}
+        </ul>
+      </nav>
     </div>
   </div>
   <div class="border-t border-white/10">
-    <div class="wrap flex flex-col gap-3 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+    <div class="wrap py-6 text-sm">
       <p>&copy; {year} {site.name}</p>
-      <ul class="flex gap-6">
-        {legalNav.map((item) => <li><a href={item.href} class="hover:text-gold">{item.label}</a></li>)}
-      </ul>
     </div>
   </div>
 </footer>

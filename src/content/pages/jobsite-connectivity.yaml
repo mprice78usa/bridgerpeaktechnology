@@ -1,65 +1,84 @@
 # Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
-title: Jobsite connectivity
-description: Managed satellite internet and Wi-Fi for construction trailers, laydown yards and remote sites in Bozeman, Big Sky and Southwest Montana. Typically installed within 1–2 weeks.
+title: Construction Jobsite Internet & Wi-Fi | BridgerPeak Technology
+description: Managed jobsite internet, satellite connectivity and temporary Wi-Fi for construction across Southwest Montana. Month-to-month service.
 hero:
-  title: Jobsite connectivity
-  lead: Managed internet and Wi-Fi for construction trailers, laydown yards and remote sites, from mobilization to closeout.
+  title: Your jobsite. Connected from day one.
+  lead: |-
+    Get internet and Wi-Fi on your construction site without waiting for permanent utilities or relying on mobile hotspots. We design and deploy fully managed satellite internet, wired and wireless networks, equipment and local technical support for construction projects of every size.
+
+    We handle the technology. You focus on the build.
 sections:
-  model:
-    heading: Service model
-    body: BridgerPeak owns, installs and maintains the equipment. The project pays for setup and a monthly service; nothing is purchased.
+  connected:
+    heading: Keep your entire project connected.
+    body: 'Support for the tools and people on your site:'
     items:
-    - name: Mobilization
-      body: One-time charge for site assessment, installation and testing, quoted in advance.
-    - name: Monthly managed service
-      body: Equipment, monitoring and support, billed monthly. Month-to-month or fixed term; longer terms are available at a lower monthly rate.
-    - name: Demobilization
-      body: Equipment removed at closeout, or the building transitioned to a permanent connection.
-  sites:
-    heading: Site types
-    items:
-    - name: Single-trailer offices
-      body: Superintendent and project staff who need email, drawings and video calls from day one.
-    - name: Multi-trailer compounds
-      body: Several trailers, a plan room and subcontractors on one managed network.
-    - name: Remote and off-grid sites
-      body: Sites beyond wired service, with battery or generator power provided where needed.
-    - name: Yards and site cameras
-      body: Outdoor coverage for laydown yards, gates and security cameras.
+    - name: Project management platforms such as Procore and Autodesk Construction Cloud
+    - name: Digital plans and document sharing
+    - name: Jobsite computers and printers
+    - name: Video calls
+    - name: Compatible security cameras
+    - name: Subcontractors and visitors
+    - name: Connected site equipment
   packages:
-    heading: SiteConnect packages
-    body: Three standard configurations. Each is sized and quoted after the site assessment.
-  technology:
-    heading: Equipment
-    body: Business-grade gateways, firewalls, switches and access points from established manufacturers. Equipment is selected for each project based on demand and budget, and configured to the same standard on every site.
-  process:
-    heading: Deployment process
-  needs:
-    heading: Information needed to quote
-    body: Four details are needed to scope a site. Estimates are acceptable.
+    heading: Choose the right SiteConnect package.
+    body: Every project is quoted individually based on location, coverage, equipment and connectivity requirements.
     items:
-    - name: Location and access
-      body: Where the trailers will be placed and how the site is reached.
-    - name: Sky view
-      body: Confirmed during the site assessment, along with the mounting point.
-    - name: Power
-      body: Available power at the trailer. Battery or generator power can be provided if needed.
-    - name: Schedule
-      body: Expected start date and project duration.
+    - name: Essential
+      body: For a single trailer or small project team.
+    - name: Pro
+      body: For multiple trailers, teams and broader coverage.
+    - name: Enterprise
+      body: For large, remote or complex projects requiring a custom network design.
+  technology:
+    heading: Network architecture
+    body: Every deployment follows the same architecture, scaled to the site. We select equipment for each project based on demand and budget.
+  starlink:
+    heading: Starlink-powered options. Professionally managed.
+    body: Where appropriate, we use Starlink satellite internet alongside other connectivity options. We select the right service for your location, coverage and operational needs, and manage the complete network rather than simply installing a dish. Off-grid power can be supplied when your site requires it.
+  model:
+    heading: Everything you need. One managed service.
+    items:
+    - name: Installation
+      body: We assess your site, design the network, install equipment and test connectivity. A one-time installation fee applies.
+    - name: Monthly service
+      body: We supply the network equipment, connectivity and agreed support under a month-to-month managed service agreement. Equipment remains ours. Support availability is defined in your agreement.
+    - name: Project closeout
+      body: When your project ends, we remove our equipment at no additional removal charge. We can separately quote a transition to a permanent network.
+  process:
+    heading: How deployment works
+    items:
+    - name: Tell us about your project
+      body: Share location, dates, team size and coverage needs.
+    - name: Assess and design
+      body: We review connectivity options, power and site layout.
+    - name: Quote and schedule
+      body: We provide a written installation and monthly service proposal.
+    - name: Install and validate
+      body: We deploy equipment and test the network.
+    - name: Manage and close out
+      body: We support the network under your agreement and remove equipment when the project ends.
   faq:
     heading: Frequently asked questions
     items:
+    - name: Do we need to buy a Starlink or router?
+      body: No. We supply the equipment needed for the agreed managed service.
+    - name: Is there a long-term contract?
+      body: SiteConnect is month-to-month, with a one-time installation fee. Equipment removal at project closeout is included.
     - name: How soon can service be installed?
       body: Typically within one to two weeks of an accepted quote, depending on site access and equipment availability. The schedule is confirmed in writing.
-    - name: What speeds will the site get?
-      body: Satellite performance varies with location, sky view, weather and network load, so speeds are not guaranteed. Each deployment is sized for its expected use, and a second connection can be added for resilience.
-    - name: What are the contract terms?
-      body: Service is billed monthly, either month-to-month or on a fixed term. Longer terms are available at a lower monthly rate. Terms, renewal and removal are agreed in writing before installation.
-    - name: Is any equipment purchased?
-      body: No. BridgerPeak owns and maintains the equipment and removes it at closeout.
-    - name: Can power be provided?
-      body: Yes. Battery or generator power can be provided where the site has no reliable power, and is quoted with the deployment.
-    - name: Can the network change as the site changes?
-      body: Yes. Equipment can be relocated and access points added as trailers move or the site grows. Changes are quoted as needed.
+    - name: Can we connect multiple trailers or contractors?
+      body: Yes. We can design separate networks and coverage for different teams and visitors.
+    - name: Can existing cameras connect?
+      body: Compatible network-based cameras can be connected. We review requirements during assessment.
+    - name: What if there is no permanent power?
+      body: We can supply off-grid power when required; requirements and pricing are determined during assessment.
+    - name: Can you support winter construction?
+      body: We select equipment and mounting options for site and environmental conditions.
+    - name: Can equipment move as the project grows?
+      body: Yes. We can assess and quote changes or relocation as requirements evolve.
+    - name: How fast is the internet?
+      body: Performance depends on location, provider, equipment, obstructions and usage. We assess available options and do not guarantee a universal speed.
+    - name: When is support available?
+      body: Support availability and response arrangements are defined in your service agreement.
     - name: Who is responsible for damage or theft?
-      body: Responsibility is set out in the service agreement before installation. Mounting and placement are planned to reduce risk.
+      body: Responsibility is set out in the service agreement before installation. We plan mounting and placement to reduce risk.

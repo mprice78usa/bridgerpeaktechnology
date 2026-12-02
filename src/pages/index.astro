@@ -1,48 +1,52 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SitePlanDrawing from '../components/SitePlanDrawing.astro';
-import PackagesSchedule from '../components/PackagesSchedule.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
-import NetworkDiagram from '../components/NetworkDiagram.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Paras from '../components/Paras.astro';
+import Cards from '../components/sections/Cards.astro';
+import Split from '../components/sections/Split.astro';
 import { site, quoteHref } from '../data/site';
 import { getCollection } from 'astro:content';
-import Paras from '../components/Paras.astro';
 import { getPage } from '../lib/pages';
 
 const packages = (await getCollection('packages')).sort((a, b) => a.data.order - b.data.order).map((p) => p.data);
 
 const page = await getPage('home');
-const steps = (await getPage('shared')).section('deploymentSteps').items;
 const facts = page.section('facts');
-const problem = page.section('problem');
-const pkg = page.section('packages');
-const tech = page.section('technology');
-const beyond = page.section('beyond');
+const services = page.section('services');
 const industries = page.section('industries');
-const construction = page.section('construction');
 const serviceArea = page.section('serviceArea');
+const process = page.section('process');
 
-const areaList = `${site.serviceArea.slice(0, -1).join(', ')} and ${site.serviceArea.at(-1)}`;
+const serviceLinks = [
+  { href: '/jobsite-connectivity', linkLabel: 'Learn more about jobsite connectivity', photo: 'home-jobsite' },
+  { href: '/commercial-infrastructure', linkLabel: 'Learn more about commercial networks', photo: 'home-commercial' },
+  { href: '/managed-infrastructure', linkLabel: 'Learn more about managed infrastructure', photo: 'home-managed' },
+];
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: site.name,
   url: Astro.site?.toString(),
+  email: site.email || undefined,
   logo: new URL('/icon-512.png', Astro.site).toString(),
   image: new URL('/og-default.png', Astro.site).toString(),
   description: site.description,
   address: { '@type': 'PostalAddress', addressLocality: site.locality, addressRegion: site.region, addressCountry: 'US' },
   areaServed: site.serviceArea.map((name) => ({ '@type': 'Place', name: `${name}${name.includes('Montana') ? '' : ', MT'}` })),
-  makesOffer: packages.map((p) => ({
-    '@type': 'Offer',
-    itemOffered: { '@type': 'Service', name: p.name, description: p.summary },
-  })),
+  makesOffer: [
+    ...services.items.map((s, i) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.name, description: s.body, url: new URL(serviceLinks[i]?.href ?? '/', Astro.site).toString() },
+    })),
+    ...packages.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.name, description: p.summary } })),
+  ],
 };
 ---
 
-<BaseLayout>
+<BaseLayout title={page.title} description={page.description}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <!-- Hero -->
@@ -50,8 +54,9 @@ const jsonLd = {
     <div class="wrap grid items-center gap-10 pt-12 pb-16 md:pt-16 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:pt-16 xl:pb-20">
       <div>
         <h1 class="text-step-4 font-extrabold">{page.hero.title}</h1>
-        <p class="mt-5 max-w-[30ch] font-display text-step-2 font-semibold leading-snug text-charcoal">{page.hero.lead}</p>
-        <ul class="mt-7 space-y-2.5">
+        <p class="measure mt-5 text-step-1 leading-relaxed text-charcoal">{page.hero.lead}</p>
+        <p class="mt-4 font-display text-step-1 font-semibold text-forest">{page.section('heroNote').heading}</p>
+        <ul class="mt-6 space-y-2.5">
           {
             facts.items.map((f) => (
               <li class="flex gap-3">
@@ -65,9 +70,8 @@ const jsonLd = {
         </ul>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href={quoteHref} class="btn btn-primary">Request a jobsite quote</a>
-          <a href="/jobsite-connectivity" class="btn btn-secondary">Explore connectivity solutions</a>
+          <a href="#services" class="btn btn-secondary">Explore our services</a>
         </div>
-        <p class="mt-8 text-step--1 text-slate">Serving {areaList}.</p>
       </div>
       <!-- Runs past the content edge toward the viewport edge (capped on very wide screens). -->
       <div class="xl:-mr-[min(max(2rem,calc((100vw-76rem)/2+2rem)),9rem)]">
@@ -76,107 +80,40 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- Problem / solution -->
-  <section class="border-y border-forest/10 bg-white">
-    <div class="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+  <Cards id="services" section={services} extras={serviceLinks} />
+
+  <Cards id="why" section={page.section('why')} surface="ivory" />
+
+  <Cards
+    id="packages"
+    section={page.section('packages')}
+    link={{ href: '/jobsite-connectivity#packages', label: 'Compare SiteConnect packages' }}
+  />
+
+  <Split
+    id="lifecycle"
+    section={page.section('lifecycle')}
+    surface="ivory"
+    link={{ href: '/commercial-infrastructure', label: 'Explore commercial networks' }}
+  />
+
+  <section aria-labelledby="process-heading" class="bg-white">
+    <div class="wrap py-16 md:py-24">
+      <h2 id="process-heading" class="text-step-3 font-bold">{process.heading}</h2>
+      <ProcessSteps steps={process.items} />
+    </div>
+  </section>
+
+  <section aria-label="Industries and service area" class="border-y border-forest/10">
+    <div class="wrap grid gap-12 py-16 md:py-24 lg:grid-cols-2 lg:gap-20">
       <div>
-        <h2 class="text-step-3 font-bold">{problem.heading}</h2>
-        <Paras text={problem.body} class="measure mt-5 text-slate" />
+        <h2 class="text-step-3 font-bold">{industries.heading}</h2>
+        <div class="mt-5 text-slate"><Paras text={industries.body} class="measure" /></div>
+        <a href="/industries" class="link mt-6 inline-block">Explore industries</a>
       </div>
-      <dl class="grid gap-8 sm:grid-cols-3 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-forest/10">
-        {
-          problem.items.map((it) => (
-            <div class="lg:grid lg:grid-cols-[13rem_1fr] lg:gap-8 lg:py-6 lg:first:pt-0 lg:last:pb-0">
-              <dt class="font-display text-step-1 font-bold text-forest">{it.name}</dt>
-              <dd class="mt-2 text-slate lg:mt-0">{it.body}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
-  </section>
-
-  <!-- SiteConnect lineup -->
-  <section aria-labelledby="packages-heading">
-    <div class="wrap py-16 md:py-24">
-      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <div>
-          <h2 id="packages-heading" class="text-step-3 font-bold">{pkg.heading}</h2>
-          <Paras text={pkg.body} class="measure mt-4 text-slate" />
-        </div>
-        <a href={quoteHref} class="btn btn-primary shrink-0 self-start md:self-auto">Request a jobsite quote</a>
-      </div>
-
-      <PackagesSchedule />
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section aria-labelledby="process-heading" class="border-y border-forest/10 bg-white">
-    <div class="wrap py-16 md:py-24">
-      <h2 id="process-heading" class="text-step-3 font-bold">{page.section('process').heading}</h2>
-      <ProcessSteps steps={steps} />
-    </div>
-  </section>
-
-  <!-- Technology: one-line diagram -->
-  <section aria-labelledby="tech-heading" class="on-dark bg-forest text-ivory">
-    <div class="wrap py-16 md:py-24">
-      <div class="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
-        <h2 id="tech-heading" class="text-step-3 font-bold text-ivory">{tech.heading}</h2>
-        <Paras text={tech.body} class="measure text-stone" />
-      </div>
-
-      <NetworkDiagram />
-    </div>
-  </section>
-
-  <!-- Beyond the jobsite -->
-  <section aria-labelledby="beyond-heading">
-    <div class="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
       <div>
-        <h2 id="beyond-heading" class="text-step-3 font-bold">{beyond.heading}</h2>
-        <Paras text={beyond.body} class="measure mt-5 text-slate" />
-      </div>
-      <ul class="divide-y divide-forest/15 border-y border-forest/15">
-        {
-          beyond.items.map((b) => (
-            <li class="py-6">
-              <h3 class="text-step-1 font-bold">
-                {b.href ? <a href={b.href} class="hover:underline decoration-bronze decoration-2 underline-offset-4">{b.name}</a> : b.name}
-              </h3>
-              <p class="mt-2 text-slate">{b.body}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <!-- Industries and service area -->
-  <section aria-labelledby="industries-heading" class="border-y border-forest/10 bg-white">
-    <div class="wrap py-16 md:py-24">
-      <h2 id="industries-heading" class="text-step-3 font-bold">{industries.heading}</h2>
-      <div class="mt-10 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-        <div class="border-l-4 border-bronze pl-6">
-          <h3 class="text-step-2 font-bold">{construction.heading}</h3>
-          <Paras text={construction.body} class="mt-3" />
-          <a href="/industries" class="link mt-5 inline-block">See all industries</a>
-        </div>
-        <ul class="grid gap-x-10 gap-y-7 sm:grid-cols-2">
-          {
-            industries.items.map((ind) => (
-              <li>
-                <h3 class="text-step-1 font-bold">{ind.name}</h3>
-                <p class="mt-1.5 text-[0.95rem] text-slate">{ind.body}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div class="mt-14 border-t border-forest/10 pt-8">
-        <h3 class="text-step-1 font-bold">{serviceArea.heading}</h3>
-        <Paras text={serviceArea.body} class="mt-2 text-slate" />
+        <h2 class="text-step-3 font-bold">{serviceArea.heading}</h2>
+        <div class="mt-5 text-slate"><Paras text={serviceArea.body} class="measure" /></div>
       </div>
     </div>
   </section>

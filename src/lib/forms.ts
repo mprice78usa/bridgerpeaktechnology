@@ -3,17 +3,30 @@
 
 export type FormKind = 'quote' | 'contact';
 
-export const DURATIONS = [
-  'Under 3 months',
-  '3 to 6 months',
-  '6 to 12 months',
-  '12 to 24 months',
-  'Over 24 months',
-  'Not sure yet',
-] as const;
+export const DURATIONS = ['Under 3 months', '3–6 months', '6–12 months', '12+ months', 'Not sure'] as const;
 
 export const COVERAGE = ['Inside the trailers only', 'Inside and outdoors', 'Not sure'] as const;
-export const POWER = ['Yes', 'Not yet', 'Not sure'] as const;
+export const POWER = ['Existing power', 'Temporary power', 'Off-grid power needed', 'Not sure'] as const;
+
+export const INQUIRIES = [
+  'Jobsite connectivity',
+  'Commercial network design',
+  'Wi-Fi surveys and troubleshooting',
+  'Firewall and network security',
+  'Managed infrastructure',
+  'Business satellite internet',
+  'Contractor or technology partnership',
+  'General inquiry',
+] as const;
+
+/** ?service= values that preselect an inquiry type on /contact. Display only; never trusted as data. */
+export const SERVICE_PARAM: Record<string, (typeof INQUIRIES)[number]> = {
+  commercial: 'Commercial network design',
+  managed: 'Managed infrastructure',
+  wifi: 'Wi-Fi surveys and troubleshooting',
+  firewall: 'Firewall and network security',
+  satellite: 'Business satellite internet',
+};
 
 export const UPLOAD = {
   maxFiles: 3,
@@ -49,23 +62,24 @@ const clean = (v: FormDataEntryValue | null) => (typeof v === 'string' ? v.repla
 /** Labels used in the email, in display order. */
 export const FIELD_LABELS: Record<FormKind, [string, string][]> = {
   quote: [
-    ['name', 'Name'],
+    ['name', 'Full name'],
     ['company', 'Company'],
-    ['email', 'Email'],
+    ['email', 'Work email'],
     ['phone', 'Phone'],
-    ['location', 'Site location'],
-    ['start_date', 'Expected start'],
-    ['duration', 'Estimated duration'],
-    ['requirements', 'What the site needs'],
+    ['location', 'Project location'],
+    ['start_date', 'Estimated start'],
+    ['duration', 'Project duration'],
+    ['requirements', 'About the project'],
     ['trailers_users', 'Trailers and users'],
     ['coverage', 'Coverage'],
     ['existing_service', 'Existing internet on or near site'],
-    ['power', 'Power at the trailer'],
+    ['power', 'Power'],
     ['cameras', 'Site cameras need to connect'],
     ['redundancy', 'Backup connection wanted'],
   ],
   contact: [
-    ['name', 'Name'],
+    ['inquiry', 'Inquiry type'],
+    ['name', 'Full name'],
     ['company', 'Company'],
     ['email', 'Email'],
     ['phone', 'Phone'],
@@ -105,10 +119,10 @@ export async function parseSubmission(form: FormData): Promise<{ submission?: Su
   text('phone', { max: 40 });
 
   if (kind === 'quote') {
-    text('location', { required: 'Enter the site location, such as an address or nearest town.', max: LIMITS.medium });
-    text('start_date', { required: 'Enter an expected start date. An estimate is fine.', max: 40 });
-    oneOf('duration', DURATIONS, 'Choose how long you expect to need service.');
-    text('requirements', { required: 'Tell us briefly what the site needs.', max: LIMITS.long });
+    text('location', { required: 'Enter the project location, such as an address or nearest town.', max: LIMITS.medium });
+    text('start_date', { max: 40 });
+    oneOf('duration', DURATIONS);
+    text('requirements', { max: LIMITS.long });
     text('trailers_users', { max: LIMITS.medium });
     oneOf('coverage', COVERAGE);
     text('existing_service', { max: LIMITS.medium });
@@ -116,6 +130,7 @@ export async function parseSubmission(form: FormData): Promise<{ submission?: Su
     flag('cameras');
     flag('redundancy');
   } else {
+    oneOf('inquiry', INQUIRIES, 'Choose an inquiry type.');
     text('message', { required: 'Enter a message.', max: LIMITS.long });
   }
 

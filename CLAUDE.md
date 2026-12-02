@@ -81,10 +81,21 @@ imagery, generic outdoorsy/mountain clichés beyond the logo, and template-looki
 - Secondary CTA: **Explore Connectivity Solutions** → `/jobsite-connectivity`
 - Sell the complete managed network, not a satellite dish.
 - Package names: **SiteConnect Essential / Pro / Enterprise** (Rapid = later). **No prices.**
+- Commercial terms (owner brief v1.0, Dec 2026): SiteConnect = one-time installation fee +
+  **month-to-month** managed service + equipment removal **included** at "project closeout" (not
+  "demobilization"). Equipment stays company-owned. Support availability is "defined in your
+  service agreement". Quote replies: "within one business day" (owner's choice over 24 hours).
+- Voice: first person ("we"), professional, specific. Full SEO titles live in each page's
+  `title` (a title containing " | " is used as written).
 
 ### Content rules (hard)
 
 - No published prices, guaranteed speeds, uptime %, "24/7" claims, or reseller/partner status.
+  Starlink and equipment platforms (Peplink, Fortinet, UniFi, HPE Aruba Networking, Dell,
+  SonicWall) may be named in text as technology we work with; no logos, affiliation,
+  partnership or certification claims. Stay provider-neutral; mention Starlink selectively.
+- No phone number until the owner supplies a complete one (the one in the brief is 9 digits).
+  Email-only: info@bridgerpeaktechnology.com.
 - No fabricated reviews, testimonials, logos, or case studies. No client names or client
   imagery without written approval — third-party company signage in photos counts.
 - Do not name any parent company, affiliated business, or the owner's other work. **Exception:**
@@ -97,17 +108,23 @@ imagery, generic outdoorsy/mountain clichés beyond the logo, and template-looki
 
 ## Sitemap (phase one)
 
-`/` · `/jobsite-connectivity` · `/commercial-infrastructure` · `/managed-infrastructure` ·
-`/industries` · `/about` · `/contact` · `/request-quote` · `/privacy-policy` · `/terms`
+`/` · `/jobsite-connectivity` (+ `/business-satellite-internet`) · `/commercial-infrastructure`
+(+ `/wifi-site-surveys`) · `/managed-infrastructure` (+ `/managed-firewalls`) · `/industries` ·
+`/about` · `/contact` · `/request-quote` · `/privacy-policy` · `/terms`. The three landing pages
+sit in the header dropdowns, not as top-level items. Header CTA varies by page (`headerCta()` in
+`src/data/site.ts`); `/contact?service=commercial|managed|wifi|firewall|satellite` preselects
+the inquiry type.
 
-Homepage order: Hero (large site-plan drawing with the network overlaid; the owner chose this over a photo) → Problem/solution → SiteConnect lineup →
-How it works (Assess → Design → Deploy → Monitor → Recover/transition) → Technology diagram
-(satellite/cellular → Peplink → firewall/switch/APs → users) → Beyond the jobsite →
-Industries & service area → Final CTA.
+Homepage order: Hero (large site-plan drawing with the network overlaid; the owner chose this
+over a photo; copy + fact list) → Services (3 cards, `#services`) → Why BridgerPeak → SiteConnect
+package cards → Lifecycle → Plan/Deploy/Manage → Industries & service area → Final CTA. The
+package matrix, network diagram and 5-step deployment live on `/jobsite-connectivity`.
 
-Quote form — required: name, company, email, site location, start date, estimated duration,
-brief requirements. Optional: phone, trailers/users, indoor/outdoor coverage, existing service,
-power, camera connectivity, redundancy, drawings upload. Send an acknowledgment email.
+Quote form — required: full name, company, work email, project location. Optional: phone,
+estimated start (free text), duration, project description, plus a collapsed "Additional
+technical details" section (trailers/users, coverage, power, existing service, cameras,
+redundancy, drawings: 3 files / 4 MB, owner kept this over 20 MB storage). Contact form —
+required: full name, email, inquiry type, message. Both send an acknowledgment email.
 
 ## Quality bar (phase-one acceptance)
 

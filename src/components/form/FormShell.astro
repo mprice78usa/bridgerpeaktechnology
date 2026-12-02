@@ -1,16 +1,28 @@
 ---
 import { PUBLIC_TURNSTILE_SITE_KEY } from 'astro:env/client';
 import { site } from '../../data/site';
+import Paras from '../Paras.astro';
 
 interface Props {
   kind: 'quote' | 'contact';
   submitLabel: string;
   enctype?: 'multipart/form-data' | 'application/x-www-form-urlencoded';
+  /** Text above the submit button; defaults to the privacy note. Internal [text](/path) links allowed. */
+  note?: string;
+  /** Show the "Prefer email?" line under the button. */
+  showEmail?: boolean;
 }
-const { kind, submitLabel, enctype = 'multipart/form-data' } = Astro.props;
+const {
+  kind,
+  submitLabel,
+  enctype = 'multipart/form-data',
+  note = 'We use these details only to respond to you. See our [privacy policy](/privacy-policy).',
+  showEmail = true,
+} = Astro.props;
+const failMsg = `We couldn't submit your request. Please try again or email ${site.email}.`;
 ---
 
-<form method="post" action="/api/form" enctype={enctype} class="space-y-10" data-enhanced-form>
+<form method="post" action="/api/form" enctype={enctype} class="space-y-10" data-enhanced-form data-fail-msg={failMsg}>
   <div
     role="alert"
     tabindex="-1"
@@ -40,12 +52,10 @@ const { kind, submitLabel, enctype = 'multipart/form-data' } = Astro.props;
   }
 
   <div class="border-t border-forest/15 pt-8">
-    <p class="measure text-step--1 text-slate">
-      We use these details only to respond to you. See our <a href="/privacy-policy" class="link">privacy policy</a>.
-    </p>
+    <Paras text={note} class="measure text-step--1 text-slate" />
     <button type="submit" class="btn btn-primary mt-5 w-full sm:w-auto" data-submit>{submitLabel}</button>
     {
-      site.email && (
+      showEmail && site.email && (
         <p class="mt-4 text-step--1 text-slate">
           Prefer email? Write to <a href={`mailto:${site.email}`} class="link">{site.email}</a>.
         </p>

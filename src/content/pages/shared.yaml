@@ -1,18 +1,5 @@
 # Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
 sections:
-  deploymentSteps:
-    heading: Deployment steps
-    items:
-    - name: Assess
-      body: Site visit to confirm sky view, power, trailer locations and coverage requirements.
-    - name: Design
-      body: Equipment placement, coverage plan and separate networks for staff, guests and cameras.
-    - name: Deploy
-      body: Mounting, cabling, configuration and testing before the project team moves in.
-    - name: Monitor
-      body: Remote monitoring, support, and changes as the site grows or moves.
-    - name: Recover or transition
-      body: Equipment removed at closeout, or the building transitioned to permanent service.
   quoteCta:
-    heading: Request a jobsite quote.
-    body: Site location, start date and expected duration are enough to begin. BridgerPeak follows up to scope the deployment.
+    heading: Ready to get connected?
+    body: Tell us what you're building. We'll respond to your quote inquiry within one business day.

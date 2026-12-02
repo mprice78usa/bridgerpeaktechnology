@@ -1,60 +1,68 @@
 # Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
+title: Jobsite Internet & Network Engineering | BridgerPeak Technology
+description: Managed construction internet, commercial network engineering and infrastructure support across Southwest Montana. Based in Bozeman.
 hero:
   title: Internet before infrastructure.
-  lead: Managed satellite internet and Wi-Fi for construction sites in Southwest Montana.
+  lead: Reliable internet, professionally engineered networks and managed technology for construction sites, commercial properties and remote operations across Southwest Montana.
 sections:
+  heroNote:
+    heading: Based in Bozeman. Built for Montana.
   facts:
     heading: Key facts
     items:
     - name: Satellite internet, with optional cellular failover
     - name: Site-wide Wi-Fi, with separate networks for staff, guests and cameras
     - name: Typically installed within 1–2 weeks of an accepted quote
-    - name: Monitored and supported for the life of the project
-  problem:
-    heading: Connectivity before permanent service arrives.
-    body: Permanent broadband typically arrives near the end of construction. BridgerPeak provides the site network until then, as a managed service.
+    - name: Month-to-month managed service; equipment removal included at closeout
+  services:
+    heading: Connectivity at every stage.
     items:
-    - name: No equipment to purchase
-      body: BridgerPeak owns, installs and maintains all equipment.
-    - name: Billed monthly
-      body: Month-to-month or fixed term. Longer terms are available at a lower monthly rate.
-    - name: Removed at closeout
-      body: Or transitioned to the building’s permanent service.
+    - name: Jobsite Connectivity
+      body: Get your project connected before permanent internet is available. Fully managed satellite internet, jobsite Wi-Fi and network equipment, from mobilization through closeout.
+    - name: Commercial Networks
+      body: Professionally designed and installed networks for commercial buildings and businesses, from wireless coverage planning to complete network deployments.
+    - name: Managed Infrastructure
+      body: Keep your network secure, reliable and supported with monitoring, firewall management, maintenance and local technical expertise.
+  why:
+    heading: Built for the way Montana works.
+    items:
+    - name: Local expertise
+      body: Based in Bozeman, serving Southwest Montana.
+    - name: No jobsite equipment investment
+      body: We supply, install and maintain the equipment as part of your managed service.
+    - name: Professionally engineered
+      body: Business-grade networking and connectivity designed around your requirements.
+    - name: One point of contact
+      body: We coordinate connectivity, installation and ongoing network support.
+    - name: Built to adapt
+      body: Your network can grow as your site and teams change.
   packages:
-    heading: SiteConnect packages
-    body: Three standard configurations. Each deployment is sized and quoted after the site assessment.
+    heading: Find the right SiteConnect package.
+    items:
+    - name: SiteConnect Essential
+      body: Reliable internet and Wi-Fi for a single jobsite office or trailer.
+    - name: SiteConnect Pro
+      body: Connect multiple trailers, teams and work areas as your construction site grows.
+    - name: SiteConnect Enterprise
+      body: Engineered connectivity for large, complex or remote construction projects.
+  lifecycle:
+    heading: From groundbreaking to move-in.
+    body: |-
+      Your technology needs don't end when construction is complete. We support your project from the initial jobsite network through the design, installation and ongoing management of your building's permanent infrastructure.
+
+      One technology partner, from the first trailer to the finished building.
   process:
-    heading: How a deployment works
-  technology:
-    heading: Network architecture
-    body: Every deployment uses the same architecture, scaled to the site. Equipment is selected for each project based on demand and budget.
-  beyond:
-    heading: Permanent networks
-    body: BridgerPeak also designs and maintains networks for finished buildings, including sites that begin on a temporary jobsite network.
+    heading: Plan. Deploy. Manage.
     items:
-    - name: Wi-Fi surveys and heatmaps
-      body: Coverage modeled before access points are purchased, or diagnosed in existing buildings.
-      href: /commercial-infrastructure
-    - name: Networks for new buildings
-      body: Cabling, equipment rooms and coverage planned alongside the construction schedule.
-      href: /commercial-infrastructure
-    - name: Firewall deployment and maintenance
-      body: Business firewalls installed, updated and maintained under a managed agreement.
-      href: /managed-infrastructure
+    - name: Plan
+      body: We assess the location, schedule and connectivity requirements.
+    - name: Deploy
+      body: We install and test your network.
+    - name: Manage
+      body: We support the infrastructure as your project evolves.
   industries:
-    heading: Industries
-    items:
-    - name: Hotels and lodging
-      body: Guest and back-of-house Wi-Fi across the property.
-    - name: Restaurants
-      body: Separate guest and staff networks, from dining room to patio.
-    - name: Commercial buildings
-      body: Coverage surveys, tenant networks and firewall management.
-    - name: Remote operations
-      body: Satellite connectivity for sites beyond wired service.
-  construction:
-    heading: Construction
-    body: General contractors, developers, superintendents and project managers on commercial and remote sites. Jobsite connectivity is BridgerPeak’s primary service.
+    heading: Industries we support
+    body: Construction and development come first. We also support hospitality, restaurants and retail, commercial properties, and remote and rural operations.
   serviceArea:
-    heading: Service area
-    body: Based in Bozeman. Serving Big Sky, Belgrade, Livingston and Southwest Montana.
+    heading: Local expertise across Southwest Montana
+    body: Based in Bozeman, we support projects throughout Southwest Montana, including the Gallatin Valley, Big Sky and surrounding communities.

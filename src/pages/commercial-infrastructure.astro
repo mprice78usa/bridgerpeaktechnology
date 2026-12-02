@@ -1,97 +1,43 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import ProcessSteps from '../components/ProcessSteps.astro';
-import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
-import Paras from '../components/Paras.astro';
+import Cards from '../components/sections/Cards.astro';
+import Split from '../components/sections/Split.astro';
 import { getPage } from '../lib/pages';
 
 const page = await getPage('commercial-infrastructure');
-const surveys = page.section('surveys');
-const newBuild = page.section('newBuildings');
-const security = page.section('security');
-const process = page.section('process');
 const cta = page.section('cta');
+const discuss = { href: '/contact?service=commercial', label: 'Discuss your network project' };
+// Card links, by position in "Commercial network services".
+const serviceLinks = [
+  { href: '/wifi-site-surveys', linkLabel: 'About Wi-Fi site surveys' },
+  {},
+  { href: '/managed-firewalls', linkLabel: 'About managed firewalls' },
+  {},
+  {},
+  { href: '/business-satellite-internet', linkLabel: 'About satellite backup connectivity' },
+];
 ---
 
 <BaseLayout title={page.title} description={page.description}>
-  <PageHero
-    title={page.hero.title}
-    lead={page.hero.lead}
-    photo="commercial-hero"
-    cta={false}
-    secondary={{ href: '/contact', label: 'Talk to us about a building' }}
+  <PageHero title={page.hero.title} lead={page.hero.lead} photo="commercial-hero" primary={discuss} />
+
+  <Cards id="services" section={page.section('services')} extras={serviceLinks} />
+  <Split id="existing" section={page.section('existing')} surface="ivory" photo="commercial-surveys" />
+  <Split id="deliverables" section={page.section('deliverables')} />
+  <Split
+    id="construction"
+    section={page.section('construction')}
+    surface="ivory"
+    photo="commercial-new-buildings"
+    link={{ href: '/jobsite-connectivity', label: 'Explore jobsite connectivity' }}
+  />
+  <Split
+    id="managed"
+    section={page.section('managed')}
+    link={{ href: '/managed-infrastructure', label: 'Explore managed infrastructure' }}
   />
 
-  <section aria-labelledby="survey-heading" class="bg-white">
-    <div class="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-      <div>
-        <h2 id="survey-heading" class="text-step-3 font-bold">{surveys.heading}</h2>
-        <Paras text={surveys.body} class="measure mt-5 text-slate" />
-        <Photo slot="commercial-surveys" ratio="4/5" sizes="(min-width: 1024px) 420px, 100vw" class="mt-10 max-w-md" />
-      </div>
-      <dl class="self-start divide-y divide-forest/15 border-y border-forest/15">
-        {
-          surveys.items.map((s) => (
-            <div class="py-6 sm:grid sm:grid-cols-[13rem_1fr] sm:gap-8">
-              <dt class="font-display text-step-1 font-bold text-forest">{s.name}</dt>
-              <dd class="mt-2 text-slate sm:mt-0">{s.body}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
-  </section>
-
-  <section aria-labelledby="newbuild-heading" class="border-y border-forest/10">
-    <div class="wrap grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1fr_1fr] lg:gap-16">
-      <Photo slot="commercial-new-buildings" ratio="4/5" sizes="(min-width: 1024px) 448px, 100vw" class="max-w-md lg:order-2 lg:justify-self-end lg:w-full" />
-      <div>
-        <h2 id="newbuild-heading" class="text-step-3 font-bold">{newBuild.heading}</h2>
-        <Paras text={newBuild.body} class="measure mt-5 text-slate" />
-        <ul class="mt-6 space-y-3">
-          {
-            newBuild.items.map((item) => (
-              <li class="flex gap-3">
-                <span aria-hidden="true" class="mt-[0.7rem] h-px w-5 shrink-0 bg-bronze" />
-                <span>{item.name}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="security-heading" class="bg-white">
-    <div class="wrap py-16 md:py-24">
-      <h2 id="security-heading" class="text-step-3 font-bold">{security.heading}</h2>
-      <Paras text={security.body} class="measure mt-5 text-slate" />
-      <ul class="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
-        {
-          security.items.map((s) => (
-            <li class="border-t-2 border-forest pt-4">
-              <h3 class="text-step-1 font-bold">{s.name}</h3>
-              <p class="mt-2 text-[0.95rem] text-slate">{s.body}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section aria-labelledby="process-heading" class="border-y border-forest/10">
-    <div class="wrap py-16 md:py-24">
-      <h2 id="process-heading" class="text-step-3 font-bold">{process.heading}</h2>
-      <ProcessSteps steps={process.items} surface="ivory" />
-    </div>
-  </section>
-
-  <CtaBand
-    heading={cta.heading}
-    body={cta.body}
-    cta="Contact us"
-    href="/contact"
-  />
+  <CtaBand heading={cta.heading} body={cta.body} primary={discuss} />
 </BaseLayout>

@@ -1,6 +1,6 @@
-name: "Restaurants"
+name: "Restaurants and retail"
 order: 3
-summary: "Dining rooms, kitchens and patios are difficult Wi-Fi environments. Coverage is planned for each area, with guest, staff and business devices on separate networks."
+summary: "Keep payment systems, online orders, staff devices and guest Wi-Fi connected. We build secure networks for busy customer-facing environments."
 services:
   - "Coverage design"
   - "Separate guest and staff networks"

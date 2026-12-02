@@ -1,28 +1,73 @@
 ---
 import logo from '../assets/brand/horizontal.svg';
-import { primaryNav, quoteHref } from '../data/site';
+import { primaryNav, headerCta } from '../data/site';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+// The logo links home on desktop, so the inline nav skips the Home item to fit 1280px screens.
+const desktopNav = primaryNav.filter((item) => item.href !== '/');
+const cta = headerCta(path);
+const isCurrent = (href: string) => path === href;
+const inSection = (item: (typeof primaryNav)[number]) =>
+  isCurrent(item.href) || !!item.children?.some((c) => isCurrent(c.href));
+const linkCls =
+  'py-2 text-charcoal hover:text-forest aria-[current=page]:text-forest aria-[current=page]:underline decoration-bronze decoration-2 underline-offset-8';
 ---
 
 <header class="sticky top-0 z-40 border-b border-forest/10 bg-ivory/95 backdrop-blur supports-[backdrop-filter]:bg-ivory/85">
-  <div class="wrap flex h-18 items-center justify-between gap-6">
+  <div class="wrap flex h-18 items-center justify-between gap-5">
     <a href="/" class="shrink-0 py-2" aria-label="BridgerPeak Technology home">
-      <img src={logo.src} width="220" height="28" alt="" class="h-auto w-[180px] sm:w-[210px]" />
+      <img src={logo.src} width="220" height="28" alt="" class="h-auto w-[180px] sm:w-[200px] xl:w-[176px]" />
     </a>
 
     <nav aria-label="Main" class="hidden xl:block">
-      <ul class="flex items-center gap-6 text-[0.95rem] font-medium whitespace-nowrap">
+      <ul class="flex items-center gap-4 text-[0.92rem] font-medium whitespace-nowrap">
         {
-          primaryNav.map((item) => (
-            <li>
+          desktopNav.map((item, i) => (
+            <li class="group relative flex items-center" data-menu={item.children ? '' : undefined}>
               <a
                 href={item.href}
-                aria-current={path === item.href ? 'page' : undefined}
-                class="py-2 text-charcoal hover:text-forest aria-[current=page]:text-forest aria-[current=page]:underline decoration-bronze decoration-2 underline-offset-8"
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+                class:list={[linkCls, inSection(item) && !isCurrent(item.href) && 'text-forest']}
               >
                 {item.label}
               </a>
+              {item.children && (
+                <>
+                  <button
+                    type="button"
+                    class="-mr-1.5 inline-flex h-11 w-6 items-center justify-center text-charcoal hover:text-forest"
+                    aria-expanded="false"
+                    aria-controls={`submenu-${i}`}
+                    data-menu-toggle
+                  >
+                    <span class="sr-only">{`More in ${item.label}`}</span>
+                    <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" class="transition-transform group-data-[open]:rotate-180">
+                      <path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                  <ul
+                    id={`submenu-${i}`}
+                    class="invisible absolute top-full left-[-1rem] min-w-[15rem] rounded-[3px] border border-forest/15 bg-white py-2 opacity-0 shadow-[0_8px_24px_-12px_rgba(23,58,36,0.35)] transition-opacity group-hover:visible group-hover:opacity-100 group-data-[open]:visible group-data-[open]:opacity-100"
+                  >
+                    <li>
+                      <a href={item.href} class="block px-4 py-2.5 text-charcoal hover:bg-ivory hover:text-forest">
+                        {`${item.label} overview`}
+                      </a>
+                    </li>
+                    {item.children.map((c) => (
+                      <li>
+                        <a
+                          href={c.href}
+                          aria-current={isCurrent(c.href) ? 'page' : undefined}
+                          class="block px-4 py-2.5 text-charcoal hover:bg-ivory hover:text-forest aria-[current=page]:text-forest aria-[current=page]:font-semibold"
+                        >
+                          {c.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </li>
           ))
         }
@@ -30,7 +75,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     </nav>
 
     <div class="flex items-center gap-3">
-      <a href={quoteHref} class="btn btn-primary hidden sm:inline-flex">Request a jobsite quote</a>
+      <a href={cta.href} class="btn btn-primary hidden sm:inline-flex">{cta.label}</a>
       <button
         type="button"
         class="inline-flex h-11 w-11 items-center justify-center rounded text-forest xl:hidden"
@@ -47,23 +92,38 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     </div>
   </div>
 
-  <nav id="mobile-nav" aria-label="Main" class="hidden border-t border-forest/10 bg-ivory xl:hidden" data-nav-panel>
+  <nav id="mobile-nav" aria-label="Main" class="hidden max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-forest/10 bg-ivory xl:hidden" data-nav-panel>
     <ul class="wrap flex flex-col py-3">
       {
         primaryNav.map((item) => (
           <li>
             <a
               href={item.href}
-              aria-current={path === item.href ? 'page' : undefined}
-              class="block py-3 font-display text-lg font-semibold text-forest"
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+              class="block py-2.5 font-display text-lg font-semibold text-forest"
             >
               {item.label}
             </a>
+            {item.children && (
+              <ul class="mb-1 border-l-2 border-bronze/40 pl-4">
+                {item.children.map((c) => (
+                  <li>
+                    <a
+                      href={c.href}
+                      aria-current={isCurrent(c.href) ? 'page' : undefined}
+                      class="block py-2 text-charcoal aria-[current=page]:font-semibold aria-[current=page]:text-forest"
+                    >
+                      {c.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </li>
         ))
       }
       <li class="pt-3 pb-2">
-        <a href={quoteHref} class="btn btn-primary w-full">Request a jobsite quote</a>
+        <a href={cta.href} class="btn btn-primary w-full">{cta.label}</a>
       </li>
     </ul>
   </nav>
@@ -88,4 +148,32 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     });
     matchMedia('(min-width: 80rem)').addEventListener('change', (e) => e.matches && set(false));
   }
+
+  // Desktop dropdowns: the chevron button toggles; Escape or leaving the menu with the keyboard closes.
+  const menus = [...document.querySelectorAll<HTMLElement>('[data-menu]')];
+  const close = (menu: HTMLElement) => {
+    delete menu.dataset.open;
+    menu.querySelector('[data-menu-toggle]')?.setAttribute('aria-expanded', 'false');
+  };
+  for (const menu of menus) {
+    const btn = menu.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+    btn?.addEventListener('click', () => {
+      const open = menu.dataset.open === undefined;
+      menus.forEach(close);
+      if (open) {
+        menu.dataset.open = '';
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+    menu.addEventListener('focusout', (e) => {
+      if (!menu.contains(e.relatedTarget as Node | null)) close(menu);
+    });
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.dataset.open !== undefined) {
+        close(menu);
+        btn?.focus();
+      }
+    });
+  }
+  document.addEventListener('click', (e) => menus.forEach((m) => !m.contains(e.target as Node) && close(m)));
 </script>

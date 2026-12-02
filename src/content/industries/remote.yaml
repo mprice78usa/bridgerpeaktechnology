@@ -1,6 +1,6 @@
-name: "Remote operations"
+name: "Remote and rural operations"
 order: 5
-summary: "Ranches, lodges, utility sites and seasonal operations often have no wired service. BridgerPeak provides satellite connectivity and a managed network on site."
+summary: "Reliable connectivity should not depend on proximity to a city. We bring managed internet and networking to remote lodges, ranches, utility sites and seasonal operations."
 services:
   - "Satellite connectivity"
   - "Battery and generator power options"

@@ -1,58 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
-import Paras from '../components/Paras.astro';
+import Cards from '../components/sections/Cards.astro';
+import Split from '../components/sections/Split.astro';
 import { getPage } from '../lib/pages';
 
 const page = await getPage('about');
-const why = page.section('why');
-const how = page.section('how');
-const where = page.section('where');
+const cta = page.section('cta');
+const contact = { href: '/contact', label: 'Contact us' };
 ---
 
 <BaseLayout title={page.title} description={page.description}>
-  <PageHero
-    title={page.hero.title}
-    lead={page.hero.lead}
-    photo="about-hero"
-  />
+  <PageHero title={page.hero.title} lead={page.hero.lead} photo="about-hero" primary={contact} />
 
-  <section aria-labelledby="why-heading" class="bg-white">
-    <div class="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-      <h2 id="why-heading" class="text-step-3 font-bold">{why.heading}</h2>
-      <div class="space-y-5 text-slate">
-        <Paras text={why.body} class="measure" />
-      </div>
-    </div>
-  </section>
+  <Split id="challenges" section={page.section('challenges')} />
+  <Cards id="how" section={page.section('how')} columns={2} surface="ivory" />
+  <Split id="technology" section={page.section('technology')} />
+  <Split id="home" section={page.section('home')} surface="ivory" photo="about-where" />
 
-  <section aria-labelledby="how-heading" class="border-y border-forest/10">
-    <div class="wrap py-16 md:py-24">
-      <h2 id="how-heading" class="text-step-3 font-bold">{how.heading}</h2>
-      <ul class="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
-        {
-          how.items.map((p) => (
-            <li class="border-t-2 border-forest pt-4">
-              <h3 class="text-step-2 font-bold">{p.name}</h3>
-              <p class="measure mt-2 text-slate">{p.body}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section aria-labelledby="where-heading" class="bg-white">
-    <div class="wrap grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1fr_1fr] lg:gap-16">
-      <div>
-        <h2 id="where-heading" class="text-step-3 font-bold">{where.heading}</h2>
-        <Paras text={where.body} class="measure mt-5 text-slate" />
-      </div>
-      <Photo slot="about-where" ratio="3/2" sizes="(min-width: 1024px) 560px, 100vw" />
-    </div>
-  </section>
-
-  <CtaBand />
+  <CtaBand heading={cta.heading} body={cta.body} primary={contact} />
 </BaseLayout>

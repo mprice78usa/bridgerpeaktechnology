@@ -67,6 +67,8 @@ function showErrors(form: HTMLFormElement, errors: Errors, message?: string) {
   for (const [name, msg] of entries) {
     const control = form.querySelector<HTMLElement>(`[name="${name}"]`);
     const slot = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+    // Errors inside a collapsed section: open it so the field and message are visible.
+    slot?.closest('details')?.setAttribute('open', '');
     if (slot) slot.textContent = msg;
     control?.setAttribute('aria-invalid', 'true');
     const li = document.createElement('li');
@@ -147,9 +149,9 @@ export function enhanceForms() {
           window.location.assign(data.redirect ?? '/');
           return;
         }
-        showErrors(form, data.errors ?? {}, data.message ?? (data.errors ? undefined : 'Your request could not be sent. Try again.'));
+        showErrors(form, data.errors ?? {}, data.message ?? (data.errors ? undefined : form.dataset.failMsg));
       } catch {
-        showErrors(form, {}, 'Your request could not be sent. Check your connection and try again.');
+        showErrors(form, {}, form.dataset.failMsg);
       }
       // Tokens are single-use: get a fresh one before any retry.
       resetTurnstile();
