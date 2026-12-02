@@ -100,7 +100,7 @@ imagery, generic outdoorsy/mountain clichés beyond the logo, and template-looki
 `/` · `/jobsite-connectivity` · `/commercial-infrastructure` · `/managed-infrastructure` ·
 `/industries` · `/about` · `/contact` · `/request-quote` · `/privacy-policy` · `/terms`
 
-Homepage order: Hero (real jobsite photo) → Problem/solution → SiteConnect lineup →
+Homepage order: Hero (large site-plan drawing with the network overlaid; the owner chose this over a photo) → Problem/solution → SiteConnect lineup →
 How it works (Assess → Design → Deploy → Monitor → Recover/transition) → Technology diagram
 (satellite/cellular → Peplink → firewall/switch/APs → users) → Beyond the jobsite →
 Industries & service area → Final CTA.

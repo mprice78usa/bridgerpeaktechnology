@@ -47,7 +47,7 @@ const jsonLd = {
 
   <!-- Hero -->
   <section class="overflow-hidden">
-    <div class="wrap grid items-center gap-12 pt-12 pb-16 md:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:pt-20 lg:pb-24">
+    <div class="wrap grid items-center gap-10 pt-12 pb-16 md:pt-16 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:pt-16 xl:pb-20">
       <div>
         <h1 class="text-step-4 font-extrabold">{page.hero.title}</h1>
         <p class="mt-5 max-w-[30ch] font-display text-step-2 font-semibold leading-snug text-charcoal">{page.hero.lead}</p>
@@ -69,7 +69,10 @@ const jsonLd = {
         </div>
         <p class="mt-8 text-step--1 text-slate">Serving {areaList}.</p>
       </div>
-      <SitePlanDrawing />
+      <!-- Runs past the content edge toward the viewport edge (capped on very wide screens). -->
+      <div class="xl:-mr-[min(max(2rem,calc((100vw-76rem)/2+2rem)),9rem)]">
+        <SitePlanDrawing />
+      </div>
     </div>
   </section>
 
