@@ -4,15 +4,15 @@ sections:
     heading: Deployment steps
     items:
     - name: Assess
-      body: We visit the site and check sky view, power, and where people and cameras need coverage.
+      body: Site visit to confirm sky view, power, trailer locations and coverage requirements.
     - name: Design
-      body: We plan equipment placement, coverage and separate networks for staff, guests and cameras.
+      body: Equipment placement, coverage plan and separate networks for staff, guests and cameras.
     - name: Deploy
-      body: We mount, cable and test everything, so the trailer is ready when your team moves in.
+      body: Mounting, cabling, configuration and testing before the project team moves in.
     - name: Monitor
-      body: We watch the network remotely and handle changes as the site grows and moves.
+      body: Remote monitoring, support, and changes as the site grows or moves.
     - name: Recover or transition
-      body: At closeout we remove the equipment, or help move the building to a permanent connection.
+      body: Equipment removed at closeout, or the building transitioned to permanent service.
   quoteCta:
-    heading: Tell us where and when you're building.
-    body: Send the site location, start date and how long you'll be there. We'll follow up to scope the deployment.
+    heading: Request a jobsite quote.
+    body: Site location, start date and expected duration are enough to begin. BridgerPeak follows up to scope the deployment.

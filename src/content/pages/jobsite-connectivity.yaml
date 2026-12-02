@@ -1,63 +1,65 @@
 # Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
 title: Jobsite connectivity
-description: Managed satellite internet and Wi-Fi for construction trailers, laydown yards and remote sites in Bozeman, Big Sky and Southwest Montana. No wired broadband required.
+description: Managed satellite internet and Wi-Fi for construction trailers, laydown yards and remote sites in Bozeman, Big Sky and Southwest Montana. Typically installed within 1–2 weeks.
 hero:
   title: Jobsite connectivity
-  lead: Managed internet and Wi-Fi for construction trailers, laydown yards and remote sites, from the first day on site to closeout.
+  lead: Managed internet and Wi-Fi for construction trailers, laydown yards and remote sites, from mobilization to closeout.
 sections:
   model:
-    heading: A service, not a box of equipment
-    body: You don't buy hardware or manage a network. We design the deployment, own and maintain the equipment, and look after it for the life of the project.
+    heading: Service model
+    body: BridgerPeak owns, installs and maintains the equipment. The project pays for setup and a monthly service; nothing is purchased.
     items:
     - name: Mobilization
-      body: Site assessment, installation and testing. A one-time charge, quoted up front.
+      body: One-time charge for site assessment, installation and testing, quoted in advance.
     - name: Monthly managed service
-      body: The equipment and the network, monitored and supported for as long as the project runs.
+      body: Equipment, monitoring and support, billed monthly. Month-to-month or fixed term; longer terms are available at a lower monthly rate.
     - name: Demobilization
-      body: We remove everything at closeout, or hand the building over to a permanent connection.
+      body: Equipment removed at closeout, or the building transitioned to a permanent connection.
   sites:
-    heading: Sites we set up
+    heading: Site types
     items:
-    - name: Single trailer offices
-      body: A superintendent and a few staff who need email, plans and video calls from day one.
+    - name: Single-trailer offices
+      body: Superintendent and project staff who need email, drawings and video calls from day one.
     - name: Multi-trailer compounds
-      body: Several trailers, a plan room and visiting subcontractors on one managed network.
+      body: Several trailers, a plan room and subcontractors on one managed network.
     - name: Remote and off-grid sites
-      body: Sites far from any cable, where generators or battery power are part of the plan.
+      body: Sites beyond wired service, with battery or generator power provided where needed.
     - name: Yards and site cameras
-      body: Outdoor coverage for laydown yards, gates and the cameras watching them.
+      body: Outdoor coverage for laydown yards, gates and security cameras.
   packages:
     heading: SiteConnect packages
-    body: Three starting points. Each one is sized and quoted for your site after the assessment.
+    body: Three standard configurations. Each is sized and quoted after the site assessment.
   technology:
-    heading: What's on site
-    body: Business-grade equipment, set up the same way on every site so it's quick to install and easy to support.
+    heading: Equipment
+    body: Business-grade gateways, firewalls, switches and access points from established manufacturers. Equipment is selected for each project based on demand and budget, and configured to the same standard on every site.
   process:
-    heading: How a deployment runs
+    heading: Deployment process
   needs:
-    heading: What we need from you
-    body: Not much. If you don't know an answer yet, we'll work it out together.
+    heading: Information needed to quote
+    body: Four details are needed to scope a site. Estimates are acceptable.
     items:
     - name: Location and access
-      body: Where the trailers will sit, and how we get to them.
-    - name: A clear view of the sky
-      body: We check this during the assessment and pick the mounting point.
-    - name: Power at the trailer
-      body: Battery backup is available and quoted separately.
-    - name: Your schedule
-      body: When the site opens, and roughly how long it will run.
+      body: Where the trailers will be placed and how the site is reached.
+    - name: Sky view
+      body: Confirmed during the site assessment, along with the mounting point.
+    - name: Power
+      body: Available power at the trailer. Battery or generator power can be provided if needed.
+    - name: Schedule
+      body: Expected start date and project duration.
   faq:
-    heading: Common questions
+    heading: Frequently asked questions
     items:
-    - name: How soon can you set up?
-      body: It depends on the site and on equipment availability. Give us your start date in the quote request and we’ll confirm a schedule in writing.
-    - name: What speeds will we get?
-      body: Satellite performance varies with location, sky view, weather and network load, so we don’t promise fixed speeds. We size each deployment for how the site will use it, and can add a second connection for resilience.
-    - name: How long is the agreement?
-      body: Agreements are set per project. The minimum term, renewal and removal terms are agreed in writing before installation.
-    - name: Do we have to buy any equipment?
-      body: No. We own and maintain the equipment, and it leaves with us at closeout.
-    - name: Can the network move as the site changes?
-      body: Yes. As trailers move or the site grows, we can relocate equipment and add access points. Changes are quoted as they come up.
-    - name: What if equipment is damaged or stolen?
-      body: Responsibility for damage and theft is set out in the rental agreement before installation, and we recommend mounting and placement that reduce the risk.
+    - name: How soon can service be installed?
+      body: Typically within one to two weeks of an accepted quote, depending on site access and equipment availability. The schedule is confirmed in writing.
+    - name: What speeds will the site get?
+      body: Satellite performance varies with location, sky view, weather and network load, so speeds are not guaranteed. Each deployment is sized for its expected use, and a second connection can be added for resilience.
+    - name: What are the contract terms?
+      body: Service is billed monthly, either month-to-month or on a fixed term. Longer terms are available at a lower monthly rate. Terms, renewal and removal are agreed in writing before installation.
+    - name: Is any equipment purchased?
+      body: No. BridgerPeak owns and maintains the equipment and removes it at closeout.
+    - name: Can power be provided?
+      body: Yes. Battery or generator power can be provided where the site has no reliable power, and is quoted with the deployment.
+    - name: Can the network change as the site changes?
+      body: Yes. Equipment can be relocated and access points added as trailers move or the site grows. Changes are quoted as needed.
+    - name: Who is responsible for damage or theft?
+      body: Responsibility is set out in the service agreement before installation. Mounting and placement are planned to reduce risk.

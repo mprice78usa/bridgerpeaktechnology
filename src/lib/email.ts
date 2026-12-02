@@ -32,8 +32,8 @@ export function buildAcknowledgment(sub: Submission) {
     `Hi ${first},`,
     '',
     isQuote
-      ? `Thanks for sending the details for ${sub.fields.location}. We'll review them and follow up to scope the deployment, usually with a few questions about the site.`
-      : "Thanks for getting in touch. We'll read your message and reply by email.",
+      ? `Thanks for sending the details for ${sub.fields.location}. We will review them and follow up to scope the deployment, usually with a few questions about the site.`
+      : 'Thanks for getting in touch. We will review your message and reply by email.',
     '',
     'If anything changes in the meantime, reply to this email.',
     '',

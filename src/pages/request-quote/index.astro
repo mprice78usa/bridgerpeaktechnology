@@ -54,7 +54,7 @@ const legend = 'font-display text-step-2 font-bold text-forest';
                 label="Estimated duration"
                 type="select"
                 options={DURATIONS}
-                hint="How long you'll need service."
+                hint="Expected length of service."
                 required
                 requiredMessage="Choose how long you expect to need service."
               />
@@ -71,7 +71,7 @@ const legend = 'font-display text-step-2 font-bold text-forest';
 
           <fieldset class="space-y-6">
             <legend class={legend}>More detail</legend>
-            <p class="field-hint -mt-2">Answer what you know. We'll ask about the rest.</p>
+            <p class="field-hint -mt-2">Answer what is known. Remaining details are confirmed later.</p>
             <Field name="trailers_users" label="Trailers and users" hint="For example: 2 trailers, about 15 people." />
 
             <fieldset>

@@ -1,8 +1,8 @@
 name: "SiteConnect Pro"
 order: 2
-summary: "Several trailers and a working yard."
-bestFor: "Multiple trailers and outdoor work areas"
-internet: "Satellite, with optional cellular or second connection"
+summary: "Multiple trailers and outdoor work areas."
+bestFor: "Multi-trailer compounds and laydown yards"
+internet: "Satellite, with optional cellular failover"
 wifi: "Managed access points across trailers and yard"
 network: "Managed switching and separate networks for staff, guests and cameras"
 monitoring: "Included"
