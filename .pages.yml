@@ -20,7 +20,8 @@ content:
       delete: false
       rename: false
     view:
-      fields: [label, image]
+      # Names only: an image column breaks the list (paths are relative, for Astro's image pipeline).
+      fields: [label]
       primary: label
     fields:
       - name: label
