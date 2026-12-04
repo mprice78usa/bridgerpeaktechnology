@@ -69,6 +69,8 @@ Photos: owner-supplied files in `src/assets/photos/`. Each place a photo appears
 `src/content/photos/<slot>.yaml` (image + alt), used as `<Photo slot="...">` or a `PageHero`
 `photo`; industries carry their own photo. Third-party company signage has been blurred; keep doing that for any
 new photo until the client has approved its use.
+Images named `bp-*` are AI-generated illustrations supplied by the owner (Dec 2026): never
+caption, describe or present them as BridgerPeak's completed projects. Alt text stays generic.
 
 Look and feel: clean architectural typography, generous whitespace, documentary jobsite
 photography, restrained motion (respect `prefers-reduced-motion`). **Avoid** stock help-desk

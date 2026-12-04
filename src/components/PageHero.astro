@@ -10,11 +10,13 @@ interface Props {
   lead: string;
   /** Photo slot id: a file in src/content/photos. */
   photo?: string;
+  /** Crop for the hero photo; use 16/9 for wide images. */
+  photoRatio?: '4/3' | '3/2' | '16/9';
   /** Primary button. Defaults to the quote form; false hides it. */
   primary?: Link | false;
   secondary?: Link;
 }
-const { title, lead, photo, primary = { href: quoteHref, label: 'Request a quote' }, secondary } = Astro.props;
+const { title, lead, photo, photoRatio = '4/3', primary = { href: quoteHref, label: 'Request a quote' }, secondary } = Astro.props;
 ---
 
 <section class="border-b border-forest/10">
@@ -39,6 +41,6 @@ const { title, lead, photo, primary = { href: quoteHref, label: 'Request a quote
         )
       }
     </div>
-    {photo && <Photo slot={photo} eager ratio="4/3" sizes="(min-width: 1024px) 560px, 100vw" />}
+    {photo && <Photo slot={photo} eager ratio={photoRatio} sizes="(min-width: 1024px) 560px, 100vw" />}
   </div>
 </section>
