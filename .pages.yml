@@ -12,6 +12,9 @@ content:
     description: One entry per place a photo appears on the site. Pick a new photo and update its description.
     type: collection
     path: src/content/photos
+    # Pages CMS lists only files matching the filename extension; without this it looks for .md.
+    filename: "{primary}.yaml"
+    format: yaml
     operations:
       create: false
       delete: false
@@ -40,6 +43,7 @@ content:
     type: collection
     path: src/content/industries
     filename: "{primary}.yaml"
+    format: yaml
     view:
       fields: [name, order]
       primary: name
