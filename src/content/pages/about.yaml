@@ -1,33 +1,33 @@
 # Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
-title: About BridgerPeak Technology | Bozeman Network Engineering
-description: Based in Bozeman, BridgerPeak brings 25 years of experience in network engineering, live broadcast and mobile internet to Southwest Montana.
+title: About BridgerPeak Technology | Bozeman, MT
+description: Bozeman-based network infrastructure and connectivity expertise backed by 25 years of engineering, live broadcast and mobile connectivity experience.
 hero:
   title: Built on engineering. Based in Montana.
   lead: |-
-    BridgerPeak Technology is a Bozeman-based network engineering and connectivity company serving construction projects, commercial properties and remote operations throughout Southwest Montana.
+    BridgerPeak Technology is a Bozeman-based network infrastructure and connectivity company serving construction projects, commercial properties and remote operations throughout Southwest Montana.
 
-    Our background includes 25 years of experience in network engineering, live broadcast and mobile internet services, where reliability matters and downtime has real consequences. We bring that same engineering approach to Montana businesses, from a single construction trailer to an entire commercial property.
+    With 25 years of experience in network engineering, live broadcast and mobile connectivity, we bring a practical engineering approach to every project.
+
+    From temporary jobsite internet and structured cabling to complete network buildouts and ongoing managed services, we provide technology infrastructure from the ground up.
+
+    Our goal is simple: design it properly, build it right and keep it running.
 sections:
-  challenges:
-    heading: Montana presents its own challenges.
-    body: Remote locations, limited internet infrastructure, changing construction environments and demanding weather can make connectivity complicated. BridgerPeak was created to bridge that gap. We combine satellite and traditional internet services, business-grade networking equipment and local field engineering to deliver connectivity wherever our customers operate. We design, deploy and support the complete network, not just the equipment.
-  how:
-    heading: How we work
+  accountability:
+    heading: Professional infrastructure. Local accountability.
+    body: |-
+      BridgerPeak provides structured cabling, network engineering and technology installation services for construction and commercial environments throughout Southwest Montana.
+
+      We coordinate directly with general contractors and project teams to deliver professionally installed, tested and documented infrastructure.
+  platforms:
+    heading: Technology platforms we work with
     items:
-    - name: Engineering first
-      body: We start by understanding the environment, requirements and people who depend on the network.
-    - name: Technology without unnecessary complexity
-      body: We recommend solutions based on what the project actually needs.
-    - name: Local accountability
-      body: Our customers have a local technology partner who understands their environment.
-    - name: Long-term thinking
-      body: We build networks with growth, reliability, maintenance and future requirements in mind.
-  technology:
-    heading: Technology we work with
-    body: Our experience spans platforms including Peplink, Fortinet, UniFi, HPE Aruba Networking, Dell, SonicWall and Starlink. We select technology based on project requirements, rather than a single manufacturer.
+    - name: Peplink
+    - name: Fortinet
+    - name: UniFi
+    - name: HPE Aruba
+    - name: Dell
+    - name: SonicWall
+    - name: Starlink
   home:
     heading: Montana is home.
-    body: Based in Bozeman, we support projects throughout Southwest Montana, from commercial buildings in the Gallatin Valley to remote construction sites and mountain properties around Big Sky. Whether your project is in town or miles from the nearest wired connection, we'll help determine the right approach.
-  cta:
-    heading: Let's talk about your project.
-    body: Tell us what you're working on. We'll help determine the best place to start.
+    body: Based in Bozeman, we serve projects throughout Southwest Montana. Whether your project is in town or miles from the nearest wired internet connection, we'll help determine the right approach.

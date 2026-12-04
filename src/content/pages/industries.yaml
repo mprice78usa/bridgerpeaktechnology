@@ -1,10 +1,7 @@
 # Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
-title: Industries We Serve | BridgerPeak Technology Montana
-description: Network engineering and managed connectivity for construction, hospitality, retail, commercial properties and remote operations in Southwest Montana.
+title: Construction & Commercial Network Solutions | Southwest Montana
+description: Connectivity and network infrastructure for construction, commercial properties, hospitality, retail and remote operations.
 hero:
-  title: Different industries. One need for reliable connectivity.
-  lead: From remote construction sites to busy hospitality properties, every business relies on technology differently. We design, deploy and manage network infrastructure around the unique needs of your operation.
-sections:
-  cta:
-    heading: Discuss your project.
-    body: Tell us what you're working on. We'll help determine the best place to start.
+  title: Built for the way Montana works.
+  lead: Technology infrastructure and connectivity solutions for construction, commercial properties and remote operations throughout Southwest Montana.
+sections: {}

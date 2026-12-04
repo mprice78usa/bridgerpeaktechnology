@@ -1,6 +1,6 @@
-name: "Commercial properties"
-order: 4
-summary: "Build dependable infrastructure for tenants, employees and building systems. We work with property owners, developers and managers on new and existing environments."
+name: "Commercial Properties"
+order: 2
+summary: "Complete network infrastructure, tenant buildouts, equipment rooms, Wi-Fi and ongoing management for commercial buildings."
 services:
   - "Networks for new buildings"
   - "Tenant network segmentation"

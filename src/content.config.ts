@@ -23,27 +23,12 @@ const industries = defineCollection({
       name: z.string(),
       order: z.number().int(),
       summary: z.string(),
-      // Construction uses a needs list; the other industries list services.
+      // Legacy lists, no longer shown on the site (brief V2); kept optional so old files still load.
       needs: z.array(z.string()).default([]),
       services: z.array(z.string()).default([]),
       photo: image(),
       photoAlt: z.string().min(1),
     }),
-});
-
-// SiteConnect packages. No prices, speeds or uptime figures (CLAUDE.md content rules).
-const packages = defineCollection({
-  loader: glob({ pattern: '*.{yaml,yml}', base: './src/content/packages' }),
-  schema: z.object({
-    name: z.string(),
-    order: z.number().int(),
-    summary: z.string(),
-    bestFor: z.string(),
-    internet: z.string(),
-    wifi: z.string(),
-    network: z.string(),
-    monitoring: z.string(),
-  }),
 });
 
 // Page text: one file per page (plus "shared"). Each page has an optional title and
@@ -61,4 +46,4 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { photos, industries, packages, pages };
+export const collections = { photos, industries, pages };

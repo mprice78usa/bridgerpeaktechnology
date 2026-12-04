@@ -9,14 +9,13 @@ interface Props {
   primary?: Link;
   secondary?: Link;
 }
-// Without a heading, show the shared closing band from src/content/pages/shared.yaml
-// (jobsite quote, with Contact us as the second button).
+// Without a heading, show the shared closing band from src/content/pages/shared.yaml.
 const shared = Astro.props.heading ? undefined : (await getPage('shared')).section('quoteCta');
 const {
   heading = shared!.heading,
   body = shared!.body,
-  primary = { href: quoteHref, label: 'Request a jobsite quote' },
-  secondary = shared ? { href: '/contact', label: 'Contact us' } : undefined,
+  primary = { href: quoteHref, label: 'Request a quote' },
+  secondary,
 } = Astro.props;
 ---
 

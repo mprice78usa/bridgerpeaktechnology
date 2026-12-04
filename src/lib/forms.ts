@@ -8,25 +8,29 @@ export const DURATIONS = ['Under 3 months', '3–6 months', '6–12 months', '12
 export const COVERAGE = ['Inside the trailers only', 'Inside and outdoors', 'Not sure'] as const;
 export const POWER = ['Existing power', 'Temporary power', 'Off-grid power needed', 'Not sure'] as const;
 
-export const INQUIRIES = [
-  'Jobsite connectivity',
-  'Commercial network design',
-  'Wi-Fi surveys and troubleshooting',
-  'Firewall and network security',
-  'Managed infrastructure',
-  'Business satellite internet',
-  'Contractor or technology partnership',
-  'General inquiry',
+/** Quote form services (brief V2). `value` is also the ?service= query value. */
+export const SERVICES = [
+  { value: 'jobsite', label: 'Jobsite connectivity' },
+  { value: 'cabling', label: 'Structured cabling installation' },
+  { value: 'network', label: 'Network design & buildout' },
+  { value: 'managed', label: 'Managed services' },
+  { value: 'multiple', label: 'Multiple services / complete project' },
+  { value: 'other', label: 'Other / not sure' },
 ] as const;
+export type ServiceValue = (typeof SERVICES)[number]['value'];
+export const SERVICE_VALUES = SERVICES.map((s) => s.value) as readonly string[];
 
-/** ?service= values that preselect an inquiry type on /contact. Display only; never trusted as data. */
-export const SERVICE_PARAM: Record<string, (typeof INQUIRIES)[number]> = {
-  commercial: 'Commercial network design',
-  managed: 'Managed infrastructure',
-  wifi: 'Wi-Fi surveys and troubleshooting',
-  firewall: 'Firewall and network security',
-  satellite: 'Business satellite internet',
+/** Optional field groups and the services that show (and accept) them. */
+export const FIELD_GROUPS: Record<'jobsite' | 'build' | 'managed', readonly ServiceValue[]> = {
+  jobsite: ['jobsite', 'multiple'],
+  build: ['cabling', 'network', 'multiple'],
+  managed: ['managed'],
 };
+
+export const PROJECT_TYPES = ['New construction', 'Tenant improvement', 'Existing building upgrade', 'Other'] as const;
+
+/** Contact form inquiry types: the quote services plus a general inquiry. */
+export const INQUIRIES = [...SERVICES.map((s) => s.label), 'General inquiry'] as const;
 
 export const UPLOAD = {
   maxFiles: 3,
@@ -62,20 +66,22 @@ const clean = (v: FormDataEntryValue | null) => (typeof v === 'string' ? v.repla
 /** Labels used in the email, in display order. */
 export const FIELD_LABELS: Record<FormKind, [string, string][]> = {
   quote: [
+    ['service', 'Service'],
     ['name', 'Full name'],
     ['company', 'Company'],
     ['email', 'Work email'],
     ['phone', 'Phone'],
     ['location', 'Project location'],
-    ['start_date', 'Estimated start'],
-    ['duration', 'Project duration'],
+    ['start_date', 'Anticipated start'],
     ['requirements', 'About the project'],
-    ['trailers_users', 'Trailers and users'],
-    ['coverage', 'Coverage'],
-    ['existing_service', 'Existing internet on or near site'],
-    ['power', 'Power'],
-    ['cameras', 'Site cameras need to connect'],
-    ['redundancy', 'Backup connection wanted'],
+    ['duration', 'Project duration'],
+    ['trailers', 'Trailer count'],
+    ['power', 'Power availability'],
+    ['coverage', 'Coverage needs'],
+    ['project_type', 'Project type'],
+    ['square_feet', 'Approximate square footage'],
+    ['bid_due', 'Bid due date'],
+    ['existing_infra', 'Existing infrastructure'],
   ],
   contact: [
     ['inquiry', 'Inquiry type'],
@@ -108,27 +114,35 @@ export async function parseSubmission(form: FormData): Promise<{ submission?: Su
     if (!options.includes(value)) errors[name] = 'Choose one of the listed options.';
     else fields[name] = value;
   };
-  const flag = (name: string) => {
-    if (clean(form.get(name))) fields[name] = 'Yes';
-  };
 
   text('name', { required: 'Enter your name.' });
-  text('company', kind === 'quote' ? { required: 'Enter your company name.' } : {});
+  text('company');
   text('email', { required: 'Enter your email address.', max: LIMITS.medium });
   if (fields.email && !EMAIL_RE.test(fields.email)) errors.email = 'Enter an email address like name@company.com.';
   text('phone', { max: 40 });
 
   if (kind === 'quote') {
-    text('location', { required: 'Enter the project location, such as an address or nearest town.', max: LIMITS.medium });
+    const service = clean(form.get('service'));
+    const svc = SERVICES.find((s) => s.value === service);
+    if (!svc) errors.service = 'Choose what we can help you with.';
+    else fields.service = svc.label;
+    text('location', { required: 'Enter the project location, such as a town or general area.', max: LIMITS.medium });
     text('start_date', { max: 40 });
-    oneOf('duration', DURATIONS);
-    text('requirements', { max: LIMITS.long });
-    text('trailers_users', { max: LIMITS.medium });
-    oneOf('coverage', COVERAGE);
-    text('existing_service', { max: LIMITS.medium });
-    oneOf('power', POWER);
-    flag('cameras');
-    flag('redundancy');
+    text('requirements', { required: 'Tell us briefly about your project.', max: LIMITS.long });
+    // Only the groups that apply to the chosen service are read; anything else is ignored.
+    const applies = (group: keyof typeof FIELD_GROUPS) => !!svc && FIELD_GROUPS[group].includes(svc.value);
+    if (applies('jobsite')) {
+      oneOf('duration', DURATIONS);
+      text('trailers', { max: 40 });
+      oneOf('power', POWER);
+      oneOf('coverage', COVERAGE);
+    }
+    if (applies('build')) {
+      oneOf('project_type', PROJECT_TYPES);
+      text('square_feet', { max: 40 });
+      text('bid_due', { max: 40 });
+    }
+    if (applies('managed')) text('existing_infra', { max: LIMITS.long });
   } else {
     oneOf('inquiry', INQUIRIES, 'Choose an inquiry type.');
     text('message', { required: 'Enter a message.', max: LIMITS.long });

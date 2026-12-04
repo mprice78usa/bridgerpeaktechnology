@@ -1,0 +1,11 @@
+# Pages merged in the V2 simplification (Dec 2026). One hop each, permanent.
+/business-satellite-internet   /jobsite-connectivity/     301
+/business-satellite-internet/  /jobsite-connectivity/     301
+/commercial-infrastructure     /network-infrastructure/   301
+/commercial-infrastructure/    /network-infrastructure/   301
+/wifi-site-surveys             /network-infrastructure/   301
+/wifi-site-surveys/            /network-infrastructure/   301
+/managed-infrastructure        /managed-services/         301
+/managed-infrastructure/       /managed-services/         301
+/managed-firewalls             /managed-services/         301
+/managed-firewalls/            /managed-services/         301

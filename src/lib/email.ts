@@ -9,7 +9,7 @@ export function buildNotification(sub: Submission) {
   const who = [sub.fields.name, sub.fields.company].filter(Boolean).join(', ');
   const subject = oneLine(
     sub.kind === 'quote'
-      ? `Jobsite quote request: ${who} (${sub.fields.location ?? 'location not given'})`
+      ? `Quote request (${sub.fields.service}): ${who} (${sub.fields.location ?? 'location not given'})`
       : `Website inquiry (${sub.fields.inquiry ?? 'General inquiry'}): ${who}`,
   );
   const text =
@@ -27,12 +27,12 @@ export function buildNotification(sub: Submission) {
 export function buildAcknowledgment(sub: Submission) {
   const first = sub.fields.name.split(/\s+/)[0];
   const isQuote = sub.kind === 'quote';
-  const subject = isQuote ? 'We received your jobsite quote request' : 'We received your message';
+  const subject = isQuote ? 'We received your quote request' : 'We received your message';
   const text = [
     `Hi ${first},`,
     '',
     isQuote
-      ? `Thanks for telling us about your project in ${sub.fields.location}. We've received your request and will respond within one business day.`
+      ? `Thank you for reaching out about your project in ${sub.fields.location}. We've received your request and will follow up within one business day.`
       : "Thanks for reaching out. We've received your message and will be in touch.",
     '',
     'If anything changes in the meantime, reply to this email.',

@@ -1,9 +1,10 @@
 # BridgerPeak Technology — website
 
-Marketing site for a Bozeman, MT commercial connectivity business. Flagship offer: managed
-temporary **jobsite internet and Wi-Fi** (satellite + Peplink gateway + optional cellular
-failover). Secondary: permanent commercial Wi-Fi, wireless surveys/heatmaps, firewall and
-network maintenance.
+Marketing site for a Bozeman, MT connectivity and network infrastructure business. Three services
+(owner's Revision V2, Dec 2026): **Jobsite connectivity** (managed satellite/cellular internet and
+temporary jobsite networks, off-grid power), **Network infrastructure** (structured cabling, copper
+and fiber, equipment rooms, Wi-Fi, network engineering) and **Managed services** (network
+monitoring, firewalls, maintenance, support; network infrastructure only, no helpdesk/M365).
 
 - **Primary audience:** general contractors, developers, superintendents, project managers.
 - **Secondary:** hotels, restaurants, commercial buildings, remote business operations.
@@ -23,8 +24,8 @@ network maintenance.
 - **Tailwind CSS** with brand tokens defined once as CSS custom properties.
 - Content in **Astro content collections** (`src/content.config.ts`, YAML in `src/content/`):
   page text (`src/content/pages/<page>.yaml`, read with `getPage()` from `src/lib/pages.ts`;
-  FAQs, steps and the shared quote band included), page photo slots, industries and SiteConnect
-  packages. Form labels, nav, legal pages and the network diagram stay in code. Section text
+  FAQs, SiteConnect package cards and the shared closing band included), page photo slots and
+  industries. Form labels, nav and legal pages stay in code. Section text
   renders through `Paras.astro`: blank-line paragraphs and internal `[text](/path)` links only. The owner edits them in
   **Pages CMS** (`.pages.yml`); every save is a commit. Keep `.pages.yml` fields in sync with the
   collection schemas. See `docs/editing-content.md`.
@@ -94,6 +95,11 @@ imagery, generic outdoorsy/mountain clichés beyond the logo, and template-looki
   Starlink and equipment platforms (Peplink, Fortinet, UniFi, HPE Aruba Networking, Dell,
   SonicWall) may be named in text as technology we work with; no logos, affiliation,
   partnership or certification claims. Stay provider-neutral; mention Starlink selectively.
+- **Contractor wording is on hold:** the owner's Montana contractor registration is pending. Do not
+  say "contractor", "licensed", "low-voltage contracting" or "low-voltage contractor" until the owner
+  confirms the registration and its authorized scope. The brief's original wording to restore is
+  listed in `docs/pending-contractor-wording.md`. Fiber install and copper/fiber certification are
+  confirmed and may be stated.
 - No phone number until the owner supplies a complete one (the one in the brief is 9 digits).
   Email-only: info@bridgerpeaktechnology.com.
 - No fabricated reviews, testimonials, logos, or case studies. No client names or client
@@ -108,23 +114,26 @@ imagery, generic outdoorsy/mountain clichés beyond the logo, and template-looki
 
 ## Sitemap (phase one)
 
-`/` · `/jobsite-connectivity` (+ `/business-satellite-internet`) · `/commercial-infrastructure`
-(+ `/wifi-site-surveys`) · `/managed-infrastructure` (+ `/managed-firewalls`) · `/industries` ·
-`/about` · `/contact` · `/request-quote` · `/privacy-policy` · `/terms`. The three landing pages
-sit in the header dropdowns, not as top-level items. Header CTA varies by page (`headerCta()` in
-`src/data/site.ts`); `/contact?service=commercial|managed|wifi|firewall|satellite` preselects
-the inquiry type.
+`/` · `/jobsite-connectivity` · `/network-infrastructure` · `/managed-services` · `/industries` ·
+`/about` · `/request-quote` · `/contact` · `/privacy-policy` · `/terms`. Header: those five pages as
+direct links (no dropdowns) plus one persistent **Request a quote** button; Contact lives in the
+footer and the mobile menu only (owner's request). Merged pages 301 to their new homes via
+`public/_redirects` (one hop). No new landing pages without owner approval. Every quote CTA goes
+to `/request-quote?service=jobsite|cabling|network|managed|multiple|other` (preselects the form).
 
-Homepage order: Hero (large site-plan drawing with the network overlaid; the owner chose this
-over a photo; copy + fact list) → Services (3 cards, `#services`) → Why BridgerPeak → SiteConnect
-package cards → Lifecycle → Plan/Deploy/Manage → Industries & service area → Final CTA. The
-package matrix, network diagram and 5-step deployment live on `/jobsite-connectivity`.
+Homepage order: Hero (site-plan drawing; "From groundbreaking to everyday operations.") →
+Services (3 cards, `#services`) → One technology partner → Built on experience → Industries
+preview & service area → Final CTA. No package matrix, architecture diagram or long process
+steps anywhere (removed in V2); SiteConnect packages are three short cards on the jobsite page.
 
-Quote form — required: full name, company, work email, project location. Optional: phone,
-estimated start (free text), duration, project description, plus a collapsed "Additional
-technical details" section (trailers/users, coverage, power, existing service, cameras,
-redundancy, drawings: 3 files / 4 MB, owner kept this over 20 MB storage). Contact form —
-required: full name, email, inquiry type, message. Both send an acknowledgment email.
+Quote form (one form for all services) — required: service, full name, work email, project
+location, project description. Optional: company, phone, start date, documents (3 files / 4 MB;
+larger files arranged by email). Conditional optional groups: jobsite (duration, trailers, power,
+coverage) for jobsite/multiple; build (project type, square footage, bid due) for
+cabling/network/multiple; existing infrastructure for managed. Rules live in `SERVICES` and
+`FIELD_GROUPS` in `src/lib/forms.ts`; the server keeps only the groups that apply. Contact form —
+required: full name, email, inquiry type (services + general), message. Both send an
+acknowledgment email. Follow-up promise: "within one business day".
 
 ## Quality bar (phase-one acceptance)
 

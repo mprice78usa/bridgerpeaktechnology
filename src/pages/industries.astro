@@ -4,102 +4,46 @@ import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { getCollection } from 'astro:content';
+import { quoteHref } from '../data/site';
 import { getPage } from '../lib/pages';
 
 const page = await getPage('industries');
-const cta = page.section('cta');
-
 const all = (await getCollection('industries')).sort((a, b) => a.data.order - b.data.order);
-const construction = all.find((i) => i.id === 'construction');
-if (!construction) throw new Error('Missing src/content/industries/construction.yaml');
-const others = all.filter((i) => i.id !== 'construction');
-
-// "Explore solutions" destinations stay in code so a CMS edit can't break them.
-const solutions: Record<string, string> = {
-  construction: '/jobsite-connectivity',
-  hospitality: '/commercial-infrastructure',
-  restaurants: '/commercial-infrastructure',
-  commercial: '/commercial-infrastructure',
-  remote: '/business-satellite-internet',
-};
-const contact = { href: '/contact', label: 'Discuss your project' };
+const [lead, ...others] = all;
+const discuss = { href: quoteHref, label: 'Discuss your project' };
 ---
 
 <BaseLayout title={page.title} description={page.description}>
-  <PageHero
-    title={page.hero.title}
-    lead={page.hero.lead}
-    photo="industries-hero"
-    primary={contact}
-  />
-
-  <section aria-labelledby="construction-heading" id="construction" class="bg-white">
-    <div class="wrap py-16 md:py-24">
-      <div class="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-        <div>
-          <h2 id="construction-heading" class="text-step-3 font-bold">{construction.data.name}</h2>
-          <p class="measure mt-5 text-slate">{construction.data.summary}</p>
-          <div class="mt-10 space-y-8">
-            <div>
-              <h3 class="text-step-1 font-bold">What sites need</h3>
-              <ul class="mt-4 space-y-2.5">
-                {
-                  construction.data.needs.map((n) => (
-                    <li class="flex gap-3 text-[0.95rem]">
-                      <span aria-hidden="true" class="mt-[0.65rem] h-px w-4 shrink-0 bg-bronze" />
-                      <span>{n}</span>
-                    </li>
-                  ))
-                }
-              </ul>
-            </div>
-            <div>
-              <a href={solutions.construction} class="btn btn-primary">Explore construction solutions</a>
-            </div>
-          </div>
-        </div>
-        <Photo src={construction.data.photo} alt={construction.data.photoAlt} ratio="4/3" sizes="(min-width: 1024px) 480px, 100vw" />
-      </div>
-    </div>
-  </section>
+  <PageHero title={page.hero.title} lead={page.hero.lead} photo="industries-hero" primary={discuss} />
 
   {
-    others.map((o, i) => (
-      <section aria-labelledby={`${o.id}-heading`} id={o.id} class:list={['border-t border-forest/10', i % 2 === 1 && 'bg-white']}>
-        <div class="wrap grid items-center gap-10 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
-          <Photo
-            src={o.data.photo}
-            alt={o.data.photoAlt}
-            ratio="3/2"
-            sizes="(min-width: 1024px) 560px, 100vw"
-            class:list={[i % 2 === 1 && 'lg:order-2']}
-          />
-          <div>
-            <h2 id={`${o.id}-heading`} class="text-step-3 font-bold">{o.data.name}</h2>
-            <p class="measure mt-5 text-slate">{o.data.summary}</p>
-            <h3 class="mt-6 font-display text-[0.95rem] font-bold text-forest">What we provide</h3>
-            <ul class="mt-2 space-y-1.5">
-              {o.data.services.map((s) => (
-                <li class="flex gap-3 text-[0.95rem]">
-                  <span aria-hidden="true" class="mt-[0.65rem] h-px w-4 shrink-0 bg-bronze" />
-                  <span>{s}</span>
-                </li>
-              ))}
-            </ul>
-            {solutions[o.id] && (
-              <a href={solutions[o.id]} class="link mt-6 inline-block">
-                {`Explore solutions for ${o.data.name.toLowerCase()}`}
-              </a>
-            )}
+    lead && (
+      <section aria-labelledby={`${lead.id}-heading`} id={lead.id} class="bg-white">
+        <div class="wrap grid items-center gap-10 py-16 md:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <Photo src={lead.data.photo} alt={lead.data.photoAlt} ratio="3/2" sizes="(min-width: 1024px) 640px, 100vw" />
+          <div class="border-l-4 border-bronze pl-6">
+            <h2 id={`${lead.id}-heading`} class="text-step-3 font-bold">{lead.data.name}</h2>
+            <p class="measure mt-5 text-step-1 leading-relaxed text-charcoal">{lead.data.summary}</p>
+            <a href={`${quoteHref}?service=jobsite`} class="btn btn-primary mt-8">Request a quote</a>
           </div>
         </div>
       </section>
-    ))
+    )
   }
 
-  <CtaBand
-    heading={cta.heading}
-    body={cta.body}
-    primary={contact}
-  />
+  <section aria-label="Other industries" class="border-t border-forest/10">
+    <ul class="wrap grid gap-x-10 gap-y-14 py-16 md:py-24 sm:grid-cols-2">
+      {
+        others.map((o) => (
+          <li id={o.id}>
+            <Photo src={o.data.photo} alt={o.data.photoAlt} ratio="3/2" sizes="(min-width: 640px) 50vw, 100vw" />
+            <h2 class="mt-6 text-step-2 font-bold">{o.data.name}</h2>
+            <p class="measure mt-3 text-slate">{o.data.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <CtaBand primary={discuss} />
 </BaseLayout>

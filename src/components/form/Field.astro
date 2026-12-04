@@ -10,6 +10,8 @@ interface Props {
   requiredMessage?: string;
   type?: 'text' | 'email' | 'tel' | 'date' | 'textarea' | 'select';
   options?: readonly string[];
+  /** Visible text for each option when it differs from the submitted value. */
+  optionLabels?: readonly string[];
   autocomplete?: HTMLAttributes<'input'>['autocomplete'];
   maxlength?: number;
   class?: string;
@@ -23,6 +25,7 @@ const {
   requiredMessage,
   type = 'text',
   options = [],
+  optionLabels,
   autocomplete,
   maxlength,
   class: cls,
@@ -53,7 +56,7 @@ const common = {
     ) : type === 'select' ? (
       <select {...common}>
         <option value="">Choose one</option>
-        {options.map((o) => <option value={o}>{o}</option>)}
+        {options.map((o, i) => <option value={o}>{optionLabels?.[i] ?? o}</option>)}
       </select>
     ) : (
       <input {...common} type={type} autocomplete={autocomplete} maxlength={maxlength ?? 200} />

@@ -7,8 +7,8 @@ import type { Section } from '../../lib/pages';
 interface Props {
   id: string;
   section: Section;
-  /** Optional link under the text. */
-  link?: { href: string; label: string };
+  /** Optional link under the text; `button` renders it as a primary button. */
+  link?: { href: string; label: string; button?: boolean };
   /** Photo slot shown under the heading column. */
   photo?: string;
   surface?: 'white' | 'ivory';
@@ -48,7 +48,7 @@ const { id, section, link, photo, surface = 'white' } = Astro.props;
           </ul>
         )
       }
-      {link && <a href={link.href} class="link mt-7 inline-block">{link.label}</a>}
+      {link && <a href={link.href} class:list={[link.button ? 'btn btn-primary mt-8' : 'link mt-7 inline-block']}>{link.label}</a>}
       {photo && <Photo slot={photo} ratio="4/3" sizes="100vw" class="mt-10 lg:hidden" />}
     </div>
   </div>
