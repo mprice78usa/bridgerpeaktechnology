@@ -7,8 +7,9 @@ in this repository: they live as encrypted Worker secrets.
 
 | Piece | State |
 |---|---|
-| `info@bridgerpeaktechnology.com` | Done: Cloudflare Email Routing forwards it to the owner's inbox |
-| Resend sending domain `mail.bridgerpeaktechnology.com` | Done: DNS records added in Cloudflare and verified |
+| Domain mail (`@bridgerpeaktechnology.com`) | Google Workspace (added as an alias domain on 2026-12-04). MX → `smtp.google.com`; SPF `v=spf1 include:_spf.google.com ~all`; Google DKIM (`google._domainkey`) on; DMARC `p=none` (monitor only, tighten later). Cloudflare Email Routing is disabled |
+| `info@bridgerpeaktechnology.com` | Done: a Workspace user alias. Website form notifications go here; tested end to end on 2026-12-04 |
+| Resend sending domain `mail.bridgerpeaktechnology.com` | Done: DNS records added in Cloudflare and verified. Separate from Workspace: it lives on the `mail.` subdomain, so leave its records alone when changing domain mail |
 | Worker `bridgerpeak-website` | Deploys through Workers Builds (GitHub) to its `workers.dev` URL |
 | Turnstile widget "BridgerPeak website forms" | Created (managed). Site key is in `astro.config.mjs`; secret is the Worker secret `TURNSTILE_SECRET_KEY` |
 | Production domain | **Live** since 2026-12-01: `bridgerpeaktechnology.com` and `www` are Worker custom domains; a zone redirect rule sends `www` to the root (301, path and query kept) |
