@@ -1,0 +1,58 @@
+# Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
+title: Structured Cabling & Network Infrastructure | Bozeman, MT
+description: Complete structured cabling, network design, equipment room buildouts, Wi-Fi deployment and testing for Montana construction and commercial projects.
+hero:
+  title: Built right. Connected from the ground up.
+  lead: |-
+    Complete structured cabling and network installations for commercial construction, new developments and existing buildings.
+
+    From initial design and cable installation to equipment configuration and final testing, BridgerPeak delivers complete network infrastructure under one scope of work.
+sections:
+  services:
+    heading: Network infrastructure services
+    items:
+    - name: Structured Cabling
+      body: Complete copper and fiber-optic cabling installations for new construction, tenant improvements and existing buildings. Including termination, labeling, testing and documentation.
+    - name: Infrastructure Design & Planning
+      body: Cabling system design, cable pathways, equipment room layouts, network architecture and construction coordination from initial planning through occupancy.
+    - name: Network & Equipment Room Buildouts
+      body: Complete MDF and IDF buildouts, racks, cabinets, patch panels, switches, firewalls, power protection and network equipment installation.
+    - name: Wi-Fi Design & Deployment
+      body: Wireless site surveys, predictive coverage planning, access point installation and performance validation for indoor and outdoor environments.
+    - name: Network Engineering & Security
+      body: Professional switching, routing, firewall deployment, network segmentation and internet redundancy designed around the needs of your business.
+    - name: Testing & Project Closeout
+      body: Cable testing, network validation, equipment inventories, as-built documentation and project handover to ensure your infrastructure is ready for operation.
+  cabling:
+    heading: Complete structured cabling services.
+    body: |-
+      Designed, installed, tested and documented.
+
+      Whether you're building a new facility or upgrading an existing property, we provide a complete structured cabling and network infrastructure solution.
+    items:
+    - name: Cat6 and Cat6A data cabling
+    - name: Single-mode and multimode fiber-optic cabling
+    - name: Backbone and horizontal cabling
+    - name: MDF and IDF infrastructure
+    - name: Network racks, cabinets and patch panels
+    - name: Wireless access point cabling
+    - name: IP camera and access control infrastructure cabling
+    - name: Cable termination, labeling and certification
+    - name: Existing infrastructure upgrades and expansions
+  partner:
+    heading: Your technology infrastructure partner.
+    body: |-
+      We work directly with general contractors, developers, architects and electrical contractors to coordinate technology infrastructure throughout the construction process.
+
+      From plan review and project estimating to rough-in, installation, testing and final closeout, BridgerPeak provides a single point of responsibility for the network and structured cabling scope.
+  process:
+    heading: Our project process
+    items:
+    - name: Design
+      body: Plan review, infrastructure engineering and project coordination.
+    - name: Build
+      body: Structured cabling, equipment installation and network configuration.
+    - name: Validate
+      body: Cable testing, performance verification and project documentation.
+    - name: Support
+      body: Optional ongoing network management through a managed service agreement.

@@ -1,6 +1,6 @@
-name: "Restaurants and retail"
-order: 3
-summary: "Keep payment systems, online orders, staff devices and guest Wi-Fi connected. We build secure networks for busy customer-facing environments."
+name: "Restaurants & Retail"
+order: 4
+summary: "Reliable networks for payment systems, staff, connected devices and guest Wi-Fi, with ongoing support available."
 services:
   - "Coverage design"
   - "Separate guest and staff networks"

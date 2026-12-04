@@ -1,6 +1,6 @@
 # Editing content
 
-Page text (including FAQs), page photos, industries and the SiteConnect packages can be edited in a browser with
+Page text (including FAQs and the SiteConnect package cards), page photos and industries can be edited in a browser with
 [Pages CMS](https://pagescms.org). Every save is a commit to the repository, and Cloudflare
 rebuilds the site when the change reaches `main`.
 
@@ -14,10 +14,9 @@ rebuilds the site when the change reaches `main`.
 
 | Section | What it controls |
 |---|---|
-| **Page text** | One entry per page (including Business satellite internet, Wi-Fi site surveys and Managed firewalls), plus **Shared across pages** (the closing "Ready to get connected?" band). Each page has its search title and description, the top-of-page heading and intro, and its sections by name. FAQs are under **Jobsite connectivity → Common questions**. |
+| **Page text** | One entry per page, plus **Shared across pages** (the closing "Ready to discuss your project?" band). Each page has its search title and description, the top-of-page heading and intro, and its sections by name. FAQs are under **Jobsite connectivity → Common questions (FAQ)**; the SiteConnect package cards are under **Jobsite connectivity → Packages intro**. |
 | **Page photos** | Each place a photo appears (for example "About: top of page"). Choose a new photo and update its description. Slots can't be added or removed here. |
 | **Industries** | The sections on `/industries`: name, order, summary, lists and photo. Construction is always shown first with its "What sites need" list. |
-| **SiteConnect packages** | The package table on the homepage and `/jobsite-connectivity`. |
 
 Writing text: leave a blank line between paragraphs. To link to another page, write
 `[link text](/page-address)`, for example `[managed infrastructure](/managed-infrastructure)`.

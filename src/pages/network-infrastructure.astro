@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Cards from '../components/sections/Cards.astro';
+import Split from '../components/sections/Split.astro';
+import Paras from '../components/Paras.astro';
+import Photo from '../components/Photo.astro';
+import { quoteHref } from '../data/site';
+import { getPage } from '../lib/pages';
+
+const page = await getPage('network-infrastructure');
+const cabling = page.section('cabling');
+const [cablingLead, ...cablingRest] = cabling.body.split(/\n\s*\n/);
+const process = page.section('process');
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  <PageHero
+    title={page.hero.title}
+    lead={page.hero.lead}
+    photo="network-hero"
+    primary={{ href: `${quoteHref}?service=network`, label: 'Discuss your project' }}
+  />
+
+  <Cards id="services" section={page.section('services')} />
+
+  <!-- Structured cabling: compact two-column list -->
+  <section aria-labelledby="cabling-heading" class="border-y border-forest/10">
+    <div class="wrap grid gap-12 py-16 md:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+      <div>
+        <h2 id="cabling-heading" class="text-step-3 font-bold">{cabling.heading}</h2>
+        <p class="mt-4 font-display text-step-1 font-semibold text-forest">{cablingLead}</p>
+        <ul class="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+          {
+            cabling.items.map((it) => (
+              <li class="flex gap-3">
+                <span aria-hidden="true" class="mt-[0.7rem] h-px w-4 shrink-0 bg-bronze" />
+                <span>{it.name}</span>
+              </li>
+            ))
+          }
+        </ul>
+        {cablingRest.length > 0 && <div class="mt-8 text-slate"><Paras text={cablingRest.join('\n\n')} class="measure" /></div>}
+      </div>
+      <Photo slot="network-cabling" ratio="4/5" sizes="(min-width: 1024px) 420px, 100vw" class="self-start" />
+    </div>
+  </section>
+
+  <Split
+    id="partner"
+    section={page.section('partner')}
+    photo="network-partner"
+    link={{ href: `${quoteHref}?service=cabling`, label: 'Request a project quote', button: true }}
+  />
+
+  <section aria-labelledby="process-heading" class="border-y border-forest/10">
+    <div class="wrap py-16 md:py-24">
+      <h2 id="process-heading" class="text-step-3 font-bold">{process.heading}</h2>
+      <ProcessSteps steps={process.items} surface="ivory" />
+      <a href="/managed-services" class="link mt-10 inline-block">Explore managed services</a>
+    </div>
+  </section>
+
+  <CtaBand primary={{ href: `${quoteHref}?service=network`, label: 'Request a quote' }} />
+</BaseLayout>

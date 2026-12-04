@@ -1,0 +1,40 @@
+# Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
+title: Managed Network & IT Infrastructure Services | Bozeman, MT
+description: Network monitoring, firewall management, wireless infrastructure maintenance and ongoing technical support in Southwest Montana.
+hero:
+  title: We build it. We keep it running.
+  lead: |-
+    Professional network management, monitoring, security and technical support for businesses that depend on reliable infrastructure.
+
+    Whether we installed your network or you're looking for someone to manage your existing environment, BridgerPeak provides ongoing expertise without the overhead of an internal network engineering team.
+sections:
+  manage:
+    heading: What we manage
+    items:
+    - name: Network Monitoring
+      body: Proactive monitoring of internet connections, firewalls, switches and wireless infrastructure.
+    - name: Managed Firewalls & Security
+      body: Firewall maintenance, security policies, firmware updates, secure access and configuration backups.
+    - name: Managed Networks & Wi-Fi
+      body: Ongoing management of wired and wireless networks, performance and connectivity.
+    - name: Infrastructure Maintenance
+      body: Equipment upgrades, network changes, troubleshooting and infrastructure lifecycle management.
+    - name: Internet Management
+      body: Internet provider coordination, redundancy, failover and connectivity troubleshooting.
+    - name: Technical Support
+      body: Remote and on-site engineering support based on your service agreement.
+  existing:
+    heading: Already have a network?
+    body: |-
+      We don't need to have installed your infrastructure to manage it. We assess your existing environment, document the network, identify issues and develop a management plan based on your business requirements.
+
+      We can manage your entire network or work alongside your existing IT department or technology provider.
+  grow:
+    heading: Infrastructure that grows with your business.
+    body: |-
+      As your business expands, we can design and install additional cabling, wireless coverage, networking equipment and connectivity services.
+
+      One partner for ongoing management, infrastructure upgrades and new installations.
+  cta:
+    heading: Managed around your requirements.
+    body: Every business operates differently. Our managed service agreements are customized around your infrastructure, operational needs and support requirements. Scope, monitoring, response targets and support availability are defined in your service agreement.

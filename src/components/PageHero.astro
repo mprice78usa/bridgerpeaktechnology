@@ -10,11 +10,11 @@ interface Props {
   lead: string;
   /** Photo slot id: a file in src/content/photos. */
   photo?: string;
-  /** Primary button. Defaults to the jobsite quote; false hides it. */
+  /** Primary button. Defaults to the quote form; false hides it. */
   primary?: Link | false;
   secondary?: Link;
 }
-const { title, lead, photo, primary = { href: quoteHref, label: 'Request a jobsite quote' }, secondary } = Astro.props;
+const { title, lead, photo, primary = { href: quoteHref, label: 'Request a quote' }, secondary } = Astro.props;
 ---
 
 <section class="border-b border-forest/10">

@@ -1,13 +1,13 @@
 # Edited through Pages CMS ("Page text"). Field layout is set in .pages.yml.
-title: Contact BridgerPeak Technology | Bozeman, Montana
-description: Contact our Bozeman team about construction internet, commercial network design or managed network infrastructure in Southwest Montana.
+title: Contact BridgerPeak Technology | Bozeman, MT
+description: Contact BridgerPeak Technology to discuss your construction project, network infrastructure or ongoing management needs.
 hero:
   title: Let's talk technology.
   lead: |-
-    Planning a construction project? Having problems with your existing network? Designing a new commercial building? Tell us what you're working on. We'll help determine the best place to start.
+    Planning a construction project, upgrading your network or looking for ongoing infrastructure support? Tell us what you're working on. We'll help determine the best place to start.
 
     Based in Bozeman and serving businesses throughout Southwest Montana.
 sections:
   quote:
-    heading: Planning a jobsite?
-    body: For detailed jobsite inquiries, the quote form collects what we need to scope a deployment.
+    heading: Have a project to price?
+    body: The quote form collects the details we need to scope connectivity, cabling, network or managed service work.

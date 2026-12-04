@@ -4,7 +4,7 @@ import FormShell from '../../components/form/FormShell.astro';
 import Field from '../../components/form/Field.astro';
 import Paras from '../../components/Paras.astro';
 import { site, quoteHref } from '../../data/site';
-import { INQUIRIES, SERVICE_PARAM } from '../../lib/forms';
+import { INQUIRIES } from '../../lib/forms';
 import { getPage } from '../../lib/pages';
 
 const page = await getPage('contact');
@@ -43,7 +43,7 @@ const quote = page.section('quote');
       <div class="border-l-4 border-bronze pl-5">
         <h2 class="text-step-1 font-bold">{quote.heading}</h2>
         <div class="mt-2 text-[0.95rem] text-slate"><Paras text={quote.body} /></div>
-        <a href={quoteHref} class="link mt-3 inline-block">Request a jobsite quote</a>
+        <a href={quoteHref} class="link mt-3 inline-block">Request a quote</a>
       </div>
       {
         site.email && (
@@ -56,10 +56,3 @@ const quote = page.section('quote');
     </aside>
   </section>
 </BaseLayout>
-
-<!-- Preselect the inquiry type from ?service= (display only; the server validates the submitted value). -->
-<script define:vars={{ map: SERVICE_PARAM }}>
-  const value = map[new URLSearchParams(location.search).get('service') ?? ''];
-  const select = document.querySelector('select[name="inquiry"]');
-  if (value && select && !select.value) select.value = value;
-</script>

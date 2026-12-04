@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Cards from '../components/sections/Cards.astro';
+import Split from '../components/sections/Split.astro';
+import { quoteHref } from '../data/site';
+import { getPage } from '../lib/pages';
+
+const page = await getPage('managed-services');
+const cta = page.section('cta');
+const managed = `${quoteHref}?service=managed`;
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  <PageHero
+    title={page.hero.title}
+    lead={page.hero.lead}
+    photo="managed-hero"
+    primary={{ href: managed, label: 'Discuss managed services' }}
+  />
+
+  <Cards id="manage" section={page.section('manage')} />
+  <Split id="existing" section={page.section('existing')} surface="ivory" />
+  <Split
+    id="grow"
+    section={page.section('grow')}
+    link={{ href: '/network-infrastructure', label: 'Explore network infrastructure' }}
+  />
+
+  <CtaBand heading={cta.heading} body={cta.body} primary={{ href: managed, label: 'Request a network assessment' }} />
+</BaseLayout>

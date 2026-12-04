@@ -13,8 +13,8 @@ interface Props {
   extras?: Extra[];
   columns?: 2 | 3;
   surface?: 'white' | 'ivory';
-  /** Optional link under the grid. */
-  link?: { href: string; label: string };
+  /** Optional link under the grid; `button` renders it as a primary button. */
+  link?: { href: string; label: string; button?: boolean };
   note?: string;
 }
 const { id, section, extras = [], columns = 3, surface = 'white', link, note } = Astro.props;
@@ -44,6 +44,6 @@ const { id, section, extras = [], columns = 3, surface = 'white', link, note } =
       }
     </ul>
     {note && <p class="mt-8 text-step--1 text-slate">{note}</p>}
-    {link && <a href={link.href} class="link mt-8 inline-block">{link.label}</a>}
+    {link && <a href={link.href} class:list={[link.button ? 'btn btn-primary mt-10' : 'link mt-8 inline-block']}>{link.label}</a>}
   </div>
 </section>

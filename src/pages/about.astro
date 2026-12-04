@@ -2,22 +2,28 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
-import Cards from '../components/sections/Cards.astro';
 import Split from '../components/sections/Split.astro';
 import { getPage } from '../lib/pages';
 
 const page = await getPage('about');
-const cta = page.section('cta');
-const contact = { href: '/contact', label: 'Contact us' };
+const platforms = page.section('platforms');
 ---
 
 <BaseLayout title={page.title} description={page.description}>
-  <PageHero title={page.hero.title} lead={page.hero.lead} photo="about-hero" primary={contact} />
+  <PageHero title={page.hero.title} lead={page.hero.lead} photo="about-hero" />
 
-  <Split id="challenges" section={page.section('challenges')} />
-  <Cards id="how" section={page.section('how')} columns={2} surface="ivory" />
-  <Split id="technology" section={page.section('technology')} />
-  <Split id="home" section={page.section('home')} surface="ivory" photo="about-where" />
+  <Split id="accountability" section={page.section('accountability')} />
 
-  <CtaBand heading={cta.heading} body={cta.body} primary={contact} />
+  <section aria-labelledby="platforms-heading" class="border-y border-forest/10">
+    <div class="wrap py-16 md:py-20">
+      <h2 id="platforms-heading" class="text-step-3 font-bold">{platforms.heading}</h2>
+      <ul class="mt-8 flex flex-wrap gap-x-8 gap-y-4 font-display text-step-1 font-semibold text-forest">
+        {platforms.items.map((p) => <li>{p.name}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Split id="home" section={page.section('home')} photo="about-where" />
+
+  <CtaBand />
 </BaseLayout>
